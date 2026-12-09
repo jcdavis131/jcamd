@@ -792,7 +792,39 @@ const rig = new THREE.Group();
 rig.rotation.y = Math.PI;   // model built nose +z; travel is local -z
 vehicle.add(rig);
 const wheels = [];
-let scoutPaw, scoutHead, scoutTail;
+const scoutAnim = { atlas: null, tex: null, sprite: null, ready: false,
+  state: 'idle_front', frame: 0, t: 0, meowT: 0, celebrateT: 0 };
+const SCOUT_FPS = { idle_front: 5, wave: 7, meow: 7, celebrate: 7, sleep: 3 };
+function setScoutFrame(name) {
+  const a = scoutAnim.atlas; if (!a || !scoutAnim.tex) return;
+  const f = a.frames[name]; if (!f) return;
+  const W = a.meta.width, H = a.meta.height;
+  scoutAnim.tex.repeat.set(f.w / W, f.h / H);
+  scoutAnim.tex.offset.set(f.x / W, 1 - (f.y + f.h) / H);
+  if (scoutAnim.sprite)
+    scoutAnim.sprite.scale.set(1.85 * f.w / f.h, 1.85, 1);
+}
+function stepScout(dt) {
+  if (scoutAnim.meowT > 0) scoutAnim.meowT -= dt;
+  if (scoutAnim.celebrateT > 0) scoutAnim.celebrateT -= dt;
+  const want = scoutAnim.celebrateT > 0 ? 'celebrate'
+    : scoutAnim.meowT > 0 ? 'meow'
+    : drive.waveT > 0 ? 'wave'
+    : (drive.night && Math.abs(drive.speed) < 0.5) ? 'sleep'
+    : 'idle_front';
+  if (want !== scoutAnim.state) {
+    scoutAnim.state = want; scoutAnim.frame = 0; scoutAnim.t = 0;
+  }
+  scoutAnim.t += dt;
+  const frames = scoutAnim.atlas?.animations[scoutAnim.state];
+  if (!frames) return;
+  const step = 1 / (SCOUT_FPS[scoutAnim.state] || 6);
+  while (scoutAnim.t >= step) {
+    scoutAnim.t -= step;
+    scoutAnim.frame = (scoutAnim.frame + 1) % frames.length;
+  }
+  setScoutFrame(frames[scoutAnim.frame]);
+}
 {
   const body = box(2.3, 0.85, 3.6, PAL.accent, 0, 0.85, 0);
   const hood = box(2.05, 0.55, 1.15, 0xc74a24, 0, 1.28, 1.28);
@@ -815,48 +847,29 @@ let scoutPaw, scoutHead, scoutTail;
     wheel.position.set(x, 0.58, z);
     rig.add(wheel); wheels.push(wheel);
   }
-  // Scout: light-orange tabby riding shotgun (passenger seat, +x)
-  const scout = new THREE.Group();
-  const fur = 0xf2a65a, furLight = 0xfbd9ae, stripe = 0xd97f36;
-  const sBody = sph(0.52, fur, 0, 0.42, 0, 12, 9); sBody.scale.set(1, 1.12, 0.92);
-  const belly = sph(0.4, furLight, 0, 0.36, 0.3, 10, 8); belly.scale.set(0.85, 1.05, 0.7);
-  scoutHead = new THREE.Group(); scoutHead.position.set(0, 1.28, 0.05);
-  scoutHead.add(sph(0.47, fur, 0, 0, 0, 14, 11));
-  scoutHead.add(sph(0.3, furLight, 0, -0.16, 0.34, 10, 8));       // muzzle
-  scoutHead.add(sph(0.09, 0xe56a7a, 0, -0.05, 0.6, 8, 6));       // nose
-  scoutHead.add(sph(0.085, PAL.ink, -0.19, 0.14, 0.42, 8, 6));   // eyes
-  scoutHead.add(sph(0.085, PAL.ink, 0.19, 0.14, 0.42, 8, 6));
-  for (const sx of [-1, 1]) {
-    const ear = cone(0.2, 0.42, fur, sx * 0.3, 0.5, 0, 6);
-    ear.rotation.z = sx * -0.18;
-    const inner = cone(0.11, 0.26, 0xf6b8c4, sx * 0.3, 0.48, 0.08, 6);
-    inner.rotation.z = sx * -0.18;
-    scoutHead.add(ear, inner);
-  }
-  for (let i = 0; i < 3; i++)                                     // forehead stripes
-    scoutHead.add(box(0.09, 0.3, 0.05, stripe, (i - 1) * 0.17, 0.4, 0.4));
-  scout.add(sBody, belly, scoutHead);
-  // waving paw (right, raised on zone enter)
-  scoutPaw = new THREE.Group();
-  scoutPaw.position.set(0.5, 0.78, 0.18);
-  const armMesh = cyl(0.13, 0.16, 0.78, fur, 0, 0.34, 0, 8);
-  const pawBall = sph(0.2, furLight, 0, 0.78, 0, 9, 7);
-  scoutPaw.add(armMesh, pawBall);
-  scoutPaw.rotation.z = 2.55;                                      // resting down
-  scout.add(scoutPaw);
-  const pawL = cyl(0.13, 0.16, 0.7, fur, -0.5, 0.45, 0.3, 8);
-  pawL.rotation.x = -0.7;
-  scout.add(pawL);
-  scoutTail = new THREE.Group();
-  scoutTail.position.set(0, 0.25, -0.45);
-  const tailMesh = cyl(0.1, 0.14, 1.05, fur, 0, 0.45, -0.12, 8);
-  tailMesh.rotation.x = 0.5;
-  const tailTip = sph(0.15, stripe, 0, 0.92, -0.38, 8, 6);
-  scoutTail.add(tailMesh, tailTip);
-  scout.add(scoutTail);
-  scout.position.set(-0.52, 1.95, -0.72);
-  scout.scale.setScalar(0.92);
-  rig.add(scout);
+  // Scout co-pilot: animated sprite from the game-asset-factory pack
+  // (assets/planet/scout-atlas.webp + .json, half-scale export copy).
+  // States: idle_front default, wave on zone enter, meow on honk,
+  // celebrate on a made basket, sleep parked at night.
+  const scoutTex = new THREE.TextureLoader().load(
+    '/assets/planet/scout-atlas.webp',
+    () => { scoutAnim.ready = true; },
+    undefined,
+    () => { scoutAnim.ready = false; });
+  scoutTex.colorSpace = THREE.SRGBColorSpace;
+  const scoutMat = new THREE.SpriteMaterial({
+    map: scoutTex, transparent: true, depthWrite: false });
+  const scoutSprite = new THREE.Sprite(scoutMat);
+  scoutSprite.center.set(0.5, 0);            // bottom-center anchor
+  scoutSprite.position.set(-0.52, 1.72, -0.72);
+  scoutSprite.scale.set(1.35, 1.85, 1);
+  rig.add(scoutSprite);
+  scoutAnim.sprite = scoutSprite;
+  scoutAnim.tex = scoutTex;
+  fetch('/assets/planet/scout-atlas.json')
+    .then(r => r.json())
+    .then(atlas => { scoutAnim.atlas = atlas; })
+    .catch(() => { scoutAnim.atlas = null; });
   // driver seat: simple steering wheel (Scout supervises)
   const wheelCol = cyl(0.05, 0.05, 0.7, PAL.ink, 0.52, 1.85, 0.05);
   wheelCol.rotation.x = 0.7;
@@ -1043,8 +1056,7 @@ function honk() {
   meow();
   spawnSparkles(vehicle.position.clone().addScaledVector(drive.dir, 2.6),
     drive.dir, 10, PAL.gold, 2.2, 2.6);
-  scoutHead.rotation.z = 0.18;
-  setTimeout(() => scoutHead.rotation.z = 0, 320);
+  scoutAnim.meowT = 0.9;
 }
 function toggleNight() {
   drive.night = !drive.night;
@@ -1187,6 +1199,7 @@ function stepBall(dt) {
       spawnSparkles(rimWorld.clone(), rimDir, 60, PAL.gold, 5, 6);
       spawnSparkles(rimWorld.clone(), rimDir, 40, PAL.accent, 4, 5);
       toast('SPLASH! Era twins approve. 🏀');
+      scoutAnim.celebrateT = 1.8;
       meow();
     }
   }
@@ -1281,15 +1294,9 @@ function stepAmbient(dt) {
     cloud.position.copy(cloud.userData.dir).multiplyScalar(cloud.userData.r);
     cloud.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cloud.userData.dir);
   }
-  // Scout life: tail wag, head look, paw wave
-  scoutTail.rotation.y = Math.sin(elapsed * 4.4) * 0.4;
-  scoutHead.rotation.y = Math.sin(elapsed * 0.7) * 0.22;
-  if (drive.waveT > 0) {
-    drive.waveT -= dt;
-    scoutPaw.rotation.z = 0.35 + Math.sin(elapsed * 11) * 0.45;
-  } else {
-    scoutPaw.rotation.z += (2.55 - scoutPaw.rotation.z) * Math.min(1, dt * 5);
-  }
+  // Scout life: sprite state machine (wave timer ticks here)
+  if (drive.waveT > 0) drive.waveT -= dt;
+  stepScout(dt);
   // day/night blend
   const target = drive.night ? 1 : 0;
   drive.nightMix += (target - drive.nightMix) * Math.min(1, dt * 2.2);
@@ -1336,7 +1343,8 @@ $('overlaySub').textContent =
 window.__planet = {
   ready: true,
   state: () => ({ zone: drive.zoneId, speed: drive.speed, night: drive.night,
-                  started: drive.started, fps,
+                  started: drive.started, fps, scout: scoutAnim.state,
+                  scoutReady: scoutAnim.ready && !!scoutAnim.atlas,
                   dir: drive.dir.toArray(), pos: vehicle.position.toArray() }),
   teleport: (zoneId) => {
     const zone = zoneById[zoneId];
