@@ -14,6 +14,7 @@ const PAL = {
   woodDark: 0x6f4a2c, white: 0xfffcf5, grey: 0x9aa0a6,
 };
 const SPAWN = { lat: 20, lon: 0 };
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BAY_DIR_LL = { lat: -46, lon: 20 };
 const OCEAN_CAP = 40 * DEG;         // angular radius of the ocean cap
 
@@ -793,10 +794,18 @@ rig.rotation.y = Math.PI;   // model built nose +z; travel is local -z
 vehicle.add(rig);
 const wheels = [];
 const scoutAnim = { atlas: null, tex: null, sprite: null, ready: false,
-  state: 'idle_front', frame: 0, t: 0, meowT: 0, celebrateT: 0 };
+  state: 'idle_front', frame: 0, t: 0, meowT: 0, celebrateT: 0, lastFrame: null };
+function syncScoutVisibility() {
+  // Show the co-pilot only once texture AND atlas frames are in hand;
+  // otherwise the raw atlas sheet (or a blank quad) rides in the seat.
+  if (scoutAnim.sprite)
+    scoutAnim.sprite.visible = scoutAnim.ready && !!scoutAnim.atlas;
+}
 const SCOUT_FPS = { idle_front: 5, wave: 7, meow: 7, celebrate: 7, sleep: 3 };
 function setScoutFrame(name) {
+  if (name === scoutAnim.lastFrame) return;   // no per-rAF texture writes
   const a = scoutAnim.atlas; if (!a || !scoutAnim.tex) return;
+  scoutAnim.lastFrame = name;
   const f = a.frames[name]; if (!f) return;
   const W = a.meta.width, H = a.meta.height;
   scoutAnim.tex.repeat.set(f.w / W, f.h / H);
@@ -815,9 +824,14 @@ function stepScout(dt) {
   if (want !== scoutAnim.state) {
     scoutAnim.state = want; scoutAnim.frame = 0; scoutAnim.t = 0;
   }
-  scoutAnim.t += dt;
   const frames = scoutAnim.atlas?.animations[scoutAnim.state];
   if (!frames) return;
+  if (REDUCED_MOTION) {           // state still flips; frame holds still
+    scoutAnim.frame = 0;
+    setScoutFrame(frames[0]);
+    return;
+  }
+  scoutAnim.t += dt;
   const step = 1 / (SCOUT_FPS[scoutAnim.state] || 6);
   while (scoutAnim.t >= step) {
     scoutAnim.t -= step;
@@ -853,9 +867,9 @@ function stepScout(dt) {
   // celebrate on a made basket, sleep parked at night.
   const scoutTex = new THREE.TextureLoader().load(
     '/assets/planet/scout-atlas.webp',
-    () => { scoutAnim.ready = true; },
+    () => { scoutAnim.ready = true; syncScoutVisibility(); },
     undefined,
-    () => { scoutAnim.ready = false; });
+    () => { scoutAnim.ready = false; syncScoutVisibility(); });
   scoutTex.colorSpace = THREE.SRGBColorSpace;
   const scoutMat = new THREE.SpriteMaterial({
     map: scoutTex, transparent: true, depthWrite: false });
@@ -863,13 +877,14 @@ function stepScout(dt) {
   scoutSprite.center.set(0.5, 0);            // bottom-center anchor
   scoutSprite.position.set(-0.52, 1.72, -0.72);
   scoutSprite.scale.set(1.35, 1.85, 1);
+  scoutSprite.visible = false;   // until syncScoutVisibility() passes
   rig.add(scoutSprite);
   scoutAnim.sprite = scoutSprite;
   scoutAnim.tex = scoutTex;
   fetch('/assets/planet/scout-atlas.json')
-    .then(r => r.json())
-    .then(atlas => { scoutAnim.atlas = atlas; })
-    .catch(() => { scoutAnim.atlas = null; });
+    .then(r => { if (!r.ok) throw new Error('atlas ' + r.status); return r.json(); })
+    .then(atlas => { scoutAnim.atlas = atlas; syncScoutVisibility(); })
+    .catch(() => { scoutAnim.atlas = null; syncScoutVisibility(); });
   // driver seat: simple steering wheel (Scout supervises)
   const wheelCol = cyl(0.05, 0.05, 0.7, PAL.ink, 0.52, 1.85, 0.05);
   wheelCol.rotation.x = 0.7;
@@ -897,6 +912,7 @@ scene.add(sparkPoints);
 let sparkCursor = 0;
 const _c = new THREE.Color();
 function spawnSparkles(origin, up, count, colorHex, spread = 3.2, upSpeed = 4.5) {
+  if (REDUCED_MOTION) return;
   _c.setHex(colorHex);
   for (let i = 0; i < count; i++) {
     const s = sparks[sparkCursor]; sparkCursor = (sparkCursor + 1) % SPARK_N;
@@ -981,7 +997,9 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyH') honk();
   if (e.code === 'KeyN') toggleNight();
   if (e.code === 'KeyR') resetVehicle();
-  if (e.code === 'Enter') openCurrentZoneLink();
+  if (e.code === 'Enter') {
+    if (!drive.started) startDriving(); else openCurrentZoneLink();
+  }
 });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 
@@ -1039,6 +1057,7 @@ function showCard(zone) {
   $('card').classList.add('show');
   clearInterval(typeTimer);
   const el = $('cardText'); el.textContent = '';
+  if (REDUCED_MOTION) { el.textContent = zone.text; return; }
   let i = 0;
   typeTimer = setInterval(() => {
     el.textContent = zone.text.slice(0, ++i);
@@ -1345,6 +1364,8 @@ window.__planet = {
   state: () => ({ zone: drive.zoneId, speed: drive.speed, night: drive.night,
                   started: drive.started, fps, scout: scoutAnim.state,
                   scoutReady: scoutAnim.ready && !!scoutAnim.atlas,
+                  scoutFrame: scoutAnim.frame,
+                  scoutVisible: !!scoutAnim.sprite?.visible,
                   dir: drive.dir.toArray(), pos: vehicle.position.toArray() }),
   teleport: (zoneId) => {
     const zone = zoneById[zoneId];

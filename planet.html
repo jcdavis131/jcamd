@@ -43,6 +43,14 @@
     font-family:ui-monospace,Menlo,Consolas,monospace;text-decoration:none;
     display:inline-flex;align-items:center;justify-content:center}
   .hbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .hbtn:focus-visible,#card a.go:focus-visible,#overlay:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px}
+  @media (pointer:coarse){
+    #hud{height:52px}
+    .hbtn{height:44px;min-width:44px;padding:0 12px}
+    #card{top:64px}
+    #card a.go{padding:12px 16px}
+  }
   .hbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff8ee}
   .hbtn.primary:hover{color:#fff}
   @media (max-width:720px){#hud .bio{display:none}#hud .brand small{display:none}}
@@ -52,8 +60,10 @@
     width:min(430px,calc(100vw - 24px));background:var(--card-bg);color:var(--ink);
     border:1px solid var(--line);border-radius:14px;padding:12px 16px 13px;
     box-shadow:0 14px 34px rgba(20,16,8,.20);opacity:0;pointer-events:none;
-    transition:opacity .25s ease,transform .25s ease}
-  #card.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+    visibility:hidden;
+    transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+  #card.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;
+    visibility:visible;transition:opacity .25s ease,transform .25s ease}
   #card .tab{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;
     letter-spacing:.16em;text-transform:uppercase;color:#fff8ee;background:var(--accent);
     padding:2px 8px;border-radius:999px;margin-bottom:6px}
@@ -115,9 +125,14 @@
   #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);
     z-index:28;background:var(--ink);color:var(--paper);padding:7px 16px;border-radius:999px;
     font-family:ui-monospace,Menlo,monospace;font-size:12.5px;opacity:0;pointer-events:none;
-    transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+    transition:opacity .25s ease,transform .25s ease;white-space:nowrap;
+    max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
   body.night #toast{background:#ece5d3;color:#14161f}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion:reduce){
+    #overlay .arrow,#card .caret{animation:none}
+    #card,#toast,#controls{transition:none}
+  }
 </style>
 <script type="importmap">
 {"imports":{
@@ -155,7 +170,7 @@
   <b>H</b> horn · <b>N</b> day/night · <b>R</b> reset · <b>Enter</b> open zone link
 </aside>
 
-<div id="overlay" role="button" aria-label="Click to start driving">
+<div id="overlay" role="button" tabindex="0" aria-label="Start driving">
   <div class="big" id="overlayBig">LOADING…</div>
   <div class="arrow" id="overlayArrow" style="display:none">⌄</div>
   <div class="sub" id="overlaySub">Building the planet — Austin at the center, the coast curving off to Port Aransas.</div>
