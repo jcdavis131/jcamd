@@ -15,6 +15,30 @@ const PAL = {
 };
 const SPAWN = { lat: 20, lon: 0 };
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Motion system (research_notes/motion-upgrade/MOTION-SYSTEM.md):
+   small spring overshoot, exits half of entrances, connected elements.
+   Springs integrate with fixed params; reduced-motion snaps to target. */
+const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t
+  : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function makeSpring(value, stiffness, damping, mass) {
+  return { x: value, v: 0, target: value, k: stiffness, c: damping, m: mass,
+    step(dt) {
+      if (REDUCED_MOTION) { this.x = this.target; this.v = 0; return this.x; }
+      const sub = Math.max(1, Math.ceil(dt / (1 / 240)));
+      const h = dt / sub;
+      for (let i = 0; i < sub; i++) {
+        const f = -this.k * (this.x - this.target) - this.c * this.v;
+        this.v += (f / this.m) * h;
+        this.x += this.v * h;
+      }
+      return this.x;
+    },
+    kick(impulse) { if (!REDUCED_MOTION) this.v += impulse; } };
+}
+const scoutPop = makeSpring(1, 210, 10, 0.7);    // pop: sprite state change
+const squash = makeSpring(1, 240, 13, 0.8);      // follow-through: landing
+const fovSpring = makeSpring(55, 140, 16, 0.9);  // camera punch, calm settle
+const motionExtrema = { squashMin: 1, squashMax: 1, popMax: 1 };
 const BAY_DIR_LL = { lat: -46, lon: 20 };
 const OCEAN_CAP = 40 * DEG;         // angular radius of the ocean cap
 
@@ -811,7 +835,8 @@ function setScoutFrame(name) {
   scoutAnim.tex.repeat.set(f.w / W, f.h / H);
   scoutAnim.tex.offset.set(f.x / W, 1 - (f.y + f.h) / H);
   if (scoutAnim.sprite)
-    scoutAnim.sprite.scale.set(1.85 * f.w / f.h, 1.85, 1);
+    scoutAnim.sprite.scale.set(1.85 * f.w / f.h * scoutPop.x,
+      1.85 * scoutPop.x, 1);
 }
 function stepScout(dt) {
   if (scoutAnim.meowT > 0) scoutAnim.meowT -= dt;
@@ -823,7 +848,11 @@ function stepScout(dt) {
     : 'idle_front';
   if (want !== scoutAnim.state) {
     scoutAnim.state = want; scoutAnim.frame = 0; scoutAnim.t = 0;
+    scoutPop.kick(2.4);            // pop-in on state change, one settle
   }
+  scoutPop.step(dt);
+  motionExtrema.popMax = Math.max(motionExtrema.popMax, scoutPop.x);
+  scoutAnim.lastFrame = null;      // re-apply scale while spring moves
   const frames = scoutAnim.atlas?.animations[scoutAnim.state];
   if (!frames) return;
   if (REDUCED_MOTION) {           // state still flips; frame holds still
@@ -1150,13 +1179,16 @@ function stepDrive(dt) {
       drive.fwd.applyAxisAngle(axis, ang);
       drive.fwd.addScaledVector(drive.dir, -drive.fwd.dot(drive.dir)).normalize();
     }
-    if ((keys.Space || touchFlags.jump) && drive.jumpH <= 0.01) drive.jumpV = 10.5;
+    if ((keys.Space || touchFlags.jump) && drive.jumpH <= 0.01) {
+      drive.jumpV = 10.5; squash.kick(2.4);   // stretch on launch
+    }
   }
   if (drive.jumpH > 0 || drive.jumpV > 0) {
     drive.jumpV -= 26 * dt;
     drive.jumpH += drive.jumpV * dt;
     if (drive.jumpH <= 0) {
       drive.jumpH = 0; drive.jumpV = 0;
+      squash.kick(-3.4);           // squash on landing, follow-through
       spawnSparkles(vehicleWorldPos(_v2), drive.dir, inWater ? 26 : 8,
         inWater ? 0xbfeef2 : PAL.sand, 4, 3);
     }
@@ -1169,6 +1201,12 @@ function stepDrive(dt) {
   vehicle.quaternion.setFromRotationMatrix(_m);
   // lean into steering + bounce
   vehicle.rotateZ(steerIn * THREE.MathUtils.clamp(Math.abs(drive.speed) / 26, 0, 1) * 0.1);
+  squash.step(dt);
+  motionExtrema.squashMin = Math.min(motionExtrema.squashMin, squash.x);
+  motionExtrema.squashMax = Math.max(motionExtrema.squashMax, squash.x);
+  const sq = THREE.MathUtils.clamp(squash.x, 0.82, 1.14);
+  const inv = THREE.MathUtils.clamp(2 - sq, 0.9, 1.12);
+  rig.scale.set(inv, sq, inv);
   vehicle.position.addScaledVector(drive.dir,
     Math.abs(Math.sin(elapsed * 9)) * 0.05 * Math.min(1, Math.abs(drive.speed) / 12));
   for (const w of wheels) w.rotation.x += (drive.speed * dt) / 0.58;
@@ -1263,8 +1301,14 @@ function stepCamera(dt) {
   const backAxis = _v2.crossVectors(drive.dir, drive.fwd).normalize();
   const camDir = drive.dir.clone().applyAxisAngle(backAxis, -15.5 / R);
   const chasePos = camDir.multiplyScalar(heightAt(camDir) + 6.0);
-  const desired = orbitPos.clone().lerp(chasePos,
-    introBlend * introBlend * (3 - 2 * introBlend));
+  const desired = orbitPos.clone().lerp(chasePos, easeInOutCubic(introBlend));
+  const boosting = drive.started && (keys.ShiftLeft || keys.ShiftRight ||
+    touchFlags.boost) && Math.abs(drive.speed) > 8;
+  fovSpring.target = boosting ? 61 : 55;   // punch-in, never random drift
+  const fov = fovSpring.step(dt);
+  if (Math.abs(fov - camera.fov) > 0.01) {
+    camera.fov = fov; camera.updateProjectionMatrix();
+  }
   camPos.lerp(desired, 1 - Math.exp(-dt * (drive.started ? 4.2 : 1.2)));
   camera.position.copy(camPos);
   const lookTarget = drive.started
@@ -1316,10 +1360,16 @@ function stepAmbient(dt) {
   // Scout life: sprite state machine (wave timer ticks here)
   if (drive.waveT > 0) drive.waveT -= dt;
   stepScout(dt);
-  // day/night blend
+  // day/night blend: 1.1s ease-in-out, one connected element
   const target = drive.night ? 1 : 0;
-  drive.nightMix += (target - drive.nightMix) * Math.min(1, dt * 2.2);
-  const m = drive.nightMix;
+  if (REDUCED_MOTION) drive.nightMix = target;
+  else {
+    const stepN = dt / 1.1;
+    drive.nightMix += THREE.MathUtils.clamp(target - drive.nightMix,
+      -stepN, stepN);
+  }
+  const mRaw = drive.nightMix;
+  const m = easeInOutCubic(mRaw);
   scene.background.copy(DAY.sky).lerp(NIGHT.sky, m);
   scene.fog.color.copy(DAY.fog).lerp(NIGHT.fog, m);
   hemi.intensity = THREE.MathUtils.lerp(DAY.hemiInt, NIGHT.hemiInt, m);
@@ -1366,6 +1416,8 @@ window.__planet = {
                   scoutReady: scoutAnim.ready && !!scoutAnim.atlas,
                   scoutFrame: scoutAnim.frame,
                   scoutVisible: !!scoutAnim.sprite?.visible,
+                  fov: camera.fov, squash: squash.x, scoutPop: scoutPop.x, extrema: { ...motionExtrema },
+                  nightMix: drive.nightMix, reducedMotion: REDUCED_MOTION,
                   dir: drive.dir.toArray(), pos: vehicle.position.toArray() }),
   teleport: (zoneId) => {
     const zone = zoneById[zoneId];
