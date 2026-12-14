@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding:2rem 0;color:var
 @font-face{font-family:"Jost";src:url("/assets/fonts/jost-latin.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:.75rem 1rem;z-index:10}
 .skip-link:focus{left:0}
-a{color:var(--accent)}
+a{color:var(--accent);overflow-wrap:anywhere}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .brand a{color:var(--ink);text-decoration:none}
 .btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:.5rem}
