@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.2 Reliability: How Much of the Score Is Noise — JC Davis Courses</title>
+<meta name="description" content="Reliability: How Much of the Score Is Noise — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · Validity and reliability foundations · Lesson 1.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Reliability: How Much of the Score Is Noise</h1>
+<p class="meta">Feeds: Measurement-error section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Two interviewers score the same candidate 72 and 58. A survey scale reports α = .91 and the team stops asking questions. Both are the same failure: treating a score as a fact instead of an estimate with error bars. Decisions made inside the error bars — ranking adjacent candidates, celebrating a 2-point engagement move — are coin flips dressed as analysis.</p>
+<h2>The principle</h2>
+<p><strong>Rule: every score ships with its standard error, and reliability is estimated for the decision actually being made.</strong> Classical test theory splits observed score into true score plus error; reliability is the share of observed variance that is true-score variance, and SEM = SD × √(1 − r_xx) converts it back into score points. Mechanism matters by coefficient: Cronbach's α assumes tau-equivalence (equal loadings) and is generally a lower bound; McDonald's ω, computed from a factor model with free loadings, does not require that assumption (Dunn, Baguley, &amp; Brunsden, 2014). Inter-rater decisions need an intraclass correlation matched to the design (Shrout &amp; Fleiss, 1979), not α. High α also does not prove unidimensionality — α rises mechanically with item count.</p>
+<h2>The practice</h2>
+<ol><li>Name the error source that matters for this decision: items, raters, occasions, or forms. Pick the coefficient that matches it (ω/α, ICC, test–retest, parallel forms).</li><li>Report reliability with n, population, and a confidence interval — reliability is a property of scores in a sample, not of the instrument forever.</li><li>Convert to SEM in score units and draw the band on every chart that ranks people or units.</li><li>For cutoffs, report classification consistency: how often would the same person land on the same side on a retest?</li><li>If α &gt; .95, check for redundant items before celebrating.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>α reported for rater agreement</td><td>“Reliability .91” while raters disagree by 14 points</td><td>Use ICC with the rater design stated (one-way/two-way, single/average)</td></tr><tr><td>α = .91 read as “measures one thing”</td><td>Two unrelated subscales summed into one score</td><td>Test dimensionality with a factor model; α presupposes it</td></tr><tr><td>Ranking inside the SEM</td><td>Candidates at 72 vs 70 treated as ordered</td><td>Band scores; treat within-band differences as ties or gather more evidence</td></tr><tr><td>Reliability borrowed from the manual</td><td>Vendor α from a different population quoted locally</td><td>Re-estimate in your sample; report the local value</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> A synthetic assessment has SD = 10 and reliability r_xx = .84. SEM = 10 × √(1 − .84) = 10 × .40 = 4.0 points, so an observed 72 carries an approximate 95% band of 72 ± 7.8. A second candidate at 66 is inside that band: the ranking 72 &gt; 66 is not evidence of a true-score difference. If the same tool is used in a restricted finalist pool, reliability can drop to .60 while the SEM stays 4.0: error variance is unchanged (SEM² = 16), true-score variance shrinks, so observed SD shrinks to √(16/.40) ≈ 6.3 and 6.3 × √.40 = 4.0. (Keeping SD = 10 and computing 10 × √.40 ≈ 6.3 would silently assume error variance grew — the opposite of the restriction story.) The lesson: reliability is a property of scores in a population; the SEM in score points is what travels, and even it must be re-checked if error is heteroscedastic.</p>
+<h2>Check yourself</h2>
+<ol><li>SD = 15, reliability = .75. What is the SEM, and what observed-score gap is roughly the smallest you would act on?</li><li>A 30-item scale has α = .93 but a factor analysis shows two clear factors. What is α actually telling you?</li><li>Why can reliability fall when you move from all applicants to finalists, with the same instrument?</li><li>Two raters correlate .85 but one is consistently 10 points harsher. Which ICC variant exposes this, and why does Pearson r hide it?</li></ol>
+<details><summary>Answer key</summary><p>1. SEM = 15 × √.25 = 7.5. Gaps well under ~1.96 × √2 × SEM ≈ 20.8 points between two independent scores are within noise at 95% — act accordingly. 2. That items covary strongly on average, inflated by item count. It does not establish unidimensionality; score the factors separately or justify a total via ω_hierarchical. 3. Restriction of range shrinks true-score variance while error variance stays, so the true share of observed variance falls. 4. Absolute-agreement ICC; Pearson r is insensitive to a constant shift, so systematic harshness is invisible to it.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>For one score you use: coefficient chosen with justification, local estimate with CI, SEM band drawn, and one decision that changes once the band is visible.</p>
+<h2>Limits — what this does not do</h2>
+<p>Reliability does not imply validity: a score can measure the wrong construct very consistently. SEM bands also assume roughly homoscedastic error; near floor/ceiling they misstate uncertainty.</p>
+<h2>Further</h2>
+<ul><li>Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. <em>Psychometrika, 16</em>, 297–334.</li><li>Dunn, T. J., Baguley, T., &amp; Brunsden, V. (2014). From alpha to omega. <em>British Journal of Psychology, 105</em>, 399–412. <a href="https://doi.org/10.1111/bjop.12046" rel="noopener">https://doi.org/10.1111/bjop.12046</a> (accessed 2026-12-13)</li><li>Shrout, P. E., &amp; Fleiss, J. L. (1979). Intraclass correlations. <em>Psychological Bulletin, 86</em>, 420–428. <a href="https://doi.org/10.1037/0033-2909.86.2.420" rel="noopener">https://doi.org/10.1037/0033-2909.86.2.420</a> (accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-1-validity-is-a-claim.html">← 1.1 Validity Is a Claim, Not a Property</a><span><a href="2-1-measurement-invariance.html">2.1 Measurement Invariance: Same Score, Same Meaning? →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

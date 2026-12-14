@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11.1 Pre-submission checks + scenario questions — JC Davis Courses</title>
+<meta name="description" content="Pre-submission checks + scenario questions — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">11 · Checks · Lesson 11.1 · 25 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Pre-submission checks + scenario questions</h1>
+<p class="meta">Feeds: deterministic checklist all-green before submission</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Most incomplete packages fail on mechanical items — a missing hash, an undated number, a secret in a log — that a five-minute checklist catches. Save reviewer judgment for judgment calls.</p>
+<h2>The principle</h2>
+<p><strong>Machine first:</strong> deterministic checks run before human review, every time, and their output ships in the package.</p>
+<h2>The practice</h2>
+<h3>A. Deterministic pre-submission checklist (all must be green)</h3>
+<ul><li>[ ] Package tree matches 07 exactly; README ≤ 1 page, verdict up top.</li><li>[ ] Contract v1 date &lt; first build artifact date; amendments append-only.</li><li>[ ] Sealed-input hash present in contract; sealed set itself absent from builder-visible files (present only in gate output record).</li><li>[ ] Anchors measured (values, not targets) through the same verifier.</li><li>[ ] Verifier runs from one documented command on a clean checkout.</li><li>[ ] Every number in README/contract has source + date or "estimate" label with method. (D10 test.)</li><li>[ ] Verdict table covers every pre-registered bar, PASS and FAIL.</li><li>[ ] Picky review names exact version/hash; builder ≠ reviewer family.</li><li>[ ] Decision log: minimum set present; ship/kill quotes exact words.</li><li>[ ] Calls-vs-cap actuals filled; agent seats/families disclosed.</li><li>[ ] Secret scan clean (tokens, keys, passwords, personal data); rights attestation signed; synthetic-shaped data labeled.</li><li>[ ] Failures included: failed bars, dead runs, killed lanes present.</li><li>[ ] Non-claims section present and specific (not boilerplate).</li><li>[ ] SOURCES.md: every external claim has URL + accessed date.</li></ul>
+<p>Any red box → incomplete, fix before submitting. Do not submit red and explain; explanations are not evidence.</p>
+<h3>B. Scenario questions (answer before M8; key below)</h3>
+<ol><li>Gate score 59.9, reference anchor 60, ceiling 100. Ship?</li><li>Picky PASS, gate PASS, decider silent. Ship?</li><li>Sealed set accidentally pasted into a builder prompt. Next step?</li><li>n=40, improvement 8 points, MDE ≈ 15 points. Claim?</li><li>Reviewer defect: "latency feels bad," no repro. Status?</li><li>Contract bar amended after seeing sealed results, logged honestly. Gradeable?</li><li>Project killed at M7 with full evidence. Capstone outcome?</li><li>Nine rubric criteria EXEMPLARY, R4 FAIL. Outcome?</li></ol>
+<p>&lt;details&gt; &lt;summary&gt;Answer key with reasoning&lt;/summary&gt;  1. Not on gate evidence alone — 59.9 is just below reference; ship needs a typed override decision citing that fact, or more work. 2. No. PASS is evidence, not approval; the decider's typed yes is required. 3. Seal is exposed. Rotate to fresh sealed inputs, log the incident as a typed decision; the exposed set becomes a self-check. 4. Directional only. Report the number with its MDE; "proven" fails R5. 5. Risk-tagged open question. It cannot drive FAIL until a minimal failing input exists (counterexample gate). 6. No — amendments must precede the run they affect. Honest logging prevents a critical fail; the bar still grades as originally written. 7. Can PASS. R9 credits an executed, documented kill. 8. FAIL. No compensation; resubmit with rotated sealed inputs. &lt;/details&gt;</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Checklist as ritual</td><td>Boxes ticked, hash absent</td><td>Each box points at a file/line; reviewer spot-checks</td></tr><tr><td>Scenario answers memorized</td><td>Correct answers, rigged gate</td><td>Scenarios are formative; the package is summative</td></tr></tbody></table>
+<h2>Artifact (badge evidence)</h2>
+<p>Completed checklist with pointers, filed in the package README.</p>
+<h2>Limits</h2>
+<p>Checks catch mechanical defects. They cannot catch a well-formatted lie — that is what the sealed gate and independent review are for.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="10-failure-modes.html">← 10.1 How capstones die</a><span><a href="12-path-certificate-and-completion.html">12.1 Path certificate criteria + completion checklist →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

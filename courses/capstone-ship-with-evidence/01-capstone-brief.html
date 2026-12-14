@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1 The capstone brief — JC Davis Courses</title>
+<meta name="description" content="The capstone brief — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · Brief · Lesson 1.1 · 30 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The capstone brief</h1>
+<p class="meta">Feeds: scope statement approved before build (milestone M0)</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Learners pick projects that are either too big to finish (a platform) or too safe to prove anything (a tutorial clone). Both produce the same artifact: a narrative. The brief exists to force a project that is small enough to ship and consequential enough that being wrong would be visible.</p>
+<h2>The principle</h2>
+<p><strong>One real decision, one sealed check, one independent reviewer.</strong> If your project has no decision that could go the other way, no input you are forbidden to tune against, and no reviewer who can say no, it is a demo, not a capstone.</p>
+<h2>The practice</h2>
+<h3>1. Choose the project (scope test — all five must be yes)</h3>
+<ol><li><strong>Real user or real decision.</strong> Someone (possibly you, in a named role) will act differently depending on the result.</li><li><strong>Shippable in the window.</strong> A working slice inside a 9–12 hour total project (milestone estimates in 02, including the 280 minutes of guided pack work; estimates — log actuals, calls-vs-cap applies to you too).</li><li><strong>A consequential gate exists.</strong> A promotion, launch, merge, publish, or kill decision that a hidden-input gate can decide (see 04).</li><li><strong>Agents do real work.</strong> At least one agent seat with a brief and an output contract (C1), not autocomplete-as-decoration.</li><li><strong>Rights are clean.</strong> You may show the reviewer everything in the package: no employer-confidential, client, or personal data. If data is sensitive, use public data or labeled synthetic-shaped examples — and say which, in the package.</li></ol>
+<p>Good shapes: a calibrated decision model with a sealed holdout; an agent workflow replacing a manual process with a measured baseline; a people- analytics critique with a re-analysis on public data; a small product feature shipped behind an evidence gate. Bad shapes: "build an AI assistant" (no decision), a benchmark you tuned on (no sealed check), anything whose evidence you cannot share (no review).</p>
+<h3>2. Write the scope statement (one page, copy this shape)</h3>
+<pre><code># Scope — &lt;project&gt; — &lt;learner&gt; — &lt;date&gt;
+Goal (one sentence, measurable, dated):
+Decision this informs (who decides, by when, what changes):
+Baseline today (measured, with source; or &quot;unmeasured — measuring is M1&quot;):
+Constraint (the one bottleneck, with evidence — TOC step 1):
+In scope: / Out of scope: / Explicit non-claims:
+Gate: what the sealed check decides, and what happens on FAIL:
+Reviewer: name/seat, model family if an agent, independence statement:
+Budget cap: model calls / dollars / wall-clock; report actuals against it:
+Rights attestation: I may share every artifact in the package. Y/N + notes</code></pre>
+<h3>3. Draft the mandala</h3>
+<p>Center = the goal in your words. Pillars = the things that must be true (variable count — never a forced 8×8; the classic Harada chart uses eight pillars and 64 actions <a href="sources.html#s4">[S4]</a>, we adapt the shape, not the numerology). Each pillar gets discrete actions, each with <strong>one owner and one done-check</strong>. The mandala is a living plan: update checkboxes as you work; a stale mandala is treated like stale code — suspicious until refreshed.</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Platform ambition</td><td>Week 2, nothing runnable</td><td>Cut to the smallest slice that still carries the decision</td></tr><tr><td>Demo project</td><td>Gate cannot fail</td><td>Add a real baseline and a kill criterion, or pick another project</td></tr><tr><td>Unshareable evidence</td><td>"Trust me, it worked at work"</td><td>Public data / labeled synthetic-shaped data, or new project</td></tr><tr><td>Goal without a date</td><td>Scope drifts weekly</td><td>Measurable + dated, or it is a wish</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Your gate passes either way because you will ship regardless. Capstone? No — no consequential decision. Redesign the gate or the project.</li><li>Baseline is "probably slow." Acceptable? No. Measure it (M1) or state the non-claim explicitly and let the rubric judge that choice.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The one-page scope statement + mandala, submitted at M0 before building. Pass bar: all five scope-test answers are yes, with evidence pointers.</p>
+<h2>Limits</h2>
+<p>Scoping discipline cannot rescue a project with no real decision; it can only expose that early, which is the point.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="index.html">← Course overview</a><span><a href="02-milestones.html">2.1 Milestones →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

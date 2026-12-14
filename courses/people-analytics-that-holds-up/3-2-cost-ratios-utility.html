@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.2 Cost Ratios and Utility: What a Better Decision Is Worth — JC Davis Courses</title>
+<meta name="description" content="Cost Ratios and Utility: What a Better Decision Is Worth — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Decision gates and cost ratios · Lesson 3.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Cost Ratios and Utility: What a Better Decision Is Worth</h1>
+<p class="meta">Feeds: Utility/cost section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>“The assessment costs $400 per candidate” ends the conversation, because cost is concrete and benefit is a correlation. The reverse error is just as common: a utility model with heroic assumptions produces a seven-figure benefit nobody believes. Both failures come from refusing to state the exchange rate between decision errors and money.</p>
+<h2>The principle</h2>
+<p><strong>Rule: set thresholds from the cost ratio, and price validity with stated, sensitivity-tested assumptions.</strong> If advancing a failure costs C_FP and rejecting a success costs C_FN, advance when P(success) exceeds C_FP / (C_FP + C_FN) — the threshold probability falls as missing a success gets relatively more expensive. For selection utility, the Brogden–Cronbach–Gleser model prices a procedure as ΔU = N·T·r·SD_y·Z̄ − C (hires × tenure × validity × SD of performance value × mean standardized predictor score of those selected, minus cost). Mechanism: validity only pays when multiplied by selection intensity (Z̄, driven by selection ratio), performance-value spread (SD_y), and volume — a valid tool used to pick 90% of applicants buys little: Z̄ ≈ 0.20 (vs ≈1.0 at a 38% selection ratio), so utility is small, not literally zero — price it, don't assume it.</p>
+<h2>The practice</h2>
+<ol><li>Cost both errors with the decision owner in the room; record ranges, not point pretenses.</li><li>Derive the threshold probability from the cost ratio; translate back to a score cutoff via calibration data.</li><li>For utility, state N, T, r (observed, local or meta-analytic with source), SD_y estimation method, selection ratio → Z̄, and total cost C.</li><li>Sensitivity-test r and SD_y at half and double; report the range, and find the break-even r.</li><li>Subtract the utility of the current process — incremental value is the only honest claim.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Cost quoted, benefit as r</td><td>“$400/head for r = .3” — incommensurable</td><td>Convert both to money via BCG with assumptions stated</td></tr><tr><td>SD_y invented to win the argument</td><td>Utility scales linearly with a guessed SD_y</td><td>Use a documented SD_y method; sensitivity-test it</td></tr><tr><td>Selection ratio near 1.0</td><td>Valid tool, Z̄ → 0 (0.20 at 90% selected), utility shrinks toward −C</td><td>Fix the funnel or drop the tool; validity needs selectivity</td></tr><tr><td>Gross utility claimed</td><td>New tool credited for value the old process already produced</td><td>Report incremental ΔU over status quo</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> Synthetic program: N = 50 hires, T = 2 years, r = .30, SD_y = $20,000, Z̄ = 1.0, total cost C = $80,000. ΔU = 50 × 2 × .30 × 20,000 × 1.0 − 80,000 = $600,000 − $80,000 = $520,000 over two years. At r = .15 (half the assumed validity), ΔU = $300,000 − $80,000 = $220,000; break-even r = 80,000 / (50 × 2 × 20,000 × 1.0) = .04. Separately, if C_FP = $30,000 and C_FN = $90,000, the threshold probability is 30/(30+90) = .25: advance anyone with better than a 25% success chance — a deliberately permissive gate, because misses cost triple.</p>
+<h2>Check yourself</h2>
+<ol><li>C_FP = $10k, C_FN = $10k. Threshold probability? What if C_FN rises to $30k?</li><li>Why does utility collapse as the selection ratio approaches 1.0, however valid the tool?</li><li>Your utility estimate doubles when SD_y doubles. What does that tell you about how to present it?</li><li>Break-even validity is .04 and your validity CI is [.02, .38]. What is the honest recommendation?</li></ol>
+<details><summary>Answer key</summary><p>1. .50; then 10/(10+30) = .25 — costlier misses lower the bar. 2. Z̄ → 0 when nearly everyone is selected; there is no selection for validity to improve. 3. The estimate is only as credible as SD_y; present a sensitivity range with the SD_y method named. 4. The CI includes values below break-even, so value is plausible but not established; pilot to narrow r, or decide explicitly under uncertainty.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A one-page utility memo: cost ratio, threshold probability, BCG inputs with sources, sensitivity range, break-even r, incremental claim.</p>
+<h2>Limits — what this does not do</h2>
+<p>Utility models price expected value under assumptions; they do not prove the validity input, the SD_y, or that performance value is really monetizable. They also say nothing about fairness or legality of the resulting selections.</p>
+<h2>Further</h2>
+<ul><li>Brogden, H. E. (1949). When testing pays off. <em>Personnel Psychology, 2</em>, 171–183. <a href="https://doi.org/10.1111/j.1744-6570.1949" rel="noopener">https://doi.org/10.1111/j.1744-6570.1949</a>.tb01397.x (accessed 2026-12-13)</li><li>Cronbach, L. J., &amp; Gleser, G. C. (1965). <em>Psychological Tests and Personnel Decisions</em> (2nd ed.). University of Illinois Press. Print; no URL cited.</li><li>Cascio, W. F., &amp; Boudreau, J. W. (2011). <em>Investing in People</em> (2nd ed.). FT Press. Print; no URL cited.</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-1-decision-gates.html">← 3.1 Decision Gates: Turning Scores into Decisions</a><span><a href="4-1-program-evaluation-design.html">4.1 Program Evaluation: Did It Work, or Did It Happen? →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

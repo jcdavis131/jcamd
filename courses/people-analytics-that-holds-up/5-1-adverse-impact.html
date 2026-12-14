@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.1 Adverse Impact: Selection Rates and the Four-Fifths Rule — JC Davis Courses</title>
+<meta name="description" content="Adverse Impact: Selection Rates and the Four-Fifths Rule — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">5 · AI-hiring audits and adverse impact · Lesson 5.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Adverse Impact: Selection Rates and the Four-Fifths Rule</h1>
+<p class="meta">Feeds: Adverse-impact section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A hiring process selects 30% of one group and 20% of another. One stakeholder calls it discrimination, another calls it a rounding error, and neither has computed anything. Adverse-impact analysis exists to replace that argument with arithmetic: selection rates, impact ratios, statistical and practical significance, and then the harder questions about job-relatedness and alternatives.</p>
+<h2>The principle</h2>
+<p><strong>Rule: compute impact ratios at every stage, and treat four-fifths as a screening convention, not a verdict.</strong> Under the Uniform Guidelines on Employee Selection Procedures (UGESP, 1978; 29 CFR Part 1607), a selection rate for any race, sex, or ethnic group below four-fifths (80%) of the highest group's rate “will generally be regarded” as evidence of adverse impact — with explicit qualifications in both directions: smaller differences may still constitute adverse impact if statistically and practically significant, and larger differences may not if based on small numbers. <strong>Status as of 2026-12-13:</strong> on 2026-12-08 the EEOC voted 2–1 to approve a final rule rescinding UGESP's selection standards (recordkeeping provisions retained), effective 30 days after Federal Register publication, which had not occurred as of this writing; Title VII's disparate-impact provisions themselves are statutory and unchanged by that vote. Teach the arithmetic as durable method, verify current legal status before relying on it, and get counsel for legal conclusions — this lesson is not legal advice.</p>
+<h2>The practice</h2>
+<ol><li>Define applicant pool and stage precisely; compute selection rates by group at each stage and overall (bottom-line-only analysis can hide a discriminatory stage).</li><li>Compute impact ratios vs the highest-rate group; flag &lt; 0.80 for investigation.</li><li>Add statistical significance (e.g., two-proportion z / Fisher exact for small cells) and practical significance (shortfall: how many additional selections to reach four-fifths).</li><li>If impact is found: examine job-relatedness/validity evidence for that stage (Module 1) and search for equally valid, less adverse alternatives.</li><li>Document pool definitions, exclusions, and small-cell handling so the analysis is reproducible.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Bottom line only</td><td>Overall ratio fine, one stage screens out a group</td><td>Stage-by-stage impact ratios</td></tr><tr><td>Four-fifths treated as law</td><td>0.81 declared “legal,” 0.79 declared “illegal”</td><td>Screening convention; add significance, shortfall, validity, alternatives</td></tr><tr><td>Small cells over-read</td><td>2/3 vs 1/5 selections → dramatic ratio</td><td>Exact tests, pooled periods with care, report n with every rate</td></tr><tr><td>Impact found, validity assumed</td><td>“The test is validated” ends inquiry</td><td>Validity for this use/population plus alternatives search</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> Synthetic stage: Group A 200 applicants, 60 selected (30%); Group B 200 applicants, 40 selected (20%). Impact ratio for B = .20/.30 = 0.67, below four-fifths. Pooled rate = .25; SE of difference = √(.25 × .75 × (1/200 + 1/200)) ≈ .043; z = .10/.043 ≈ 2.31, p ≈ .02. Shortfall: four-fifths of A's rate is 24%, i.e., 48 selections for B — 8 more than observed. Report all four numbers (rates, ratio, p, shortfall); then the investigation turns to whether this stage is job-related and whether an equally valid alternative with less impact exists.</p>
+<h2>Check yourself</h2>
+<ol><li>Rates 30% vs 20%, n = 200 each. Impact ratio and shortfall to four-fifths?</li><li>Impact ratio 0.85 but p &lt; .001 at very large n. Cleared?</li><li>Impact ratio 0.50 from 4/10 vs 2/10 selections. What do you report?</li><li>Overall process shows no adverse impact but stage 2 does. Does the bottom line settle it?</li></ol>
+<details><summary>Answer key</summary><p>1. 0.67; four-fifths target is 24% of 200 = 48, shortfall 8 selections. 2. Not automatically: UGESP itself notes smaller differences may constitute adverse impact when statistically and practically significant. Investigate. 3. Rates with n, exact test, and a statement that the estimate is unstable; pool periods or stages only with justification. No dramatic headline. 4. No. Stage-level analysis is required precisely because a clean bottom line can mask a stage with impact (and vice versa).</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>An adverse-impact table for one real or synthetic process: stage rates, ratios, significance, shortfall, and next investigation steps.</p>
+<h2>Limits — what this does not do</h2>
+<p>Impact ratios describe outcomes, not intent and not legality; they cannot by themselves prove or disprove discrimination. Legal standards change — the December 2026 UGESP rescission vote is a live example — so legal reliance requires current counsel, not a course.</p>
+<h2>Further</h2>
+<ul><li>Uniform Guidelines on Employee Selection Procedures (1978), 29 CFR Part 1607, §1607.4(D). <a href="https://www.govinfo.gov/con" rel="noopener">https://www.govinfo.gov/con</a>tent/pkg/CFR-2025-title29-vol4/xhtml/CFR-2025-title29-vol4-sec1607-4.html (accessed 2026-12-13)</li><li>EEOC (2026-12-08). "EEOC Approves Final Rule Rescinding Uniform Guidelines on Employee Selection Procedures" (press release; rule effective 30 days after Federal Register publication, unpublished as of 2026-12-13). Cited bibliographically — no stable direct URL verified at writing; corroborating secondary report: Seyfarth Shaw, "EEOC Rescinds EEO-1 Reporting and Uniform Guidelines on Employee Selection Procedures," 2026-12-08, <a href="https://www.seyfar" rel="noopener">https://www.seyfar</a>th.com/news-insights/eeoc-rescinds-eeo-1-reporting-and-uniform-guidelines-on-employee-selection-procedures.html (accessed 2026-12-13)</li><li>Griggs v. Duke Power Co., 401 U.S. 424 (1971). Case citation; no URL cited.</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-2-causal-inference-power.html">← 4.2 Causal Inference and Power: Small Samples, Honest Claims</a><span><a href="5-2-ai-hiring-audits.html">5.2 AI-Hiring Audits: Auditing the Vendor&#x27;s Claims →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

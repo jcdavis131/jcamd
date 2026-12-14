@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1 Milestones — JC Davis Courses</title>
+<meta name="description" content="Milestones — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Plan · Lesson 2.1 · 20 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Milestones</h1>
+<p class="meta">Feeds: milestone log with done-checks and actuals vs cap</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Capstones fail by drift, not by difficulty: the SPEC quietly changes, the gate gets easier, the review happens after launch. Milestones with done-checks make drift visible while it is still cheap.</p>
+<h2>The principle</h2>
+<p><strong>Every milestone ends at a check a stranger could run.</strong> Plan → Build → Iterate → Refine → Ship → Review → Critique → Repeat — and the critique seat is seated before anything consequential, not after.</p>
+<h2>The practice</h2>
+<table><thead><tr><th scope="col">#</th><th scope="col">Milestone</th><th scope="col">Done-check (evidence, not vibes)</th><th scope="col">Typical time*</th></tr></thead><tbody><tr><td>M0</td><td>Scope + mandala</td><td>Scope statement passes the 5-question test (01)</td><td>1h</td></tr><tr><td>M1</td><td>Baseline measured</td><td>Baseline number + source + date in the package</td><td>1–2h</td></tr><tr><td>M2</td><td>SPEC + evidence contract signed</td><td>Contract (03) complete <strong>before</strong> build; kill criterion written</td><td>1h</td></tr><tr><td>M3</td><td>Build slice</td><td>Runnable artifact; briefs + output contracts logged</td><td>2–4h</td></tr><tr><td>M4</td><td>Sealed gate packaged</td><td>Starter, visible self-check, sealed inputs held by another seat; anchors measured (04)</td><td>1h</td></tr><tr><td>M5</td><td>Gate executed once</td><td>Verifier output + score with tokens/steps/time/cost; FAIL recorded, not retried away</td><td>0.5h</td></tr><tr><td>M6</td><td>Picky review</td><td>Independent review record (05); every defect has a minimal failing input or is demoted to a risk-tagged open question</td><td>1h</td></tr><tr><td>M7</td><td>Decision + ship/kill</td><td>Typed decision logged (06); ship evidence (live read / merged / delivered) or kill write-up</td><td>0.5h</td></tr><tr><td>M8</td><td>Retrospective</td><td>Mistake→lesson pairs (what/why/fix/prevents); calls-vs-cap actuals; non-claims restated</td><td>0.5h</td></tr></tbody></table>
+<p>\* Labeled estimates for planning; they sum to 9–12h total, including the 280 minutes (4.7h) of guided pack work in files 01–12, which largely happens inside M0–M8 rather than on top of it. Your log records actuals. A milestone that takes 3× its estimate is data, not disgrace — hiding it is the defect.</p>
+<h3>Rules that bind every milestone</h3>
+<ul><li><strong>Rebase before updating.</strong> Before each milestone, re-check the live state (current code, current data, current served bytes) against the plan. Never build from a stale plan against a moved platform.</li><li><strong>SPEC is the contract.</strong> Mid-flight design changes re-route to review and are logged as typed decisions; never silently reinterpreted.</li><li><strong>Constraint first.</strong> Name the one constraint with evidence (identify → exploit → subordinate → elevate → repeat <a href="sources.html#s5">[S5]</a>); work at a non-constraint is inventory, not throughput.</li><li><strong>Honest 503.</strong> Blocked is a reportable state with a named blocker. Fake success at any milestone fails the capstone outright (see 08).</li><li><strong>Log even no-change.</strong> A milestone with no movement still gets a log line: what was checked, what was found, what is next.</li></ul>
+<h3>Milestone log template (copy into your package)</h3>
+<pre><code>| # | Date | Done-check result (pointer) | Calls vs cap | Blocker / decision |
+|---|---|---|---|---|
+| M0 | | scope.md §… | 0/200 | — |</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Contract after build</td><td>Kill criterion conveniently met</td><td>M2 gate: no build artifacts dated before contract signature</td></tr><tr><td>Review after ship</td><td>Picky finds the defect users found first</td><td>M6 precedes M7; ship decision cites the review</td></tr><tr><td>Silent scope growth</td><td>Mandala unchanged, project doubled</td><td>Rebase step + typed decision for every scope change</td></tr><tr><td>Estimate theater</td><td>Actuals never recorded</td><td>Calls-vs-cap column is a rubric line, not decoration</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>M5 gate FAILs. Next milestone? Still M6/M7 — review the failure, log the kill or pivot decision. A documented kill can pass the capstone.</li><li>You want to change the kill criterion at M4 because it looks harsh. That is a typed decision with reviewer sign-off, recorded before M5 — or it is gate-rigging.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The milestone log, complete M0–M8, each row pointing at evidence.</p>
+<h2>Limits</h2>
+<p>Milestones discipline sequence and honesty; they cannot make a weak project strong. That judgment lives in the rubric (08).</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="01-capstone-brief.html">← 1.1 The capstone brief</a><span><a href="03-evidence-contract-template.html">3.1 Evidence contract template →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

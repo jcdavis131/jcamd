@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.2 Causal Inference and Power: Small Samples, Honest Claims — JC Davis Courses</title>
+<meta name="description" content="Causal Inference and Power: Small Samples, Honest Claims — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">4 · Program evaluation and causal inference · Lesson 4.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Causal Inference and Power: Small Samples, Honest Claims</h1>
+<p class="meta">Feeds: Power/precision section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A pilot with 38 people per arm finds “no significant effect” and the program is killed — or finds p = .04 with an implausibly huge effect and is scaled. Both are power failures: the study could only ever detect effects too large to be plausible, so its verdicts, in either direction, were noise. People analytics lives at small n; pretending otherwise is the field's most expensive habit.</p>
+<h2>The principle</h2>
+<p><strong>Rule: state the smallest effect you could detect before you collect data, and judge results against the smallest effect worth caring about.</strong> Power depends on effect size, n, α, and design; the minimum detectable effect (MDE) at 80% power for a two-group comparison is roughly d ≈ 2.8 × √(2/n_per_group). Mechanism of the twin failure: underpowered studies that reach significance systematically overestimate effects (the winner's curse / Type M error), while non-significance in them is nearly uninformative. Lakens (2022) frames sample-size justification around the smallest effect size of interest (SESOI), precision, or resource constraints — each stated, none silent. Staggered rollouts add a second trap: two-way fixed-effects DiD can be badly biased under heterogeneous effects; group-time estimators (Callaway &amp; Sant'Anna, 2021) avoid using already-treated units as controls.</p>
+<h2>The practice</h2>
+<ol><li>Define the SESOI in outcome units with the decision owner (“worth scaling if ≥ 3 points”).</li><li>Compute MDE/power for the feasible n; if MDE &gt; SESOI, redesign (more units, longer window, better outcome measure, within-person design) or downgrade the claim to descriptive.</li><li>Report effects with CIs against the SESOI band, not p-values alone; use equivalence logic before claiming “no effect.”</li><li>For staggered adoption, use group-time DiD estimators and show event-study pre-trends.</li><li>Never compute “observed power” from the observed effect; it repackages the p-value.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>“No effect” from n = 38/arm</td><td>MDE was d ≈ 0.64; plausible effects invisible</td><td>Report MDE and CI vs SESOI; claim only what precision licenses</td></tr><tr><td>Significant pilot, huge effect</td><td>Winner's curse; scale-up regresses to small</td><td>Shrink expectations; replicate before scaling</td></tr><tr><td>Observed power reported</td><td>Circular restatement of p</td><td>Sensitivity/MDE analysis at fixed design instead</td></tr><tr><td>TWFE DiD on staggered rollout</td><td>Already-treated units serve as controls; biased average</td><td>Group-time ATT estimators (Callaway &amp; Sant'Anna, 2021)</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> A synthetic pilot has 40 people per arm. MDE at 80% power ≈ 2.8 × √(2/40) ≈ 0.63 SD — only a very large effect is detectable. If the SESOI is d = 0.30, required n ≈ 2 × (2.8/0.30)² ≈ 175 per arm. For a validity correlation, detecting r = .20 at 80% power needs n ≈ 194. The pilot as designed cannot distinguish “program works modestly” from “program does nothing,” so its honest deliverable is feasibility and variance estimates for designing the real study — labeled as such, that is valuable; labeled as an impact verdict, it is not.</p>
+<h2>Check yourself</h2>
+<ol><li>n = 40/arm, SESOI d = 0.30, result p = .31. What may you conclude?</li><li>Why do significant results from underpowered studies overestimate effects?</li><li>What is wrong with reporting observed power = 23% after a non-significant result?</li><li>Your rollout staggers across regions over 6 quarters. Why not plain two-way fixed effects?</li></ol>
+<details><summary>Answer key</summary><p>1. Almost nothing about impact: MDE ≈ 0.63 &gt; SESOI, so the CI will include both zero and worthwhile effects. Report precision, not a verdict. 2. Only lucky, upward-noise draws cross the significance threshold at small n, so published/significant estimates are selected for exaggeration (Type M). 3. It is a deterministic transform of the p-value and adds no information; sensitivity (MDE) analysis is the informative calculation. 4. TWFE uses already-treated units as controls and can weight comparisons negatively under effect heterogeneity; group-time estimators make clean comparisons explicit.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A power/precision statement for one study: SESOI, MDE at feasible n, design changes considered, and the exact claim the precision licenses.</p>
+<h2>Limits — what this does not do</h2>
+<p>Power analysis cannot rescue a design whose identifying assumption fails, and larger n does not fix bias — it estimates the wrong quantity more precisely. MDE formulas here are approximations; clustered designs need design-effect adjustments.</p>
+<h2>Further</h2>
+<ul><li>Lakens, D. (2022). Sample size justification. <em>Collabra: Psychology, 8</em>(1), 33267. <a href="https://doi.org/10.1525/co" rel="noopener">https://doi.org/10.1525/co</a>llabra.33267 (accessed 2026-12-13)</li><li>Cohen, J. (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Lawrence Erlbaum. Print; no URL cited.</li><li>Gelman, A., &amp; Carlin, J. (2014). Beyond power calculations. <em>Perspectives on Psychological Science, 9</em>, 641–651. <a href="https://doi.org/10.1177/1745691614551642" rel="noopener">https://doi.org/10.1177/1745691614551642</a> (accessed 2026-12-13)</li><li>Callaway, B., &amp; Sant'Anna, P. H. C. (2021). <em>Journal of Econometrics, 225</em>, 200–230. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001" rel="noopener">https://doi.org/10.1016/j.jeconom.2020.12.001</a> (accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-1-program-evaluation-design.html">← 4.1 Program Evaluation: Did It Work, or Did It Happen?</a><span><a href="5-1-adverse-impact.html">5.1 Adverse Impact: Selection Rates and the Four-Fifths Rule →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

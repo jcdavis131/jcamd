@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.2 AI-Hiring Audits: Auditing the Vendor&#x27;s Claims — JC Davis Courses</title>
+<meta name="description" content="AI-Hiring Audits: Auditing the Vendor&#x27;s Claims — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">5 · AI-hiring audits and adverse impact · Lesson 5.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">AI-Hiring Audits: Auditing the Vendor&#x27;s Claims</h1>
+<p class="meta">Feeds: AI-audit section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>An AI screening vendor promises “bias-free, validated, 30% better hires.” The validation study is a two-page PDF with no sample description, the bias audit is the vendor's own, and the model updates silently every month. Every failure from Modules 1–4 is present at once, plus a new one: the instrument changes after you validate it.</p>
+<h2>The principle</h2>
+<p><strong>Rule: an AI hiring tool is a selection procedure — hold it to the same validity, reliability, invariance, and impact standards, plus version control.</strong> SIOP's 2022 statement on AI-based assessments lists five requirements: fair/unbiased scores, clear job relatedness of content and scoring, accurate prediction of job performance, consistent scores on re-assessment, and documentation sufficient for verification and auditing. Raghavan, Barocas, Kleinberg, &amp; Levy (2020), auditing vendor claims and practices, found public validation disclosure thin and fairness claims often anchored to the four-fifths rule alone. Jurisdictions increasingly require independent bias audits and candidate notice — e.g., New York City Local Law 144 (enforced since 2023-07-05) requires an independent bias audit within the prior year, published summary, and advance notice for automated employment decision tools; verify current requirements where you operate. This lesson is method, not legal advice.</p>
+<h2>The practice</h2>
+<ol><li>Demand the validation dossier: job analysis linkage, criterion, sample, observed (not only corrected) validity with CIs, subgroup analyses, and the exact model version studied.</li><li>Require an independent bias audit on your applicant flow (selection/scoring rates and impact ratios by sex, race/ethnicity, and intersectional categories), repeated on a schedule and after material model changes.</li><li>Pin the version: contract for change notification, re-validation triggers, and audit rights; log score distributions by group continuously (drift is a validity event).</li><li>Check the target variable: a model trained to predict “who got hired/promoted historically” learns historical decisions, including their biases, not job performance.</li><li>Provide candidate notice, accommodation/alternative process, and a human review path with real authority — and log overrides (Lesson 3.1).</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Vendor self-audit accepted</td><td>“Bias-free” certified by the seller</td><td>Independent audit on your flow, published summary where required</td></tr><tr><td>Training target = past decisions</td><td>Model reproduces historical bias at scale</td><td>Audit the label; prefer performance criteria with known quality</td></tr><tr><td>Silent model updates</td><td>Validated version ≠ deployed version</td><td>Version pinning, change notice, re-validation triggers</td></tr><tr><td>Four-fifths pass = fairness proof</td><td>No validity, invariance, or error-rate analysis</td><td>Full Module 1/2/5 evidence stack; ratio is one screen</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> A synthetic AI screen scores 1,000 synthetic applicants (Group A n = 700, Group B n = 300); “scoring rate” = share at or above the vendor's fixed cut score, set at the pooled median of a prior reference pool (not this pool's own median — against its own median the pooled above-median share would be ≈50% by definition, so group rates and group sizes must be stated together, as here). Group A: 54% at/above cut (378/700); Group B: 41% (123/300); impact ratio = .41/.54 ≈ 0.76, below four-fifths. The vendor replies that overall validity is r = .35 — from a synthetic vendor study on a different job family, corrected for range restriction, version unspecified. Audit verdict: three independent gaps (impact below the screening convention on local flow, validity evidence not transportable as documented, version unpinned), each sufficient to pause deployment pending evidence. Note what the audit does not claim: that the tool is discriminatory as a legal matter, or that a different threshold fixes it.</p>
+<h2>Check yourself</h2>
+<ol><li>Vendor validity r = .35, corrected, other job family, version unspecified. Name three transportability gaps.</li><li>Why is “predict who we hired last year” a dangerous training target?</li><li>Local impact ratio 0.76, vendor audit says 0.93 on their pooled clients. Which governs your decision, and why?</li><li>The model retrains monthly on new data. What must the contract and monitoring plan contain?</li></ol>
+<details><summary>Answer key</summary><p>1. Different job/population, corrected rather than observed coefficient, and unknown model version — plus missing criterion quality and CIs. 2. The label encodes past human decisions and their biases and constraints; the model learns to imitate the process, not to predict performance. 3. Your local flow: impact is a property of tool × pool × cutoff; pooled vendor numbers can mask local impact. 4. Version identification, advance change notice, re-validation and re-audit triggers, continuous score/impact monitoring, and rollback rights.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>An AI-tool audit plan: dossier checklist with gaps marked, independent-audit specification, version/drift controls, notice and human-review path.</p>
+<h2>Limits — what this does not do</h2>
+<p>An audit cannot prove a tool is unbiased in general — only that specified metrics on specified data at a specified version did or did not clear specified bars. Requirements vary by jurisdiction and change; confirm current law with counsel before deployment.</p>
+<h2>Further</h2>
+<ul><li>SIOP (2022). Statement on the use of artificial intelligence for hiring. <a href="https://www.siop.org/Por" rel="noopener">https://www.siop.org/Por</a>tals/84/docs/SIOP%20Statement%20on%20the%20Use%20of%20Artificial%20Intelligence.pdf?ver=mSGVRY-z_wR5iIuE2NWQPQ%3D%3D&amp;emulatemode=2 (accessed 2026-12-13)</li><li>Raghavan, M., Barocas, S., Kleinberg, J., &amp; Levy, K. (2020). Mitigating bias in algorithmic hiring. <em>Proceedings of FAT</em> 2020*, 469–481. <a href="https://doi.org/10.1145/3351095.3372828" rel="noopener">https://doi.org/10.1145/3351095.3372828</a> (accessed 2026-12-13)</li><li>NYC Local Law 144 of 2021 (Admin. Code §§20-870–20-874); DCWP enforcement from 2023-07-05. Statute citation; verify current text with counsel.</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="5-1-adverse-impact.html">← 5.1 Adverse Impact: Selection Rates and the Four-Fifths Rule</a><span><a href="assessment.html">Assessment →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

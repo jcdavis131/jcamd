@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.1 Anatomy of a Skill: Playbooks the Agent Opens Itself — JC Davis Courses</title>
+<meta name="description" content="Anatomy of a Skill: Playbooks the Agent Opens Itself — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Skills as playbooks · Lesson 3.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Anatomy of a Skill: Playbooks the Agent Opens Itself</h1>
+<p class="meta">Feeds: Module 3 artifact — one SKILL.md with trigger description and progressive disclosure</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>You re-explain the same workflow every session: how releases work here, what the report format is, which checks run first. Pasting it into every prompt bloats context; keeping it in your head makes you the bottleneck. Repeated procedure belongs in a file the agent loads when — and only when — the task matches.</p>
+<h2>The principle</h2>
+<p><strong>A skill is a folder of instructions, scripts, and resources loaded by progressive disclosure: metadata always, body on match, linked files on demand.</strong> Claude Code skills follow the Agent Skills open standard: a <code>SKILL.md</code> with instructions that Claude adds to its toolkit, invocable by command or loaded automatically when relevant [S4, S5]. Mechanism: the short name+description is the always-loaded trigger surface (cheap); the full procedure costs context only on tasks that need it. That is lesson 2.2's budget logic applied to know-how. Skills differ from subagents: skills are reusable content loadable into any context; subagents are isolated workers <a href="sources.html#s5">[S5]</a>. Choose by whether you need knowledge or isolation.</p>
+<h2>The practice</h2>
+<ol><li><strong>One skill, one job.</strong> If the description needs "and" twice, split it. A skill that does everything triggers for nothing.</li><li><strong>Description is the trigger:</strong> what it does + when to use it, in the words a request would actually contain. This line is read constantly; the body is read on match. Write it like a routing rule.</li><li><strong>Body = procedure, not essay:</strong> steps in order, exact artifacts, done-check, escalation when blocked, and the do-not list. Include 2–3 examples, one of them an honest "out of scope / I don't know."</li><li><strong>Push bulk down a level:</strong> long references, schemas, and templates in linked files the body points to ("for the schema, read <code>reference/schema.md</code>"); deterministic steps as scripts the agent runs, so only output enters context.</li><li><strong>Control invocation:</strong> consequential skills (deploy, send, spend) should be human-invoked only where your platform supports it; background knowledge skills can auto-load. <a href="sources.html#s4">[S4]</a> documents invocation control in Claude Code; check your platform's equivalent.</li><li><strong>Version it</strong> with the project. A skill is code-adjacent: review changes, keep history, retire stale ones.</li></ol>
+<p>Minimal skill skeleton:</p>
+<pre><code>release-checklist/
+  SKILL.md            # frontmatter: name + description (trigger)
+                      # body: steps, done-check, do-not list, examples
+  reference/gates.md  # loaded only when a step points here
+  scripts/check.sh    # deterministic checks; output only enters context</code></pre>
+<pre><code>---
+name: release-checklist
+description: Run the pre-release checklist (tests, changelog, version
+  bump, deploy gate). Use when the user asks to release, ship, or
+  deploy, or mentions a version tag.
+---</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Vague description</td><td>Skill never triggers, or triggers everywhere</td><td>Rewrite as routing rule with request vocabulary</td></tr><tr><td>Monster skill</td><td>Body loads 10k tokens for a 3-step job</td><td>Split; push references/scripts down a level</td></tr><tr><td>Prose where script belongs</td><td>Agent re-derives checks, inconsistently</td><td>Deterministic step → bundled script</td></tr><tr><td>Stale skill</td><td>Procedure describes last year's process</td><td>Version, review on change, retire ruthlessly</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's standing builder-toolkit rules and unpublished tutorial, Appendix A; internal-only.] Standing practice here: reusable workflows live as named skills with progressive disclosure (name+description at start, full <code>SKILL.md</code> on activation, scripts on demand), and copy-paste templates — brief, runbook, scorecard — ship as appendix artifacts learners edit rather than admire. The template you have edited beats the perfect one you have not.</p>
+<h2>Check yourself</h2>
+<ol><li>Skill vs subagent for "review PRs our way"? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Skill: reusable procedure loaded into whatever context reviews. Subagent if you need isolated execution returning a summary <a href="sources.html#s5">[S5]</a>.&lt;/details&gt;</li><li>Your skill body is 800 lines, mostly a schema. Fix? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Move schema to a linked reference; body points to it. Progressive disclosure is the point.&lt;/details&gt;</li><li>A deploy skill auto-triggers from a casual mention. Defect? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Yes — consequential skills get human-only invocation where supported <a href="sources.html#s4">[S4]</a>, plus a Module 5 gate.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>One real <code>SKILL.md</code> for your project: trigger description, ordered procedure, done-check, do-not list, one out-of-scope example, and at least one linked reference or script. Rubric pass: a stranger can predict when it triggers; body is procedure not essay; bulk lives a level down.</p>
+<h2>Limits — what this does not do</h2>
+<p>A skill does not add tools, permissions, or truth; it adds procedure. Bad procedure, faithfully loaded, produces consistent bad work — which is why lesson 3.2 tests skills like software. Non-claim: trigger reliability varies by platform/model; measure yours (3.2) instead of assuming the description works.</p>
+<h2>Further</h2>
+<ul><li id="s4"><a href="sources.html#s4">[S4]</a> Anthropic, Extend Claude with skills (Claude Code docs, accessed 2026-12-13)</li><li id="s5"><a href="sources.html#s5">[S5]</a> Anthropic, Extend Claude Code (official docs, accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-2-context-is-a-budget.html">← 2.2 Context Is a Budget: Curate Every Token</a><span><a href="3-2-test-a-skill.html">3.2 Test a Skill Like Software →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

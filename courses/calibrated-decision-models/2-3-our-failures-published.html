@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.3 Our failures, published — JC Davis Courses</title>
+<meta name="description" content="Our failures, published — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Calibration, measured · Lesson 2.3 · 10 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Our failures, published</h1>
+<p class="meta">Feeds: Quiz Q8</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A calibration page showing only passes teaches nothing and convinces nobody. The credibility of a gate comes from the failures it caught — so this lesson publishes ours, with n and limits attached.</p>
+<h2>The principle</h2>
+<p><strong>A gate you never fail is decoration; publish the FAILs beside the PASSes, each with n (or its absence named), setting, and what it cannot prove.</strong> Our gate: ECE &lt; 0.05 is the pass side; at or above 0.05 a model is advisory-only and never sole basis, enforced in the socket validator <a href="sources.html#s14">[S14]</a>. Passing the gate is necessary, not sufficient, for sole-basis authority: gate-pass batteries in the socket sit at authority <code>propose</code>, and sole basis additionally needs a held-out win plus a human decision <a href="sources.html#s14">[S14]</a>.</p>
+<h2>The practice — the record, as measured</h2>
+<table><thead><tr><th scope="col">Head / arm</th><th scope="col">ECE</th><th scope="col">n</th><th scope="col">Verdict</th><th scope="col">Limit</th></tr></thead><tbody><tr><td>Router L0</td><td>0.0428</td><td>154</td><td>PASS</td><td>Small slice; smoke pick overconfident at 0.913, named <a href="sources.html#s14">[S14]</a></td></tr><tr><td>Ranker L3</td><td>0.0469 (4-bit 0.0312)</td><td>36 in manifest</td><td>PASS</td><td>Tiny n; directional only <a href="sources.html#s14">[S14]</a></td></tr><tr><td>Critic L2</td><td>0.1370</td><td>not recorded in source record</td><td><strong>FAIL</strong></td><td>Advisory only; never sole basis. Missing n is itself a reporting defect — treat the value as directional until re-measured with n <a href="sources.html#s14">[S14]</a></td></tr><tr><td>Learned verifier L1 v1</td><td>0.0574</td><td>111</td><td><strong>FAIL</strong></td><td>Acc 0.6126 (68/111) vs majority 0.6036 (67/111), +1 item <a href="sources.html#s14">[S14]</a></td></tr><tr><td>Learned verifier L1 v2</td><td>0.0837</td><td>193</td><td><strong>FAIL</strong></td><td>Acc 0.7098 = majority exactly; both pre-registered clauses failed <a href="sources.html#s15">[S15]</a></td></tr><tr><td>Tiny router, Brier loss alone (exp. 1 slice)</td><td>0.1061</td><td>154</td><td><strong>FAIL</strong></td><td>Proper-scoring training alone didn't calibrate <a href="sources.html#s13">[S13]</a></td></tr><tr><td>Tiny router, Brier loss alone (exp. 2, gradient-matched, separate experiment)</td><td>0.0680</td><td>770 OOF</td><td><strong>FAIL</strong></td><td>Not the exp. 1 arm improving — a different run; still fails alone <a href="sources.html#s13">[S13]</a></td></tr><tr><td>Brier + temperature</td><td>0.0126</td><td>770 OOF</td><td>PASS</td><td>Rows exposed in prior experiments; not sealed <a href="sources.html#s13">[S13]</a></td></tr><tr><td>CE + temperature</td><td>0.0162</td><td>770 OOF</td><td>PASS</td><td>Same exposure caveat; log loss beat Brier+temp <a href="sources.html#s13">[S13]</a></td></tr><tr><td>CE + temperature, fresh partition</td><td>0.0179</td><td>386 holdout</td><td>PASS</td><td>Fresh-seed grouped split, evaluated once; still not sealed <a href="sources.html#s13">[S13]</a></td></tr></tbody></table>
+<p>Read the pattern, not just the rows. (1) Temperature was the mechanism: CE alone 0.0466→0.0162 with cross-fitted temperature at identical accuracy 0.9636 <a href="sources.html#s13">[S13]</a>. (2) Per-head slicing mattered: pooled 0.0162 hid tier 0.0046 vs action 0.0279 <a href="sources.html#s13">[S13]</a>. (3) The L1 v2 double-fail was diagnostic, not just disappointing: accuracy pinned at majority says label semantics are the ceiling, so the deterministic gate stayed authority and nothing was promoted <a href="sources.html#s15">[S15]</a>. (4) Every PASS here is non-promotion-grade: exposed rows, clustered decisions (770 decisions / 385 sources), a near-trivial tier head (379/385 one class) <a href="sources.html#s13">[S13]</a>. Sealed confirmation is still owed before any authority claim.</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Pass-only reporting</td><td>Gate looks decorative; trust collapses on first miss</td><td>Publish FAILs with n and disposition</td></tr><tr><td>Pooled-only ECE</td><td>Broken head hides inside a pass</td><td>Per-head ECE; worst slice gates</td></tr><tr><td>Promotion on exposed rows</td><td>"Sealed" claim that isn't</td><td>Label exposure; fresh labels before authority</td></tr><tr><td>Retraining past a label ceiling</td><td>Bigger model, same majority accuracy</td><td>Diagnose semantics before scaling</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>L1 v2 was pre-registered with two clauses: beat majority by 3 points and ECE&lt;0.05. Result: accuracy exactly majority, ECE 0.0837, n=193 <a href="sources.html#s15">[S15]</a>. At n=193 the smallest detectable margin is ~9.2 points (4.1), so the +3 bar was itself underpowered — and the observed effect was zero anyway. Verdict: fail both, promote nothing, redirect work to labels. A gate that can say that sentence is worth more than a pass.</p>
+<h2>Check yourself</h2>
+<ol><li><em>L3 ECE 0.0312 at n=36 passes. Sole basis?</em> No — gate-pass puts it at authority <code>propose</code> in the socket, and n=36 is directional; sole basis still needs held-out win + human word <a href="sources.html#s14">[S14]</a>.</li><li><em>CE+temp ECE 0.0162 beats vendor ECEs in 1.2. Claim best?</em> No — different task, exposed rows, clustered n <a href="sources.html#s13">[S13]</a><a href="sources.html#s9">[S9]</a>.</li><li><em>Verifier ties majority. Next move: bigger model?</em> No — label semantics ceiling; fix labels/gate design first <a href="sources.html#s15">[S15]</a>.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>A gate record for one of your models in the table format above: ECE, n, verdict, limit, disposition. Pass bar: a FAIL you actually honored is included, or its absence is explained.</p>
+<h2>Limits — what this does not do</h2>
+<p>These are our tasks, our labels, our slices. They transfer as method, not as numbers: your ECE gate threshold, n, and failure pattern must be measured on your decisions.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s13">[S13]</a> proof experiments 1–4 · <a href="sources.html#s14">[S14]</a> socket + manifests · <a href="sources.html#s15">[S15]</a> gate noise record.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-2-temperature-platt-isotonic.html">← 2.2 Temperature, Platt, isotonic</a><span><a href="3-1-routing-economics.html">3.1 Routing economics and baselines →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

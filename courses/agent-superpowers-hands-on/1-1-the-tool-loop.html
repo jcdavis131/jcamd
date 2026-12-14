@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1 The Tool Loop: Schemas In, Evidence Out — JC Davis Courses</title>
+<meta name="description" content="The Tool Loop: Schemas In, Evidence Out — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · Tool use &amp; connectors · Lesson 1.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Tool Loop: Schemas In, Evidence Out</h1>
+<p class="meta">Feeds: Module 1 artifact — one working tool with schema, error contract, and loop cap</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Your agent "checked the database" and reported a number nobody can trace. Or it called a send-email tool with a guessed address. Tool use fails two ways: the model invents inputs the schema allowed, and the result comes back as prose nobody can verify. Both are design faults in the tool, not intelligence faults in the model — and both are fixable before the first real call.</p>
+<h2>The principle</h2>
+<p><strong>A tool is a contract: name, description, and input schema decide what the model may ask for; your code decides what actually runs.</strong> In the Claude API, tool use (function calling) means Claude returns a structured <code>tool_use</code> block; your application runs client tools and returns a <code>tool_result</code>, while server tools run on Anthropic's infrastructure <a href="sources.html#s1">[S1]</a>. The model never executes anything itself. That separation is the whole safety story: every call passes through code you control, where you can validate, cap, log, and refuse. Interleaving reasoning with actions and observations is also the empirically grounded agent shape: ReAct showed reasoning traces plus environment feedback reduce hallucination versus reasoning alone on its tested tasks <a href="sources.html#s11">[S11]</a> — dated, task-specific evidence, not a universal law.</p>
+<h2>The practice</h2>
+<ol><li><strong>Name verb + object:</strong> <code>search_orders</code>, <code>get_user_by_email</code>. A vague name (<code>orders</code>, <code>db</code>) forces the model to guess scope.</li><li><strong>Description answers four questions:</strong> what it does, <em>when</em> to call it, what comes back (and how much), and what it does not do — with a pointer to the tool that does. Claude decides from the request plus the description <a href="sources.html#s1">[S1]</a>, so trigger conditions belong in the description.</li><li><strong>Tighten the schema:</strong> typed fields, enums over free text, required vs optional deliberate, <code>additionalProperties: false</code> where supported. Make wrong inputs unrepresentable before you police them in prose.</li><li><strong>Return evidence, capped:</strong> the few fields the description promised, a count, and a truncation note the model can act on ("showing 20 of 340; narrow the date range"). Silent truncation manufactures false conclusions.</li><li><strong>Errors are instructions:</strong> return failures as error results that say what was wrong and what to try next; every <code>tool_use</code> block needs a matching <code>tool_result</code>, including failures, or the loop breaks <a href="sources.html#s1">[S1]</a>.</li><li><strong>Cap the loop:</strong> maximum iterations, maximum spend, and a stop condition written before launch. An uncapped loop is an uncapped bill.</li><li><strong>Log every call:</strong> tool, inputs (redacted), result size, latency, verdict. If it is not logged, it did not happen.</li></ol>
+<p>Copy-paste tool spec:</p>
+<pre><code>name: search_orders
+description: Search orders by customer email and date range. Use when the
+  user asks about order history/status. Returns up to 20 orders (id, date,
+  status, total) plus total count. Does NOT modify orders; use
+  update_order_status for that.
+input_schema: {email: string (required), since: date, until: date,
+  limit: integer 1-20 default 20} additionalProperties: false
+errors: unknown email -&gt; is_error with &quot;no customer for &lt;email&gt;; check
+  spelling or ask user&quot; (never an empty success)
+cap: 8 tool rounds per task; log every call</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Kitchen-sink tool</td><td>Model passes creative arguments; side effects surprise</td><td>Split by verb; one tool, one job, read/write separated</td></tr><tr><td>Empty-success error</td><td>"No results" read as "does not exist"</td><td>Error result naming cause + next step</td></tr><tr><td>Result flooding</td><td>Context fills with raw rows; quality drops</td><td>Cap, aggregate locally, return named summaries</td></tr><tr><td>Runaway loop</td><td>Same call repeats; cost climbs</td><td>Iteration cap + no-progress detector + spend stop</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — from JC Davis's unpublished agent-superpowers tutorial, ch. 6; internal-only, described here so the example stands without it.] Polling with an AI every 15 minutes is 96 wakes/day (24×4, arithmetic), most finding nothing. The fix was not a better prompt; it was moving the check to a deterministic script (Tier 0) that wakes the model only on a threshold breach. Lesson: before adding a tool, ask whether a script should own the loop and the model should only judge exceptions. Machine first, model second.</p>
+<h2>Check yourself</h2>
+<ol><li>Your tool returns 4,000 rows "for completeness." Verdict? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Fail. Cap and aggregate; return count + truncation note. Completeness that floods context destroys the reasoning it was meant to feed.&lt;/details&gt;</li><li>A lookup fails; you return an empty list so the model "moves on." OK? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;No. Empty success is a false fact. Return an error result with cause and next step.&lt;/details&gt;</li><li>The model keeps calling the same search with tweaked wording. First fix? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Loop cap + no-progress detection in your code, then improve the description/schema. Do not plead in prose for what code can enforce.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>One real tool from your project: spec in the format above, one successful call transcript, one forced-error transcript showing the error contract, and your loop cap. Rubric pass: a stranger could predict the model's inputs from the schema; errors are actionable; cap and logging named.</p>
+<h2>Limits — what this does not do</h2>
+<p>Schemas constrain shape, not truth: a well-formed call can still carry a wrong email. Tool design does not verify the underlying data source, and ReAct-era results <a href="sources.html#s11">[S11]</a> do not guarantee your loop improves on a single call. Non-claim: no success-rate number is asserted for your setup; your transcripts are the evidence.</p>
+<h2>Further</h2>
+<ul><li id="s1"><a href="sources.html#s1">[S1]</a> Anthropic, Tool use with Claude (official docs, accessed 2026-12-13)</li><li id="s11"><a href="sources.html#s11">[S11]</a> Yao et al., ReAct, arXiv:2210.03629 (2022; ICLR 2023)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="index.html">← Course overview</a><span><a href="1-2-connectors-and-mcp.html">1.2 Connectors and MCP: Borrowed Hands, Your Rules →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

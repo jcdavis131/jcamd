@@ -39,3 +39,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 .lesson-nav a{min-height:48px;display:inline-flex;align-items:center}
 .prose h2{font-size:clamp(1.25rem,2.5vw,1.625rem);margin-top:2.25rem}
 @media(max-width:640px){.btn-ghost{margin-left:0;margin-top:.5rem}nav a{margin-left:.875rem}}
+.prose pre{background:var(--sunk);border:1px solid var(--line);padding:1rem;overflow-x:auto;font:.8125rem/1.55 var(--font-mono);max-width:68ch}
+.prose code{font:.875em var(--font-mono)}
+.prose blockquote{border-left:3px solid var(--accent);margin:1.25rem 0;padding:.25rem 0 .25rem 1.25rem;color:var(--ink-2);max-width:68ch}
+.prose li{margin:.375rem 0}
+.prose ul,.prose ol{padding-left:1.25rem;max-width:68ch}

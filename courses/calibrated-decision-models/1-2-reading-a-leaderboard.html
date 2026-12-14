@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.2 Reading a 48-model leaderboard — JC Davis Courses</title>
+<meta name="description" content="Reading a 48-model leaderboard — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · The System-One landscape · Lesson 1.2 · 13 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Reading a 48-model leaderboard</h1>
+<p class="meta">Feeds: Quiz Q3–Q4</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A headline says a new model "beats Jev." Your team wants to swap the router this week. The gap behind the headline is 2 prompts out of 80 — inside noise — and the cheaper model under-provisions 11 times where the incumbent does 4 <a href="sources.html#s9">[S9]</a>. Swapping on the headline buys the wrong trade with confidence.</p>
+<h2>The principle</h2>
+<p><strong>Read a leaderboard as a tie band with a lean, priced in errors — never as a ranking.</strong> On the audited 80-prompt routing bench (2026-12-11 pool and prices), the leader scored 65% gold routes vs the incumbent's 62%: 52/80 vs ~50/80, Wilson 95% intervals roughly 54–75% and 52–72% <a href="sources.html#s9">[S9]</a>. The decision-relevant contrast was adequacy: 86% (69/80) vs 96% (77/80), bought with under-provisioning 11 vs 4. These are different counts, not complements: <em>adequate</em> means routed to a model clearing the label's quality floor (over-provisioning counts as adequate); <em>under-provisioned</em> means routed below the gold-label tier. A route can be below the gold tier yet still clear the floor — which is why 77 adequate + 4 under-provisioned exceeds 80, while 69 + 11 happens to sum to 80 <a href="sources.html#s9">[S9]</a>. Same table, opposite conclusion.</p>
+<h2>The practice</h2>
+<p>For any published comparison, extract five things before believing it:</p>
+<ol><li><strong>n and interval.</strong> n=80 ⇒ ~21-point minimum detectable difference unpaired at 80% power; a 3-point gap needs roughly n≈4,000 per model unpaired <a href="sources.html#s9">[S9]</a>. (Module 4.1 makes this a habit.)</li><li><strong>What was fitted in-sample.</strong> Temperatures fitted on the same 80 prompts flatter shy models: one went 44%→65% gold routes after fitting, and ECEs mostly worsened on the out-of-sample second set (e.g. 0.030→0.105) <a href="sources.html#s9">[S9]</a>.</li><li><strong>The baseline.</strong> Always-cheap/mid/strong and shuffled controls, or the economics claim is meaningless (3.1).</li><li><strong>The error asymmetry.</strong> Under-provisioning (routed below the gold-label tier) vs over-provisioning (waste); adequacy (clears the quality floor) is a separate count, defined above. Gold-route % rewards cheap aim; one model ranked 2nd on gold routes with 16 under-provisions and 81% adequacy <a href="sources.html#s9">[S9]</a>.</li><li><strong>Date, pool, prices.</strong> A price change overnight moved one model 45%→62% gold routes with identical decisions <a href="sources.html#s9">[S9]</a>. Cost rankings are perishable; pin the snapshot.</li></ol>
+<p>Vendor calibration claims get the same treatment: five vendors each claimed best calibration on their own suite; none replicated on a shared set <a href="sources.html#s9">[S9]</a>. A secondary index (Decision Index v2.1, Dec 2026) put leaders at 76–79 and the incumbent at 66, with Brier ~0.148 vs ~0.187 — directionally consistent with the bench, version-bound, and not comparable to its own October edition <a href="sources.html#s12">[S12]</a>.</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Headline swap</td><td>2-prompt gap drives a migration</td><td>Intervals + adequacy + under-provision count</td></tr><tr><td>In-sample temperature</td><td>Fitted ECE quoted as shipped ECE</td><td>Out-of-sample split; report both</td></tr><tr><td>Gold-route worship</td><td>Cheap-aiming router "wins"</td><td>Adequate-vs-shuffled as primary metric</td></tr><tr><td>Stale prices</td><td>Cost ranking from last month's pool</td><td>Date every number; re-price before deciding</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Two instruments, different rulers, same lean: the 80-prompt bench and the secondary index both placed the same three models above the incumbent <a href="sources.html#s9">[S9]</a><a href="sources.html#s12">[S12]</a>. Convergence across instruments is evidence; either instrument's exact gap is not. The honest sentence: "ordering probably real, magnitude unresolved, trade is safety vs cost."</p>
+<h2>Check yourself</h2>
+<ol><li><em>65% vs 62% at n=80. Who is better?</em> Unresolved — intervals overlap almost entirely; look at adequacy and error asymmetry instead.</li><li><em>Model ECE 0.030 fitted, 0.105 out-of-sample. Quote which?</em> Both, labeled; the second is the one your threshold will meet in prod.</li><li><em>Vendor: "best calibrated, ECE 0.008." Accept?</em> No — own suite, unreplicated; measure on your prompts (Module 2).</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>A one-page audit of any leaderboard you might act on: n, intervals, in-sample fitting, baselines, error asymmetry, snapshot date, and the honest sentence. Pass bar: every number carries setting + date.</p>
+<h2>Limits — what this does not do</h2>
+<p>Auditing cannot manufacture signal a small bench doesn't contain. Paired per-prompt data would sharpen comparisons, but it wasn't published for this bench <a href="sources.html#s9">[S9]</a> — absence of evidence stays absence.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s9">[S9]</a> full audit + limitations · <a href="sources.html#s12">[S12]</a> index reporting · <a href="sources.html#s10">[S10]</a> router economics controls.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-1-what-a-decision-model-is.html">← 1.1 What a decision model is</a><span><a href="2-1-ece-brier-log-loss.html">2.1 ECE, Brier, log loss →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

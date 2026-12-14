@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1 Measurement Invariance: Same Score, Same Meaning? — JC Davis Courses</title>
+<meta name="description" content="Measurement Invariance: Same Score, Same Meaning? — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Measurement invariance and fairness of comparisons · Lesson 2.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Measurement Invariance: Same Score, Same Meaning?</h1>
+<p class="meta">Feeds: Group-comparison section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A dashboard compares mean engagement across countries, or mean assessment scores across demographic groups, and leadership asks why Group B is “0.4 points behind.” Nobody checked whether the items mean the same thing in both groups. If they do not, the gap may be an artifact of the ruler, not a fact about the people — and acting on it compounds the error.</p>
+<h2>The principle</h2>
+<p><strong>Rule: no group-mean comparison without at least scalar invariance.</strong> Invariance is tested as a ladder in multi-group confirmatory factor analysis (Meredith, 1993; Vandenberg &amp; Lance, 2000): configural (same factor structure), metric/weak (equal loadings — relationships comparable), scalar/strong (equal intercepts/thresholds — means comparable), strict (equal residual variances). Mechanism: if intercepts differ, two people with the same latent standing get different expected observed scores depending on group, so observed mean gaps mix trait differences with item bias. Putnick &amp; Bornstein (2016) reviewed 269 invariance tests; a scalar test appeared in about 86% of them, and full scalar invariance held in only about 58% of those scalar tests — failure is common, not exotic.</p>
+<h2>The practice</h2>
+<ol><li>State the comparison you want to make first (means, correlations, cutoffs); it dictates the rung you must reach.</li><li>Fit configural → metric → scalar models; judge steps by fit change (e.g., ΔCFI, ΔRMSEA) and parameter differences, not χ² alone at large n.</li><li>If a rung fails, locate the offending items (modification indices, expected parameter change), free them, and report <em>partial</em> invariance with the freed items named.</li><li>Check per-group n and identification before interpreting; invariance tests are underpowered in small groups and overpowered in huge ones.</li><li>Report what comparisons remain licensed at the rung you reached — and explicitly withdraw the rest.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Mean gap reported, invariance untested</td><td>“Group B is behind” headline</td><td>Test scalar invariance first; until then report item-level descriptives only</td></tr><tr><td>χ² difference used as sole criterion at n = 20,000</td><td>Trivial intercept differences “fail” invariance</td><td>Use fit-change indices plus effect size of parameter differences</td></tr><tr><td>Partial invariance freed silently</td><td>Model passes after freeing 6 of 8 intercepts</td><td>Name freed items; if most intercepts are free, mean comparison is not rescued</td></tr><tr><td>Invariance across groups, drift over time ignored</td><td>Trend break after a translation or format change</td><td>Test longitudinal invariance before reading trends</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> A synthetic 6-item belonging scale is compared across two synthetic sites (n = 420 and 380). Configural CFI = .982; metric CFI = .979 (ΔCFI = −.003, pass); scalar CFI = .951 (ΔCFI = −.028, fail). Item 4 (“I can be myself here”) has an intercept 0.55 points higher at Site B at equal latent standing. Freeing item 4's intercept gives partial scalar CFI = .976. Licensed conclusion: latent means may be compared with item 4 freed and disclosed; the raw 0.4-point observed gap (6-item mean scale) may not be quoted as a belonging gap, because item 4's intercept alone contributes 0.55/6 ≈ 0.09 points of it — about 23% of the raw gap — before any trait difference is estimated.</p>
+<h2>Check yourself</h2>
+<ol><li>Metric invariance holds, scalar fails. Which comparisons are still defensible?</li><li>Why does a significant χ² difference at n = 20,000 not settle the invariance question?</li><li>Partial scalar invariance required freeing 5 of 6 intercepts. Can you compare latent means?</li><li>Your scale is invariant across groups this year but the survey vendor changed the response scale. What must be re-tested?</li></ol>
+<details><summary>Answer key</summary><p>1. Relationships — correlations, regression slopes, factor variances — not mean differences. 2. χ² is powered to detect trivial misfit at large n; magnitude (fit change, parameter differences) decides practical importance. 3. No. With almost no invariant anchors the latent mean difference is not identified separately from item bias. 4. Longitudinal (and cross-form) invariance before any trend or pre/post comparison.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>An invariance ladder table (model, fit, Δfit, decision) for one real or synthetic scale, ending with the comparisons licensed and withdrawn.</p>
+<h2>Limits — what this does not do</h2>
+<p>Invariance is necessary, not sufficient, for fair decisions: a perfectly invariant test can still have adverse impact (Module 5) or weak validity (Module 1). It also cannot detect bias shared identically by all items.</p>
+<h2>Further</h2>
+<ul><li>Meredith, W. (1993). Measurement invariance, factor analysis and factorial invariance. <em>Psychometrika, 58</em>, 525–543. <a href="https://doi.org/10.1007/BF02294825" rel="noopener">https://doi.org/10.1007/BF02294825</a> (accessed 2026-12-13)</li><li>Vandenberg, R. J., &amp; Lance, C. E. (2000). A review and synthesis of the measurement invariance literature. <em>Organizational Research Methods, 3</em>, 4–70. <a href="https://doi.org/10.1177/109442810031002" rel="noopener">https://doi.org/10.1177/109442810031002</a> (accessed 2026-12-13)</li><li>Putnick, D. L., &amp; Bornstein, M. H. (2016). Measurement invariance conventions and reporting. <em>Developmental Review, 41</em>, 71–90. <a href="https://doi.org/10.1016/j.dr.2016.06.004" rel="noopener">https://doi.org/10.1016/j.dr.2016.06.004</a> (accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-2-reliability-and-error.html">← 1.2 Reliability: How Much of the Score Is Noise</a><span><a href="2-2-differential-prediction-fairness.html">2.2 Differential Prediction and the Fairness Models →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

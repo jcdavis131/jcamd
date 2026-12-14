@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1 Validity Is a Claim, Not a Property — JC Davis Courses</title>
+<meta name="description" content="Validity Is a Claim, Not a Property — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · Validity and reliability foundations · Lesson 1.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Validity Is a Claim, Not a Property</h1>
+<p class="meta">Feeds: Validity argument section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A vendor deck says a screening score is “validated, r = .45.” Nobody can say validated for what decision, in what population, against what criterion, over what time horizon. The number survives every meeting because it sounds like a property of the tool. It is not. It is a claim about one interpretation, and unexamined claims are how people analytics loses credibility in the room where the decision is made.</p>
+<h2>The principle</h2>
+<p><strong>Rule: validate the interpretation and use, never the instrument in the abstract.</strong> The 2014 <em>Standards for Educational and Psychological Testing</em> (AERA, APA, NCME) define validity as the degree to which evidence and theory support interpretations of test scores for proposed uses, and name five sources of evidence: test content, response processes, internal structure, relations to other variables, and consequences of testing. Mechanism: each source attacks a different way the inference from score to decision can break — wrong content, wrong process, wrong structure, wrong external relationship, harmful consequence. SIOP's <em>Principles</em> (5th ed., 2018) apply the same logic to personnel selection. A single correlation addresses at most one source.</p>
+<h2>The practice</h2>
+<ol><li>Write the claim in one sentence: “Score X, used at cutoff/weight W, for population P, predicts criterion Y over horizon H well enough to justify decision D.”</li><li>Build an evidence table with the five Standards sources as rows; mark each <em>supported / weak / missing</em> with a citation or dataset, never an adjective.</li><li>State the criterion's own quality (who rated it, reliability, contamination, deficiency) before quoting any predictor–criterion correlation.</li><li>Report the coefficient with n, confidence interval, range-restriction status, and whether corrections were applied — and which.</li><li>End with the consequence check: who is screened out, at what rates, and what happens to them (feeds Module 5).</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>“Validated tool” with no use specified</td><td>Same r quoted for hiring, promotion, and development</td><td>Rewrite as a claim sentence per use; evidence does not transfer automatically</td></tr><tr><td>Criterion nobody inspected</td><td>Predictor correlates with a rating that mostly measures visibility</td><td>Audit criterion reliability and contamination first</td></tr><tr><td>Corrected r quoted as observed r</td><td>Headline validity far above any raw correlation in the data</td><td>Label every correction; report observed and corrected side by side</td></tr><tr><td>Validity generalization assumed</td><td>Meta-analytic mean applied to a job unlike the studied jobs</td><td>Check job similarity and the credibility interval, not just the mean</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers, not data from any employer or cohort.</strong> A synthetic work-sample score correlates r = .30 (n = 180) with a synthetic supervisor rating whose reliability is .60; predictor reliability is .80. Observed r² = .09. The ceiling imposed by unreliability is √(.80 × .60) = .69, and the disattenuated estimate is .30 / .69 ≈ .43. Both numbers are reportable; they answer different questions. The operational question — how much does the score as actually used improve decisions — is answered by the observed .30, not the corrected .43. For scale from the real literature: Sackett et al. (2022) revised mean operational validities for job performance downward by roughly .10–.20 after finding systematic overcorrection for restriction of range, with structured interviews top-ranked at .42 and cognitive ability at .31. Treat any single-study r = .45 claim against that backdrop.</p>
+<h2>Check yourself</h2>
+<ol><li>A tool validated for predicting 6-month sales in one role is proposed for predicting leadership potential. What exactly fails to transfer?</li><li>Predictor reliability .80, criterion reliability .60, observed r = .30. A colleague reports “true validity .43” to executives. What is wrong with leading with .43?</li><li>Which Standards evidence source is engaged by “candidates from one group systematically misread item 7”?</li><li>A meta-analysis reports mean validity .35 with an 80% credibility interval of .05–.65. What do you tell a hiring manager?</li></ol>
+<details><summary>Answer key</summary><p>1. The interpretation: population, criterion, and horizon all changed, so the prior evidence supports a different claim. New use needs its own argument. 2. .43 is a disattenuated estimate of a latent relationship; decisions are made with the fallible observed score, so .30 (with its CI) is the operationally honest number. 3. Response processes (and, downstream, internal structure / invariance — Module 2). 4. The mean is not a promise for this job; the wide credibility interval says true validity varies a lot across settings, so local evidence or a job-similarity argument is required.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>One claim sentence plus a five-row evidence table for a real or synthetic tool, with every missing source marked missing. Feeds the badge critique (see <a href="badge.html"><code>../BADGE.md</code></a>).</p>
+<h2>Limits — what this does not do</h2>
+<p>A validity argument cannot prove a tool is fair, legal, or worth its cost — those need Modules 3 and 5. It also cannot rescue a criterion that does not represent the job; no correction fixes measuring the wrong outcome.</p>
+<h2>Further</h2>
+<ul><li>AERA, APA, &amp; NCME (2014). <em>Standards for Educational and Psychological Testing</em>. Print standard; no URL cited.</li><li>SIOP (2018). <em>Principles for the Validation and Use of Personnel Selection Procedures</em> (5th ed.).</li><li>Sackett, P. R., Zhang, C., Berry, C. M., &amp; Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection. <em>Journal of Applied Psychology, 107</em>(11), 2040–2068. <a href="https://doi.org/10.1037/ap" rel="noopener">https://doi.org/10.1037/ap</a>l0000994 (accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="index.html">← Course overview</a><span><a href="1-2-reliability-and-error.html">1.2 Reliability: How Much of the Score Is Noise →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

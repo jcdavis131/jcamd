@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.1 Program Evaluation: Did It Work, or Did It Happen? — JC Davis Courses</title>
+<meta name="description" content="Program Evaluation: Did It Work, or Did It Happen? — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">4 · Program evaluation and causal inference · Lesson 4.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Program Evaluation: Did It Work, or Did It Happen?</h1>
+<p class="meta">Feeds: Evaluation-design section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A training program rolls out, scores rise 8 points, and the deck declares impact. The same quarter brought a new manager, a hiring freeze that changed cohort mix, and a retest effect. Pre/post without a counterfactual cannot separate program from history — yet it is the most common evaluation design in people analytics because it is the easiest to run.</p>
+<h2>The principle</h2>
+<p><strong>Rule: evaluation = outcome minus counterfactual; design the counterfactual before launch.</strong> The logic model (inputs → activities → outputs → outcomes) states the theory; the design estimates what would have happened without the program. Strength ladder: randomized assignment where feasible; quasi-experiments with explicit assumptions — difference-in-differences (parallel trends), regression discontinuity (continuity at a cutoff), matched/weighted comparisons (no unmeasured confounding); pre/post only as description. Mechanism: every design buys identification with an assumption; naming the assumption is what makes the result arguable instead of decorative (Shadish, Cook, &amp; Campbell, 2002; Rossi, Lipsey, &amp; Henry, 2019).</p>
+<h2>The practice</h2>
+<ol><li>Write the logic model and the primary outcome, population, and horizon before launch; register them.</li><li>Choose the strongest feasible design; write its identifying assumption in one sentence a skeptic can attack.</li><li>Measure implementation fidelity separately from impact — a null result from an undelivered program says nothing about the idea.</li><li>Pre-specify subgroups and guardrail outcomes (who might be harmed, what might be gamed).</li><li>Report effect size with CI in outcome units, plus cost per unit of effect; “significant” alone is not a decision input.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Pre/post declared as impact</td><td>Rise credited to program, history ignored</td><td>Add a comparison group or label the result descriptive</td></tr><tr><td>Volunteers vs non-volunteers compared raw</td><td>Motivated people select in; effect is selection</td><td>Randomize encouragement, match on pre-trends, or bound the bias</td></tr><tr><td>Fidelity unmeasured</td><td>Null result, unknown whether program happened</td><td>Track dose/attendance/quality as first-class data</td></tr><tr><td>Outcome switched after results</td><td>The metric that moved becomes “the” outcome</td><td>Pre-register primary outcome; report all measured outcomes</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> A synthetic coaching program: treated units move from 60 to 68 (+8); comparable untreated units move from 62 to 65 (+3) over the same period. Difference-in-differences estimate = 8 − 3 = +5 points, under the parallel-trends assumption that treated units would also have gained +3 without coaching. The pre/post claim (+8) overstates by the secular trend. Pre-period data showing both groups trending +1.5/quarter before launch supports — never proves — parallel trends; a pre-trend gap would withdraw the license to use DiD at all.</p>
+<h2>Check yourself</h2>
+<ol><li>Treated +8, comparison +3. DiD estimate, and the assumption it rides on?</li><li>Why does comparing volunteers to non-volunteers overstate most program effects?</li><li>Program shows null impact and 22% attendance. What are the two competing explanations?</li><li>What does pre-registering the primary outcome prevent, exactly?</li></ol>
+<details><summary>Answer key</summary><p>1. +5; parallel trends — absent the program, treated units would have followed the comparison trend. 2. Self-selection: volunteers differ in motivation and baseline trajectory, which the raw contrast credits to the program. 3. Theory failure (program does not work) vs implementation failure (program was not delivered); fidelity data separates them. 4. Outcome-switching and selective reporting — choosing, after seeing results, whichever metric moved.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>An evaluation plan: logic model, primary outcome, design with named assumption, fidelity measures, guardrails, cost-per-effect reporting template.</p>
+<h2>Limits — what this does not do</h2>
+<p>No quasi-experiment proves its identifying assumption; parallel trends and no-unmeasured-confounding are argued, not verified. Evaluation also cannot answer whether the program <em>should</em> exist — that is a values and opportunity-cost call.</p>
+<h2>Further</h2>
+<ul><li>Shadish, W. R., Cook, T. D., &amp; Campbell, D. T. (2002). <em>Experimental and Quasi-Experimental Designs for Generalized Causal Inference</em>. Houghton Mifflin. Print; no URL cited.</li><li>Rossi, P. H., Lipsey, M. W., &amp; Henry, G. T. (2019). <em>Evaluation: A Systematic Approach</em> (8th ed.). SAGE. Print; no URL cited.</li><li>Callaway, B., &amp; Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. <em>Journal of Econometrics, 225</em>, 200–230. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001" rel="noopener">https://doi.org/10.1016/j.jeconom.2020.12.001</a> (accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-2-cost-ratios-utility.html">← 3.2 Cost Ratios and Utility: What a Better Decision Is Worth</a><span><a href="4-2-causal-inference-power.html">4.2 Causal Inference and Power: Small Samples, Honest Claims →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

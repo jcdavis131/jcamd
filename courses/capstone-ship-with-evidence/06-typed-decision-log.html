@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6.1 Typed-decision log — JC Davis Courses</title>
+<meta name="description" content="Typed-decision log — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">6 · Governance · Lesson 6.1 · 20 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Typed-decision log</h1>
+<p class="meta">Feeds: decision log with defaults, recommendations, and outcomes</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Projects accumulate decisions nobody remembers making: the bar that moved, the scope that grew, the ship that "everyone agreed" to. When the result disappoints, there is no record to learn from — only folklore.</p>
+<h2>The principle</h2>
+<p><strong>Every consequential call is a typed decision: named, defaulted, recommended, answered, and later scored against its outcome.</strong> The log is how a learner (or a fleet) builds a measurable track record instead of a vibe.</p>
+<h2>The practice</h2>
+<h3>Format</h3>
+<p>Name each decision <code>&lt;Owner&gt; d&lt;n&gt; · &lt;topic&gt;</code>. Write it as already-made with the default in, alternatives collapsed; commenting on d3 accepts d1–d2 (LLAN-style batching — JC Davis's internal decision-batch convention, adopted 2026-11-28; internal-only, defined in full in this paragraph). Order decisions top-down so later ones depend only upward. One sentence carries: the decision, exactly what is approved, the choices, the recommendation, and the evidence link.</p>
+<pre><code>## &lt;Owner&gt; d1 · Ship or kill after gate FAIL
+- Date: / Decider: / Recommendation: kill (gate 41.2 vs ref 60; kill
+  criterion tripped) / Alternatives: ship anyway, pivot to X
+- Decision (exact words): &quot;Kill. Pivot brief next week.&quot;
+- Evidence: contract verdict table; Picky review D1–D3
+- Outcome (filled later): &lt;what actually happened; was the call right?&gt;</code></pre>
+<h3>What must be logged (minimum set)</h3>
+<ol><li>Project/scope choice (M0) and every scope change.</li><li>Kill criterion and any amendment to bars (before the run it affects).</li><li>Gate design choices: what is sealed, who holds it, rotation plan.</li><li>Ship / kill / pivot after M5–M6 — citing gate + review evidence.</li><li>Any override: shipping despite FAIL, or killing despite PASS, with reasons. Overrides are allowed; invisible overrides are not.</li><li>Budget-cap changes (calls/dollars/time) — before exceeding, not after.</li></ol>
+<h3>Track record</h3>
+<p>At M8, score each decision: recommendation vs answer vs outcome. Report the acceptance rate plainly (e.g., "recommendations accepted 4/5; outcomes favorable 3/5"). Small numbers are directional — say so. The point is calibration of judgment over time, not a leaderboard.</p>
+<h3>Relay rule</h3>
+<p>Only the decider's exact typed words count as a decision. A tap, a relayed claim, a reviewer's PASS, or an agent's summary is not a yes for ship/merge/publish. Quote the words; link the thread where they live. Decisions live on the artifact they concern (the package), not only in chat — chat is ephemeral, the log is the record.</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Folklore decisions</td><td>"We agreed to ship" — no record</td><td>Typed entry before acting</td></tr><tr><td>Default-free batches</td><td>Decider must design every option</td><td>Named default + recommendation each</td></tr><tr><td>Outcome never filled</td><td>Log is a diary, not a track record</td><td>M8 scoring is a rubric line</td></tr><tr><td>Relayed yes</td><td>Agent reports approval that never happened</td><td>Exact words quoted, or it didn't happen</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Reviewer PASS + gate PASS, no decision entry, you ship. Rubric? FAIL on governance — evidence informed, nobody decided on record.</li><li>You override a gate FAIL and ship, logged with reasons and outcome review date. Allowed? Yes — visible override is governance working.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The decision log: minimum set complete, outcomes scored at M8.</p>
+<h2>Limits</h2>
+<p>A log makes judgment auditable; it does not make judgment good. That is what the track record is for — across projects, not within one.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="05-picky-review-protocol.html">← 5.1 Picky review protocol</a><span><a href="07-submission-package-spec.html">7.1 Submission package spec →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

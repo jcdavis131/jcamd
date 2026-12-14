@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.1 Routing economics and baselines — JC Davis Courses</title>
+<meta name="description" content="Routing economics and baselines — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Routing &amp; abstention · Lesson 3.1 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Routing economics and baselines</h1>
+<p class="meta">Feeds: Quiz Q9–Q10</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>"Routing saves 70%" — against what? Against always-frontier, almost any router saves money. Against always-mid-tier, the audited incumbent router cost <em>more</em> ($1.46 vs $1.15 per 80 prompts) and bought quality (96% vs 88% adequate) <a href="sources.html#s9">[S9]</a>. Both sentences are true; only one is the decision you actually face.</p>
+<h2>The principle</h2>
+<p><strong>Routing value exists only against named baselines at equal quality: always-cheap, always-mid, always-strong, and a shuffled/share-matched control.</strong> Two 2026 router papers converge on this discipline: six commercial routers failed to beat random selection between two well-chosen models at matched cost <a href="sources.html#s10">[S10]</a>; three of four open-source routers were constant or near-constant; always-mid matched one named router (Aurelio) exactly on three benchmarks and within 0.003 on the fourth — not "the best router" generally <a href="sources.html#s10">[S10]</a>. Their scope is pre-decision-model routers, so they don't prove decision routers lack value — the bench's adequate-minus-shuffled gap of +15 to +27 points proves signal exists <a href="sources.html#s9">[S9]</a>. They establish the controls without which economics claims are meaningless.</p>
+<p>Mechanism: a router estimates P(strong model needed / wins) per query and thresholds it by cost <a href="sources.html#s11">[S11]</a>. That probability is a decision-model output — which is why Module 2 comes first: an uncalibrated win probability makes the cost threshold fiction. A well-chosen small roster also leaves little to route; value concentrates where difficulty variance is high and the mid-tier model is often wrong <a href="sources.html#s10">[S10]</a>.</p>
+<h2>The practice</h2>
+<ol><li>Freeze pool, prices, and date. Re-price before deciding; list price ≠ cost per answer (hidden reasoning tokens, host/time pricing <a href="sources.html#s9">[S9]</a>).</li><li>Report always-cheap/mid/strong: adequacy and cost each.</li><li>Report shuffled control (same model mix, dealt at random): your router must beat its own mix dealt blind.</li><li>Report under-/over-provisioning counts, not just gold-route %.</li><li>State the claim in baseline form: "vs always-mid: +8 pts adequacy for +27% cost" — or kill the claim. Pre-register the kill criterion: if always-mid matches adequacy at lower cost, pivot to governance.</li><li>Sweep the threshold/risk offset per model; one model's tuned offset applied to all penalizes differently-calibrated rivals <a href="sources.html#s9">[S9]</a>.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Frontier-only baseline</td><td>"Saves 70%" that always-mid also saves</td><td>Always-mid is the baseline that bites</td></tr><tr><td>No shuffled control</td><td>Mix quality credited to routing</td><td>Adequate-minus-shuffled is the signal</td></tr><tr><td>Cheap-aim gold routes</td><td>High gold %, many under-provisions</td><td>Adequacy + under-provision count primary</td></tr><tr><td>Uncalibrated threshold</td><td>Cost knob doesn't mean what it says</td><td>Calibrate win-probability first (Module 2)</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Bench baselines (80 prompts, 2026-12-11 prices): always-cheap 52% adequate/$0.03; always-mid 88%/$1.15; always-strong 100%/$2.29; gold 100%/$1.16 by definition <a href="sources.html#s9">[S9]</a>. Incumbent router: 96%/$1.46 — roughly $0.048 per extra adequate prompt over always-mid in this costing <a href="sources.html#s9">[S9]</a>. That is a quality purchase, honestly labeled. A cheaper point than the incumbent ($1.10, 86% adequate) was bought with 11 under-provisions, and the cheapest router in the audited top table ($0.95, 84% adequate) with 14 <a href="sources.html#s9">[S9]</a>: price that risk per domain — a wrong cheap route in security or people analytics costs more than in chat.</p>
+<h2>Check yourself</h2>
+<ol><li><em>Router beats always-strong on cost, loses to always-mid. Claim?</em> "Buys quality over mid-tier at +X% cost" — never "saves money."</li><li><em>Adequate 90%, shuffled 89%. Routing works?</em> No signal beyond the mix; the router is decoration.</li><li><em>Gold routes up, under-provisions up. Progress?</em> Only if your domain prices under-provisioning cheaply — state that price.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>A baseline table for your routing (or proposed routing): always-×3, shuffled, yours — adequacy, cost, under/over counts, snapshot date, kill criterion. Pass bar: the claim sentence names its baseline.</p>
+<h2>Limits — what this does not do</h2>
+<p>Baselines discipline economics; they don't create routing value where difficulty variance is low. Small-bench costings (n=80, estimated tokens) are directional <a href="sources.html#s9">[S9]</a>; billed totals on your traffic decide.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s10">[S10]</a> both router papers · <a href="sources.html#s11">[S11]</a> RouteLLM · <a href="sources.html#s9">[S9]</a> bench economics.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-3-our-failures-published.html">← 2.3 Our failures, published</a><span><a href="3-2-abstention-conformal.html">3.2 Abstention, risk–coverage, conformal sets →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

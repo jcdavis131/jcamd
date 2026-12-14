@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1 Memory That Compounds: Layers, Not Piles — JC Davis Courses</title>
+<meta name="description" content="Memory That Compounds: Layers, Not Piles — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Memory &amp; context engineering · Lesson 2.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Memory That Compounds: Layers, Not Piles</h1>
+<p class="meta">Feeds: Module 2 artifact — layered memory files with write/correct/search rules</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Monday's decision gets re-litigated Friday because it lived only in chat. Or the opposite: a wrong fact filed once resurfaces confidently for months. Memory fails as amnesia and as poisoning, and a single giant notes file causes both — too big to search well, too stale to trust.</p>
+<h2>The principle</h2>
+<p><strong>Separate memory by half-life, and correct the record, not just the answer.</strong> [Author's practice — JC Davis's unpublished agent-superpowers tutorial, ch. 4; internal-only.] Three layers: a daily log (what happened, in order), curated long-term memory (facts that will matter in six months, promoted deliberately), and people/group pages (one per important person or group). Claude Code draws the same line in product form: <code>CLAUDE.md</code> is persistent context read every session, while settings/permissions/hooks are enforced configuration — guidance versus enforcement are different layers [S6, S5]. Mechanism: retrieval quality depends on the store being small, current, and searched with several phrasings; curation is what keeps it that way.</p>
+<h2>The practice</h2>
+<ol><li><strong>Home files first:</strong> identity (who the agent is), behavior (how it works), user (who you are, timezone, preferences), rules (conventions and do-not list), curated memory. Plain text, version-controlled.</li><li><strong>Write same-turn:</strong> a durable decision is recorded when made, with date and source. "Record that" is a complete instruction; verify it landed.</li><li><strong>Promote deliberately:</strong> daily log → curated memory only when a fact will matter in six months. Numbers that change live in one structured place with an "as of" date, never scattered through prose.</li><li><strong>Search before acting:</strong> two or three phrasings before answering anything about prior work, people, dates, or decisions. Near-miss search is a top cause of confident wrong answers about your own history [author's practice, unpublished tutorial ch. 4].</li><li><strong>Correct the filed record</strong> the same turn a fact proves wrong, and note what superseded what. Fixing only the chat answer guarantees resurrection.</li><li><strong>Mistakes as pairs:</strong> what / why / fix / prevents. A mistake logged alone teaches nothing.</li><li><strong>Never store secrets</strong> or other people's private details you would not want read back; label estimates as estimates.</li></ol>
+<p>Memory file header template:</p>
+<pre><code># MEMORY.md — curated, promoted deliberately; daily logs hold the rest
+## Standing rules (dated, sourced)
+- &lt;rule&gt; (&lt;date&gt;, &lt;who decided&gt;)
+## Key numbers (single source; report with as-of)
+- &lt;fact&gt;: &lt;value&gt; (as of &lt;date&gt;, source &lt;where measured&gt;)
+## Open threads
+- &lt;thread&gt; — owner, next step, date last touched</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Chat-only decisions</td><td>Same argument monthly</td><td>Same-turn write-back; verify it landed</td></tr><tr><td>Poisoned fact</td><td>Wrong name/date repeats confidently</td><td>Correct the record + supersession note, same turn</td></tr><tr><td>One giant pile</td><td>Retrieval returns stale near-misses</td><td>Layer by half-life; promote, prune, date everything</td></tr><tr><td>Secret in memory</td><td>Key readable by every future session</td><td>Vault only; rotate if filed; add do-not rule</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's unpublished agentic-AI checklist (6 pp., 2026-11-28); internal-only.] Memory was scored "partial": short-term rendered history, long-term curated files + daily logs + people pages + a numeric state store all running — but no structured semantic layer beyond search. The honest partial is the lesson: name which layer is missing instead of claiming "memory: done," and let the gap, not a vendor pitch, decide the next build.</p>
+<h2>Check yourself</h2>
+<ol><li>The agent answers with last quarter's number, no date. Defect where? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Storage/retrieval design: changing numbers need one home, an as-of date, and reporting that carries the date. The model faithfully read a bad store.&lt;/details&gt;</li><li>You correct a wrong fact in chat; next week it returns. Why? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;The filed record was never corrected. Chat fixes evaporate; record fixes compound.&lt;/details&gt;</li><li>Search returns two conflicting facts. Correct agent behavior? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Surface both, name which is newer and which source it trusts — never silently pick one.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Your layered memory set for the course project: home files, one week (or three entries) of daily log, curated memory with dated rules, and a written search/correct procedure. Rubric pass: layers distinct, numbers dated, one demonstrated correction with supersession, no secrets present.</p>
+<h2>Limits — what this does not do</h2>
+<p>File memory is only as good as its write discipline; it does not understand, it stores. Retrieval can still miss, and curated memory can still be wrong with better formatting. Non-claim: no recall accuracy is asserted — your correction log is the measurement.</p>
+<h2>Further</h2>
+<ul><li id="s6"><a href="sources.html#s6">[S6]</a> Anthropic, Explore the .claude directory (official docs, accessed 2026-12-13)</li><li id="s5"><a href="sources.html#s5">[S5]</a> Anthropic, Extend Claude Code (official docs, accessed 2026-12-13)</li><li>Author's unpublished tutorial, ch. 3–4 (internal-only; practice described in-lesson)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-2-connectors-and-mcp.html">← 1.2 Connectors and MCP: Borrowed Hands, Your Rules</a><span><a href="2-2-context-is-a-budget.html">2.2 Context Is a Budget: Curate Every Token →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

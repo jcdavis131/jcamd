@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.2 Computer Use Without Regret: Containment First — JC Davis Courses</title>
+<meta name="description" content="Computer Use Without Regret: Containment First — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">4 · Browser &amp; computer use · Lesson 4.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Computer Use Without Regret: Containment First</h1>
+<p class="meta">Feeds: Module 4 artifact — containment plan for one desktop task</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>You give an agent your desktop "just for this one app." It can now see notifications, open links into other apps, and click through dialogs you never reviewed — with your credentials, at machine speed. Desktop control is the deepest surface; treating it like a bigger browser is how regrettable afternoons happen.</p>
+<h2>The principle</h2>
+<p><strong>Your application executes every action; containment is therefore your code's job.</strong> In Anthropic's computer-use tool, Claude requests actions (screenshot, click, type) as <code>tool_use</code> blocks and your application runs each call in an environment you control, returning results <a href="sources.html#s10">[S10]</a>. The docs are explicit about the risk: content on screen can contain instructions that conflict with yours, and Anthropic recommends informing end users and obtaining consent before enabling computer use in products <a href="sources.html#s10">[S10]</a>. Mechanism of safety: environment isolation, app/action allowlists, iteration caps, and human confirmation on irreversible steps — all enforced outside the model, because the model is the thing being contained.</p>
+<h2>The practice</h2>
+<ol><li><strong>Isolate the environment:</strong> dedicated VM/container/user profile with only the apps and data the task needs. No personal mail, no password manager, no unrelated logged-in sessions.</li><li><strong>Allowlist apps and actions:</strong> name what may be opened; treat spillover (a link opening a browser, a dialog spawning another app) as a stop-and-ask event, not a detour.</li><li><strong>Cap the loop:</strong> maximum actions, maximum wall-clock, spend cap. Screenshot-act cycles burn tokens; the cap is a budget control and a safety control.</li><li><strong>Confirm irreversibles in the loop:</strong> delete, send, purchase, overwrite, and permission changes pause for human yes with the exact action shown (Module 5 gates, enforced by your harness).</li><li><strong>Log the trajectory:</strong> screenshots/actions with timestamps, retained for audit. If you cannot reconstruct what it did, you cannot trust the next run.</li><li><strong>Rehearse on a copy:</strong> first run against disposable data with the done-check written in advance; only then touch the real thing.</li></ol>
+<p>Containment plan template:</p>
+<pre><code>task: &lt;one paragraph&gt;  why desktop (not browser/API): &lt;reason&gt;
+environment: &lt;VM/container/profile&gt;  apps allowed: &lt;list&gt;
+data reachable: &lt;list&gt;  credentials present: &lt;none/list&gt;
+caps: &lt;actions, minutes, spend&gt;  confirm-before: &lt;action list&gt;
+stop if: &lt;spillover, unexpected dialog, cap, injection suspected&gt;
+evidence: &lt;trajectory log location&gt;  rehearsal: &lt;copy used, date&gt;</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Real-desktop first run</td><td>Agent meets your actual mail/files</td><td>Isolated environment, rehearsal on copies</td></tr><tr><td>App spillover</td><td>Link/dialog escapes the allowlist</td><td>Stop-and-ask on any unlisted surface</td></tr><tr><td>Screenshot injection</td><td>On-screen text redirects the agent</td><td>Treat screen content as data (5.2); confirm actions</td></tr><tr><td>Unbounded loop</td><td>Hundreds of clicks, no progress</td><td>Action/time/spend caps + no-progress stop</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's unpublished agent-superpowers tutorial, ch. 9 and 13; internal-only.] The tutorial's overnight rule generalizes: scheduled or autonomous work may prepare, draft, and check — but never merge, publish, purchase, or send without the human's word. Computer use gets the same split: wide freedom to look and draft inside the sandbox; tight gates on anything irreversible or outward-facing. That split, not model carefulness, is what makes delegation survivable.</p>
+<h2>Check yourself</h2>
+<ol><li>The agent needs one legacy desktop app. Give it your main desktop? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;No. Isolated environment with that app and its data only; your desktop carries credentials and notifications the task never asked for.&lt;/details&gt;</li><li>A dialog offers "update now?" mid-task. Agent should…? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Stop and ask. Unlisted surface = spillover; clicking through is how scope silently expands.&lt;/details&gt;</li><li>Who enforces the action cap — prompt or harness? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Harness. Your code executes every call <a href="sources.html#s10">[S10]</a>; caps in prose are requests, caps in code are controls.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Containment plan for one real desktop task in the template above, plus rehearsal evidence on disposable data (trajectory log excerpt). Rubric pass: isolation named, allowlist explicit, caps numeric, confirm-before list present, stop conditions written before the run.</p>
+<h2>Limits — what this does not do</h2>
+<p>Containment reduces blast radius; it does not make desktop agents reliable at the task itself, and screenshot-grounded clicking remains error-prone on dense or changing UIs. Version/model support for computer-use tool types changes; check current docs before building <a href="sources.html#s10">[S10]</a>. Non-claim: no safety guarantee — residual risk is stated, not zero.</p>
+<h2>Further</h2>
+<ul><li id="s10"><a href="sources.html#s10">[S10]</a> Anthropic, Computer use tool (official docs, accessed 2026-12-13)</li><li>Author's unpublished tutorial, ch. 9, 13 (internal-only)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-1-browser-use-verified-live.html">← 4.1 Browser Use, Verified Live</a><span><a href="5-1-gates-consent-by-action.html">5.1 Gates: Consent by Action, Not by Vibe →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>
