@@ -1,0 +1,227 @@
+/* jcamd.com — Drafting Board tokens (Lane 3 refresh, 2026-12-13)
+ * Drop-in token layer: load BEFORE frame.css, or paste over its :root blocks.
+ * Keeps every existing token name; adds --accent-text, --line-ui, --radius,
+ * --shadow, --focus. Paper default, night-board dark. Mono/sans only.
+ * Contrast ratios measured (WCAG 2.x relative luminance) — see DESIGN.md §2.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* palette — paper (light, default) */
+  --bg: #f3f1ec;            /* drafting paper */
+  --surface: #fbfaf7;       /* raised sheet */
+  --sunk: #e9e6df;          /* recessed / code / wells */
+  --ink: #161412;           /* 16.28:1 on --bg */
+  --ink-2: #34302b;         /* 11.60:1 */
+  --muted: #57524a;         /*  6.86:1 (was #5d5850, 6.25:1) */
+  --line: rgba(22, 20, 18, 0.14);        /* decorative hairline only */
+  --line-strong: rgba(22, 20, 18, 0.32); /* decorative emphasis only */
+  --line-ui: #7d776c;       /* 3.94:1 — essential borders/controls (≥3:1) */
+  --accent: #c23a22;        /* graphic / large / fills; 4.74:1 on --bg */
+  --accent-text: #b2341e;   /* small accent text; 5.47:1 bg, 5.91:1 surface */
+  --accent-hover: #a52f1a;
+  --on-accent: #ffffff;     /* 5.35:1 on --accent */
+  --accent-wash: rgba(194, 58, 34, 0.08);
+  --chrome-bg: #f3f1ec;     /* opaque: no blur, exposed structure */
+  --focus: var(--accent-text);
+
+  /* type — sans for display/text, mono for labels/data (no serif, ever) */
+  --font-display: "Jost", "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --font-text: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --t-2xs: 0.6875rem;  /* 11 — mono labels only, never body */
+  --t-xs: 0.75rem;     /* 12 — mono meta */
+  --t-sm: 0.875rem;    /* 14 — secondary text */
+  --t-base: 1rem;      /* 16 — body floor on mobile */
+  --t-md: 1.125rem;    /* 18 — lede */
+  --t-lg: 1.375rem;    /* 22 — card titles */
+  --t-xl: clamp(1.625rem, 3vw, 2.25rem);   /* section heads */
+  --t-2xl: clamp(2rem, 5vw, 3.5rem);       /* page titles */
+  --t-hero: clamp(2.75rem, 11vw, 7.5rem);  /* was 9.5rem cap: title, not billboard */
+  --track-label: 0.18em;  /* mono labels (was 0.26em in Jost) */
+  --track-title: 0.08em;  /* display caps (was 0.14em) */
+  --lh-tight: 1.08;
+  --lh-head: 1.2;
+  --lh-body: 1.65;
+
+  /* space (8pt, 4pt half-step) */
+  --sp-1: 0.25rem; --sp-2: 0.5rem;  --sp-3: 0.75rem; --sp-4: 1rem;
+  --sp-5: 1.5rem;  --sp-6: 2rem;    --sp-7: 3rem;    --sp-8: 4rem;
+  --sp-9: 6rem;    --sp-10: 8rem;
+  --section-y: clamp(3rem, 9vw, 6rem);
+
+  /* grid */
+  --grid-max: 1200px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --measure: 62ch;
+  --header-h: 40px;         /* Drafting Board sticky nav (was 64px) */
+  --hit: 44px;              /* min interactive hit area, via padding/::after */
+
+  /* form — O'Gorman: square, flat, honest materials */
+  --radius: 0;
+  --shadow: none;
+  --border-w: 1px;
+
+  /* motion — restraint: state feedback only, nothing decorative >600ms */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-1: 140ms;  /* hover/focus/press */
+  --dur-2: 240ms;  /* underline, toggle, menu */
+  --dur-3: 420ms;  /* one reveal max; was 1100ms */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c0b0a;          /* night board */
+    --surface: #141210;
+    --sunk: #080707;
+    --ink: #ece8e1;         /* 16.10:1 on --bg */
+    --ink-2: #cfc9bf;       /* 11.95:1 */
+    --muted: #a39c91;       /*  7.23:1 bg, 6.87:1 surface (was #9a948a) */
+    --line: rgba(236, 232, 225, 0.14);
+    --line-strong: rgba(236, 232, 225, 0.32);
+    --line-ui: #7a7368;     /* 4.19:1 — essential borders (≥3:1) */
+    --accent: #e8553b;      /* 5.43:1 bg, 5.16:1 surface */
+    --accent-text: #e8553b; /* already ≥4.5:1 at small sizes */
+    --accent-hover: #f06a51;
+    --on-accent: #0c0b0a;   /* 5.43:1 on --accent */
+    --accent-wash: rgba(232, 85, 59, 0.10);
+    --chrome-bg: #0c0b0a;
+    --focus: var(--accent);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0b0a;
+  --surface: #141210;
+  --sunk: #080707;
+  --ink: #ece8e1;
+  --ink-2: #cfc9bf;
+  --muted: #a39c91;
+  --line: rgba(236, 232, 225, 0.14);
+  --line-strong: rgba(236, 232, 225, 0.32);
+  --line-ui: #7a7368;
+  --accent: #e8553b;
+  --accent-text: #e8553b;
+  --accent-hover: #f06a51;
+  --on-accent: #0c0b0a;
+  --accent-wash: rgba(232, 85, 59, 0.10);
+  --chrome-bg: #0c0b0a;
+  --focus: var(--accent);
+}
+
+/* Base hooks the tokens assume (builder: merge into frame.css, don't duplicate) */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  :root { --line: CanvasText; --line-strong: CanvasText; --line-ui: CanvasText;
+          --accent: Highlight; --accent-text: LinkText; --focus: Highlight; }
+}
+@media print {
+  :root { --bg: #fff; --surface: #fff; --sunk: #fff; --ink: #000; --ink-2: #000;
+          --muted: #444; --line: #bbb; --line-strong: #888; --line-ui: #666;
+          --accent: #000; --accent-text: #000; --chrome-bg: #fff; }
+}
+
+*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:var(--t-base);line-height:var(--lh-body);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:12px 16px;z-index:20;font-family:var(--font-mono);font-size:var(--t-xs)}
+.skip:focus{left:0}
+.chrome{position:sticky;top:0;height:var(--header-h);background:var(--chrome-bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px 1fr auto 40px;align-items:center;z-index:10;padding:0 8px}
+.brand{font-family:var(--font-display);font-weight:500;letter-spacing:.34em;font-size:var(--t-sm);color:var(--ink);text-decoration:none;justify-self:start;padding-left:8px}
+#nav{display:flex;gap:4px}
+#nav a,.colophon nav a{font-family:var(--font-mono);font-size:var(--t-2xs);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--muted);text-decoration:none;padding:12px 10px;position:relative}
+#nav a:hover,#nav a[aria-current]{color:var(--ink)}
+#nav a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;background:var(--accent)}
+.menu-btn,.theme-btn{width:40px;height:40px;background:none;border:1px solid transparent;color:var(--ink);font-size:18px;cursor:pointer;border-radius:0}
+.menu-btn{display:none}
+.menu-btn:hover,.theme-btn:hover{border-color:var(--line-ui)}
+.wrap{max-width:var(--grid-max);margin:0 auto;padding:0 var(--gutter)}
+.hero{padding-top:clamp(2.5rem,8vw,5rem);padding-bottom:var(--sp-7)}
+h1{font-family:var(--font-display);font-weight:400;font-size:var(--t-2xl);line-height:var(--lh-tight);letter-spacing:.02em;margin:.4em 0;max-width:16ch}
+.hero h1{font-size:clamp(2.4rem,9vw,5.5rem)}
+h2{font-family:var(--font-display);font-weight:400;font-size:var(--t-xl);line-height:var(--lh-head);margin:.3em 0 .8em;max-width:24ch}
+h3{font-size:var(--t-lg);line-height:1.25;margin:.4em 0}
+section.wrap{padding-top:var(--section-y);padding-bottom:var(--sp-6);border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;gap:16px;font-family:var(--font-mono);font-size:var(--t-2xs);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--muted)}
+.meta{font-family:var(--font-mono);font-size:var(--t-xs);color:var(--muted);display:flex;justify-content:space-between;gap:12px;margin:0}
+.rule{width:48px;height:2px;background:var(--accent);margin:var(--sp-5) 0}
+.lede{font-size:var(--t-md);line-height:1.55;color:var(--ink-2);max-width:var(--measure)}
+.measure{max-width:var(--measure);color:var(--ink-2)}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:var(--sp-6)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--line-ui);color:var(--ink);text-decoration:none;font-family:var(--font-mono);font-size:var(--t-2xs);letter-spacing:var(--track-label);text-transform:uppercase;background:var(--surface)}
+.btn:hover{border-color:var(--ink)}
+.btn-accent{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-hover)}
+.tlink{font-family:var(--font-mono);font-size:var(--t-xs);color:var(--accent-text);text-decoration:none;padding:12px 0;display:inline-block}
+.tlink:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:1fr;gap:var(--sp-5)}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);padding:var(--sp-5)}
+.card:hover{border-color:var(--line-ui)}
+.card p{color:var(--ink-2);font-size:var(--t-sm)}
+.status{font-family:var(--font-mono);font-size:var(--t-2xs);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--accent-text);white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:6px}
+.ledger{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.row p{margin:.2em 0 0;color:var(--ink-2);font-size:var(--t-sm);max-width:var(--measure)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--t-sm)}
+td .status{white-space:normal}th,td{text-align:left;overflow-wrap:break-word;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--font-mono);font-size:var(--t-2xs);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent-text)}
+.colophon{border-top:1px solid var(--line);max-width:var(--grid-max);margin:var(--sp-8) auto 0;padding:var(--sp-6) var(--gutter);display:grid;gap:var(--sp-5)}
+.colophon nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.colophon nav a{padding:12px 10px}
+@media(min-width:760px){.colophon{grid-template-columns:1fr auto auto}}
+@media(max-width:759px){
+ .chrome{grid-template-columns:40px 1fr 40px}
+ .brand{justify-self:center}
+ .menu-btn{display:block}
+ #nav{display:none;position:absolute;top:var(--header-h);left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:0 var(--gutter)}
+ #nav.open{display:flex}
+ #nav a{min-height:48px;display:flex;align-items:center;border-bottom:1px solid var(--line);font-size:var(--t-xs)}
+ .row{grid-template-columns:1fr;gap:6px}
+ .row .status{white-space:normal}
+ th,td{padding:12px 8px}
+}
+
+/* Picky fixes (Lane 5): Jost face, desktop chrome grid, 44px hit areas,
+   status-dot semantics, no-JS nav, 320px overflow, theme icon. */
+@font-face{font-family:"Jost";src:url("/assets/fonts/jost-latin.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:12px 16px;z-index:20;font-family:var(--font-mono);font-size:var(--t-xs)}
+.skip-link:focus{left:0}
+.chrome{grid-template-columns:auto 1fr auto}
+.brand{white-space:nowrap;padding:8px;position:relative}
+.brand::after{content:"";position:absolute;inset:-3px 0}
+#nav{justify-self:start}
+#nav a{box-shadow:inset 0 -1px transparent}
+#nav a:hover,#nav a[aria-current]{box-shadow:inset 0 -1px var(--accent)}
+#nav a[aria-current]::after{content:none}
+#nav a::after,.colophon nav a::after{content:"";position:absolute;inset:-2px 0}
+.colophon nav a{position:relative}
+.menu-btn,.theme-btn{position:relative}
+.menu-btn::after,.theme-btn::after{content:"";position:absolute;inset:-2px}
+.theme-icon{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);position:relative;vertical-align:middle}
+.theme-icon::after{content:"";position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--ink)}
+.dot--off{background:transparent;border:1px solid var(--line-ui)}
+.meta{flex-wrap:wrap}
+.card .status{white-space:normal;text-align:right}
+@media(max-width:759px){
+ .chrome{grid-template-columns:40px 1fr 40px}
+ .brand{justify-self:center}
+ html:not(.js) .menu-btn{display:none}
+ html:not(.js) .theme-btn{visibility:hidden}
+ html:not(.js) .chrome{height:auto;min-height:var(--header-h)}
+ html:not(.js) #nav{display:flex;position:static;grid-column:1/-1;background:var(--bg);border-top:1px solid var(--line);flex-direction:column;padding:0 var(--gutter)}
+}
+@media(max-width:759px){html:not(.js) .brand{grid-column:2}html:not(.js) .theme-btn{grid-column:3}}
