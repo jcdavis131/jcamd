@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.1 Hidden-input gate design — JC Davis Courses</title>
+<meta name="description" content="Hidden-input gate design — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">4 · Gate · Lesson 4.1 · 30 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Hidden-input gate design</h1>
+<p class="meta">Feeds: sealed gate package with measured anchors, executed once</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A challenger beats the champion on the test everyone has been tuning against for months, gets promoted, and is worse in production. The gate measured familiarity, not quality. This is the standard failure of visible tests: test data must never be used to make choices about the model, or performance estimates turn optimistic and collapse on novel data <a href="sources.html#s1">[S1]</a>; evaluation belongs on data the system has not seen <a href="sources.html#s2">[S2]</a>.</p>
+<h2>The principle</h2>
+<p><strong>Consequential promotion gates are hidden-input tasks:</strong> starter plus visible self-check, a separate verifier that executes once on sealed inputs, measured anchors (starter = 0, reference = 60, ceiling = 100), score reported with tokens/steps/time/cost, and rotation after exposure. The gate informs; the human decides — no promotion without a held-out win plus the decision-maker's word.</p>
+<h2>The practice</h2>
+<h3>Package the gate (four parts, two seats)</h3>
+<ol><li><strong>Starter</strong> — code/data the builder may see and build against.</li><li><strong>Visible self-check</strong> — a runnable check on exposed inputs. Passing it is necessary and proves almost nothing; label it that way.</li><li><strong>Sealed inputs</strong> — held by a different seat than the builder (reviewer, peer, or a hash-committed file the builder cannot read). Commit a hash of the sealed set in the contract at M2 so post-hoc swapping is detectable.</li><li><strong>Verifier</strong> — deterministic where possible; executes <strong>once</strong> per candidate on the sealed inputs. Infrastructure failure: fix, document, one re-run. Candidate failure: stands.</li></ol>
+<h3>Measure anchors first</h3>
+<p>Run starter, reference, and ceiling through the same verifier before any candidate. Anchors make the score interpretable and price the headroom: the 60→100 gap tells you whether more work on this lane can pay. Normalization is piecewise linear between the measured raw anchors (s = starter, r = reference, c = ceiling; higher-is-better): score 0 at or below s; 60·(raw−s)/(r−s) from s to r; 60 + 40·(raw−r)/(c−r) from r to c; capped at 100 at or above c. Lower-is-better metrics flip all signs first. Worked check: raw exactly at r scores 60; raw halfway from s to r scores 30; a score of 59.9 sits just below the reference raw value, on the s→r segment — recompute it from the three raw anchors in the contract, never quote it unanchored.</p>
+<h3>Ban exposed slices</h3>
+<p>Any slice visible during development is a self-check, never the deciding slice. Name banned slices in the contract (§3). If everything is exposed, your gate is a future-data gate: seal the next time window instead.</p>
+<h3>Report score with cost</h3>
+<p><code>score 59.9 (ref 60) · 142 calls vs 200 cap · 38 min · $1.90</code> is a decision-grade line. A win bought at 10× cost is a different decision.</p>
+<h3>Rotate on exposure</h3>
+<p>Once sealed inputs are revealed (including in your submission package), they are exposed forever. The next gate gets fresh inputs. State the rotation plan in one line.</p>
+<h3>When a sealed gate is the wrong tool</h3>
+<ul><li>The decision is reversible and cheap → ship behind a flag, measure live.</li><li>No input distribution exists yet (greenfield UX) → Picky review + story-fidelity check carry the weight; say so as a non-claim.</li><li>n is tiny → the gate verdict is directional; pair it with the MDE from the contract and do not let a coin-flip wear a lab coat.</li></ul>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Tuning on the gate</td><td>Visible test improves, production doesn't</td><td>Sealed inputs, separate verifier seat, rotate</td></tr><tr><td>Unanchored score</td><td>"87%" drives a promotion</td><td>Anchors 0/60/100 through the same verifier</td></tr><tr><td>Re-run fishing</td><td>Verifier run until green</td><td>One execution; failures recorded</td></tr><tr><td>Builder holds the seal</td><td>Hash committed after results</td><td>Hash in contract at M2; reviewer holds inputs</td></tr><tr><td>Leakage by preprocessing</td><td>Statistics fit on all data incl. sealed</td><td>Split first; fit transforms on visible data only <a href="sources.html#s1">[S1]</a></td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Challenger wins the visible test by 4 points. Promote? Not yet — that test is a self-check now. Promotion needs the sealed verifier.</li><li>Your sealed set leaked into a prompt log. Gate status? Exposed. Rotate to fresh inputs; log the incident as a typed decision.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Gate package spec (starter, self-check, sealed-inputs plan + hash, anchors with measured values, cost line) and the single verifier execution record.</p>
+<h2>Limits</h2>
+<p>Sealed gates cost setup and slow iteration; reserve them for consequential decisions. Sealed inputs age — rotation is maintenance, not a one-time act.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="03-evidence-contract-template.html">← 3.1 Evidence contract template</a><span><a href="05-picky-review-protocol.html">5.1 Picky review protocol →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

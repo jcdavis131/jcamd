@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.2 Differential Prediction and the Fairness Models — JC Davis Courses</title>
+<meta name="description" content="Differential Prediction and the Fairness Models — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Measurement invariance and fairness of comparisons · Lesson 2.2 · 10 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Differential Prediction and the Fairness Models</h1>
+<p class="meta">Feeds: Fairness-model section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A team finds its score predicts performance “equally well for everyone” because the pooled correlation looks fine, then applies one cutoff. Pooled statistics can hide different slopes and intercepts by group, so the same score can imply different expected performance — or the same expected performance can require different scores. Which of those counts as unfair is a model choice, and it must be made explicitly.</p>
+<h2>The principle</h2>
+<p><strong>Rule: name your fairness model before you compute anything.</strong> Three classical models ask different questions. The Cleary (regression) model asks whether the score–criterion regression line is the same across groups; systematic intercept/slope differences mean a common cutoff over- or under-predicts for a group. Equal-opportunity-style criteria ask whether error rates (e.g., false-negative rates among those who would succeed) match across groups. Demographic-parity criteria ask whether selection rates match. Mechanism of conflict: when base rates differ and prediction is imperfect, these criteria generally cannot all hold at once — a result proven in the algorithmic-fairness literature (Kleinberg, Mullainathan, &amp; Raghavan, 2017; Chouldechova, 2017). Choosing is a values-and-law decision, not a statistical discovery.</p>
+<h2>The practice</h2>
+<ol><li>Estimate group-specific regressions of criterion on score; test slope and intercept differences with CIs, and check power before declaring “no difference.”</li><li>Plot the lines over the score range where decisions happen; differences outside that range do not matter, differences at the cutoff do.</li><li>Compute selection rates and error rates by group at the proposed cutoff.</li><li>Write down which fairness criterion governs, who chose it, and which criteria are knowingly not satisfied.</li><li>Revisit when base rates, the criterion, or the cutoff change.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Pooled r quoted as fairness evidence</td><td>Group lines cross at the cutoff, unseen</td><td>Estimate and plot group-specific regressions</td></tr><tr><td>“No significant difference” at n = 60 per group</td><td>Underpowered test read as proof of fairness</td><td>Report CIs and the smallest difference you could have detected</td></tr><tr><td>All fairness criteria promised at once</td><td>Stakeholders each assume their criterion won</td><td>State the governing criterion and the trade-off in writing</td></tr><tr><td>Criterion bias mistaken for predictor bias</td><td>Ratings themselves differ by group at equal output</td><td>Audit the criterion (Module 1) before adjusting the predictor</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers.</strong> Synthetic score X predicts synthetic performance Y. Group A: Ŷ = 10 + 0.60X. Group B: Ŷ = 22 + 0.60X. At a cutoff X = 70, expected performance is 52 for A and 64 for B: both groups clear the same score bar, but B members who clear it are expected to perform 12 points higher — the common cutoff effectively demands more expected performance from B, i.e., the score under-predicts B (or over-predicts A) by 12 points at the decision point, despite identical slopes and identical within-group correlations. Under the Cleary model this is differential prediction requiring investigation — starting with whether Y itself is measured comparably — before any cutoff adjustment is even discussed.</p>
+<h2>Check yourself</h2>
+<ol><li>Equal within-group correlations but different intercepts: is prediction “the same” for both groups?</li><li>Base rates differ and your predictor is imperfect. A stakeholder demands equal selection rates, equal false-negative rates, and calibrated scores simultaneously. What do you say?</li><li>Your differential-prediction test is non-significant with 45 people per group. What have you shown?</li><li>Before adjusting a cutoff for differential prediction, what must be checked about the criterion?</li></ol>
+<details><summary>Answer key</summary><p>1. No. Correlation ignores level; intercept differences mean the same score implies different expected criterion values. 2. That the three generally cannot co-hold under differing base rates (Kleinberg et al., 2017; Chouldechova, 2017); leadership must choose the governing criterion explicitly. 3. Very little — the CI around the slope/intercept difference is wide; report detectable-effect size instead of claiming fairness. 4. Whether the criterion is itself biased or non-invariant across groups; adjusting the predictor to match a biased criterion entrenches the bias.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A one-page fairness-model memo: criterion chosen, group regressions plotted, selection/error rates at cutoff, criteria knowingly not met.</p>
+<h2>Limits — what this does not do</h2>
+<p>Statistics cannot choose the fairness criterion, and this lesson is not legal advice. Differential-prediction analysis also cannot fix a criterion that does not represent the job.</p>
+<h2>Further</h2>
+<ul><li>Cleary, T. A. (1968). Test bias: Prediction of grades of Negro and white students in integrated colleges. <em>Journal of Educational Measurement, 5</em>, 115–124. <a href="https://doi.org/10.1111/j.1745-3984.1968" rel="noopener">https://doi.org/10.1111/j.1745-3984.1968</a>.tb00613.x (accessed 2026-12-13)</li><li>Kleinberg, J., Mullainathan, S., &amp; Raghavan, M. (2017). Inherent trade-offs in the fair determination of risk scores. <em>Proceedings of Innovations in Theoretical Computer Science</em>. <a href="https://doi.org/10.4230/LIPIcs.ITCS.2017.43" rel="noopener">https://doi.org/10.4230/LIPIcs.ITCS.2017.43</a> (accessed 2026-12-13)</li><li>Chouldechova, A. (2017). Fair prediction with disparate impact. <em>Big Data, 5</em>, 153–163. <a href="https://doi.org/10.1089/big.2016.0047" rel="noopener">https://doi.org/10.1089/big.2016.0047</a> (accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-1-measurement-invariance.html">← 2.1 Measurement Invariance: Same Score, Same Meaning?</a><span><a href="3-1-decision-gates.html">3.1 Decision Gates: Turning Scores into Decisions →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

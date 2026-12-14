@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.2 Held-out discipline and sealed gates — JC Davis Courses</title>
+<meta name="description" content="Held-out discipline and sealed gates — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">4 · Eval design that doesn&#x27;t lie · Lesson 4.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Held-out discipline and sealed gates</h1>
+<p class="meta">Feeds: Quiz Q12; lab part D</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Every row in your eval has been seen by some earlier experiment, a temperature was fitted on the test prompts, and the "held-out win" is announced anyway. Exposure is invisible in the headline number and fatal to the claim.</p>
+<h2>The principle</h2>
+<p><strong>Promotion requires a sealed verifier run once on inputs nobody tuned against, with measured anchors — exposed rows can guide, never promote.</strong> Our own record is the cautionary tale: after three proof experiments, no truly sealed same-task data existed; the strictest available holdout was a fresh-seed grouped partition of exposed rows, labeled NOT sealed / NOT promotion-grade in the report itself <a href="sources.html#s13">[S13]</a>. That label is the discipline. The bench version of the same failure: temperatures fitted in-sample flattered ECEs that degraded 1.4–3.5× out-of-sample <a href="sources.html#s9">[S9]</a>.</p>
+<p>Hidden-input gate shape (from the flagship course): starter + visible self-check for the builder; a separate verifier executes once on sealed inputs; anchors measured through the verifier (starter=0, reference=60, ceiling=100); score reported with tokens/steps/time/ cost; exposure rotates the inputs. Calibration gates add: ECE/Brier/ log loss with n and MDE (4.1), per-head slices (2.3), and the counterexample rule — a claimed defect needs a minimal failing input or it demotes to a risk-tagged question.</p>
+<h2>The practice</h2>
+<ol><li>Carve sealed labels <em>before</em> training/tuning begins; hash and freeze them. New labels are the only cure for exposure.</li><li>Separate roles: builder sees visible self-check; verifier (ideally different model family / deterministic code) runs sealed inputs once. A PASS is evidence, never the human approval.</li><li>Measure anchors through the same verifier: floor (shuffled/ always-mid), reference, ceiling (gold). A score without anchors is uninterpretable (3.1).</li><li>Rotate after any exposure; log every run in the gate record (4.1).</li><li>Keep clean-room boundaries: never train on a rival's outputs where contract or ethics forbid it — our homegrown lane stays clean-room from hosted-model outputs by design <a href="sources.html#s9">[S9]</a>. (Licence summaries are not legal advice; read the text that applies to your access path.)</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Exposed-row promotion</td><td>"Held-out" rows seen in prior rounds</td><td>Sealed carve-out before tuning; label exposure</td></tr><tr><td>In-sample calibrator</td><td>Fitted ECE quoted as shipped</td><td>Fit/eval split; out-of-sample number headlines</td></tr><tr><td>Anchor-free score</td><td>0.0162 with no floor/ceiling context</td><td>Floor/reference/ceiling through same verifier</td></tr><tr><td>Verifier = approver</td><td>Agent PASS ships the change</td><td>Human typed yes remains the approval</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Cheapest-test ladder from the landscape audit, in order: (1) replicate baselines+shuffled on 200–500 of your labeled prompts; (2) out-of-sample temperature both directions; (3) sweep abstention threshold per model and price under-provisioning; (4) symmetry suite (reorder+rename+ paraphrase flip rate); (5) sealed slice, 300+ prompts, hashed, evaluated once, before any public claim <a href="sources.html#s9">[S9]</a>. Each step pre-registers its kill criterion. Notice the order: controls first, sealed last — sealed data is spent once, so spend it on a claim already worth making.</p>
+<h2>Check yourself</h2>
+<ol><li><em>Fresh partition of exposed rows passes ECE gate. Promote?</em> No — directional reproduction, not sealed confirmation <a href="sources.html#s13">[S13]</a>.</li><li><em>Builder asks to see sealed inputs "just to debug."</em> Refuse; debugging on sealed inputs spends them. Rotate if exposed.</li><li><em>Score 87/100, no anchors. Meaning?</em> Unknown — measure floor, reference, ceiling through the same verifier.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>A sealed-gate package for your decision model: carve-out plan, anchor definitions, verifier spec, rotation rule, pre-registered kill criterion. Pass bar: exposure of every existing row is accounted for.</p>
+<h2>Limits — what this does not do</h2>
+<p>Sealed gates prove performance on the sealed distribution at spend time. They do not prove robustness to shift, fairness, or that the construct measured is the decision you care about. Re-seal on a schedule; yesterday's gate is history, not a warranty.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s13">[S13]</a> exposure labeling · <a href="sources.html#s9">[S9]</a> cheapest-test ladder · flagship 4.2 hidden-input gates.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-1-power-mde-gate-noise.html">← 4.1 Power, MDE, gate noise</a><span><a href="assessment.html">Assessment & Badge Rubric →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

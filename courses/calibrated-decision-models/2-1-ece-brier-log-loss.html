@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1 ECE, Brier, log loss — JC Davis Courses</title>
+<meta name="description" content="ECE, Brier, log loss — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Calibration, measured · Lesson 2.1 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">ECE, Brier, log loss</h1>
+<p class="meta">Feeds: Quiz Q5–Q6; lab part A</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Your router says 0.9 and is right 70% of the time. Every threshold, budget, and abstention rule downstream is built on a lie — and accuracy alone never reveals it, because the picks can be good while the probabilities are fiction.</p>
+<h2>The principle</h2>
+<p><strong>Calibration means: among predictions stated at p, about p fraction come true — and you measure it with a reliability diagram plus proper scoring rules, never accuracy alone.</strong> Three instruments, three jobs:</p>
+<ul><li><strong>ECE</strong> (expected calibration error): bin predictions by confidence, take the size-weighted average |accuracy − confidence| per bin <a href="sources.html#s1">[S1]</a>. Readable, threshold-friendly — and binning-dependent: too few bins cancel opposing errors, too many inflate the estimate from noise <a href="sources.html#s5">[S5]</a>. Always report bins, n, and which confidence (top-label vs per-class probability). Guo et al. used 15 equal-width bins <a href="sources.html#s1">[S1]</a>.</li><li><strong>Brier score</strong>: mean squared error of the probability, <code>(p−y)²</code> <a href="sources.html#s2">[S2]</a>. Strictly proper — expected score is minimized only by reporting your true belief <a href="sources.html#s3">[S3]</a>. Decomposes into reliability − resolution + uncertainty <a href="sources.html#s4">[S4]</a>: it rewards calibration <em>and</em> sharpness (separating likely from unlikely), so a base-rate parrot scores calibrated but useless, and Brier exposes it.</li><li><strong>Log loss</strong>: <code>−log p(outcome)</code>. Also strictly proper <a href="sources.html#s3">[S3]</a>, but unbounded — one confident miss at p=0.001 costs ~6.9, where Brier caps at 1. Log loss is the fitting objective for temperature (2.2) precisely because it punishes confident wrongness hardest.</li></ul>
+<p>Modern networks are typically overconfident: Guo et al. measured ECE up to 16.53% on CIFAR-100 (ResNet-110) before calibration <a href="sources.html#s1">[S1]</a>. Decision models show both directions — several bench models were "right but shy," underconfident as shipped <a href="sources.html#s9">[S9]</a>. Direction matters: it decides whether your threshold over- or under-fires.</p>
+<h2>The practice</h2>
+<ol><li>Collect (probs, outcome) pairs on data the model never trained on.</li><li>Plot/tabulate the reliability diagram: per bin — count, mean confidence, observed rate. The table <em>is</em> the diagnosis; ECE is only its summary.</li><li>Report ECE (with bins + n), Brier, log loss, accuracy, and base rate together. Any one alone can be gamed or misread.</li><li>Compare Brier against the base-rate reference (uncertainty term): no resolution gain ⇒ the probs add nothing over the prior.</li><li>Slice by subgroup/head: pooled ECE can hide a broken slice (2.3).</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Accuracy-only gate</td><td>Good picks, fictional probs ship</td><td>ECE + Brier + log loss beside accuracy</td></tr><tr><td>Bin shopping</td><td>ECE halves when bins change</td><td>Fix bins in advance; show the table</td></tr><tr><td>Base-rate parrot</td><td>ECE≈0, zero discrimination</td><td>Brier vs reference; resolution term</td></tr><tr><td>Pooled masking</td><td>Pooled pass, one head broken</td><td>Per-head/per-slice ECE, worst slice gates</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Lab data (synthetic-shaped, n=120, base rate 0.592): accuracy 0.667, ECE 0.161 (10 bins), Brier 0.223, log loss 0.652 — computed in the lab. The bin table shows systematic overconfidence at both tails (stated 0.038, observed 0.200; stated 0.944, observed 0.867). Accuracy looks passable; the probabilities are not usable for thresholding. That gap is the whole lesson.</p>
+<h2>Check yourself</h2>
+<ol><li><em>ECE 0.01, accuracy 0.55, base rate 0.55. Good model?</em> Calibrated and useless — check Brier resolution against the reference.</li><li><em>Two models, ECE 0.03 (10 bins, n=80) vs 0.05 (15 bins, n=5,000). Winner?</em> Unresolved: different binning, and n=80 ECE is mostly estimator noise <a href="sources.html#s5">[S5]</a>.</li><li><em>Why fit temperature on log loss, not ECE?</em> Log loss is strictly proper and smooth; ECE is a binned, non-smooth summary <a href="sources.html#s1">[S1]</a><a href="sources.html#s3">[S3]</a>.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Lab part A: reliability table + ECE/Brier/log loss/accuracy/base rate for the provided predictions, with bins and n stated.</p>
+<h2>Limits — what this does not do</h2>
+<p>ECE is an estimate with bias, not a property of the model <a href="sources.html#s5">[S5]</a>; it says nothing about subgroups you didn't slice, distribution shift, or whether the <em>decision</em> built on the prob is wise. Calibration on yesterday's prompts expires when prompts change.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s1">[S1]</a> Guo et al. · <a href="sources.html#s3">[S3]</a> proper scoring · <a href="sources.html#s4">[S4]</a> Murphy decomposition · <a href="sources.html#s5">[S5]</a> ECE measurement pitfalls.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-2-reading-a-leaderboard.html">← 1.2 Reading a 48-model leaderboard</a><span><a href="2-2-temperature-platt-isotonic.html">2.2 Temperature, Platt, isotonic →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

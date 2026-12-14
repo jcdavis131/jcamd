@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.1 Power, MDE, gate noise — JC Davis Courses</title>
+<meta name="description" content="Power, MDE, gate noise — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">4 · Eval design that doesn&#x27;t lie · Lesson 4.1 · 13 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Power, MDE, gate noise</h1>
+<p class="meta">Feeds: Quiz Q12; lab part D</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A challenger wins by 1 item in 111, calibration misses its gate by 0.007, and the team debates for a day. Both numbers are inside noise. The debate was never about the model — it was about an instrument too coarse for the claim.</p>
+<h2>The principle</h2>
+<p><strong>State the smallest detectable effect beside every gate result; below it, verdicts are directional only.</strong> Measured anchors from our work: at n=193, the smallest detectable margin is about 9.2 points; a +3-point bar would need roughly n=1,761 <a href="sources.html#s15">[S15]</a>. At n=80, a 65% rate carries a Wilson interval of roughly 54–75%, and detecting a true 3-point gap unpaired needs roughly n≈4,000 per model <a href="sources.html#s9">[S9]</a>. These are not pedantry — they decide whether "pass/fail" is a measurement or a coin flip wearing a lab coat.</p>
+<p>Three corollaries. (1) <em>Paired beats unpaired</em>: same prompts, per-item discordance (McNemar-style) detects far smaller gaps — but only if per-item results are published; the 48-model bench didn't publish them, so no paired test was possible <a href="sources.html#s9">[S9]</a>. Design yours to publish. (2) <em>Clustered n is not n</em>: 770 decisions from 385 sources is 385 independent units wearing a 770 costume <a href="sources.html#s13">[S13]</a>; group your splits and your intervals by source. (3) <em>Scaffold is a variable</em>: same model, different harness/prompt format/temperature-fitting is a different measurement <a href="sources.html#s15">[S15]</a><a href="sources.html#s9">[S9]</a>; report the instrument with the result.</p>
+<h2>The practice</h2>
+<ol><li>Before running: write the bar, the n it needs at conventional power, and the MDE your actual n buys. If MDE &gt; bar, widen the claim or budget the data — before seeing results.</li><li>Pre-register thresholds, splits, and the verdict sentence for each outcome (pass / fail / directional). Our proof experiments did this; arms reproduced exactly across runs because of it <a href="sources.html#s13">[S13]</a>.</li><li>Report intervals (Wilson for rates) and counts (52/80), never bare percentages.</li><li>Keep a gate record a stranger could reproduce from alone: model slug, data hash, split, bins, scaffold, n, MDE, verdict. An audit of 20 of our gate records found 0 reproducible from the record alone (median 4 of 7 fields) <a href="sources.html#s15">[S15]</a> — that audit is why this step exists.</li><li>Treat near-gate results as directional and say so in the verdict line, not a footnote.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Noise debated as signal</td><td>Day lost on a 1-item margin</td><td>MDE beside every result</td></tr><tr><td>Bar below MDE</td><td>+3 bar at n=193 "fails"</td><td>Power the bar or widen the claim, pre-run</td></tr><tr><td>Clustered n inflation</td><td>770 decisions, 385 sources</td><td>Group splits/intervals by source</td></tr><tr><td>Unreproducible record</td><td>Verdict nobody can re-derive</td><td>Full gate record, hash-pinned</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Learned verifier v2: accuracy 0.7098 (exactly majority), ECE 0.0837 vs a 0.05 gate, n=193 <a href="sources.html#s15">[S15]</a>. Honest verdict: both clauses failed, the accuracy effect was zero (not merely undetectable), and at this n only a ~9-point effect was detectable anyway. That sentence redirected work from model size to label semantics. Compare the dishonest version — "close to passing, needs a bigger model" — which the same numbers cannot support.</p>
+<h2>Check yourself</h2>
+<ol><li><em>Challenger +2 points at n=150. Promote?</em> No — far below MDE; directional only, get paired data or more n.</li><li><em>ECE 0.048 vs gate 0.05 at n=154. Pass?</em> Formally, with margin inside estimator noise; label directional, don't sole-basis on it.</li><li><em>770 rows, 385 sources. Effective n?</em> ~385 for source-level claims; group everything <a href="sources.html#s13">[S13]</a>.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Lab part D: MDE/interval statement for your lab results + one gate record rewritten to reproducible standard.</p>
+<h2>Limits — what this does not do</h2>
+<p>Power math assumes your labels are right and your sample represents deployment. It cannot rescue biased labels, leaked splits, or a benchmark measuring the wrong construct — that is 4.2.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s15">[S15]</a> gate-noise record · <a href="sources.html#s9">[S9]</a> bench significance audit · <a href="sources.html#s13">[S13]</a> pre-registered proof experiments.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-2-abstention-conformal.html">← 3.2 Abstention, risk–coverage, conformal sets</a><span><a href="4-2-held-out-sealed-gates.html">4.2 Held-out discipline and sealed gates →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

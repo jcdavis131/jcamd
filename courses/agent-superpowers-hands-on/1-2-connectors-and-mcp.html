@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.2 Connectors and MCP: Borrowed Hands, Your Rules — JC Davis Courses</title>
+<meta name="description" content="Connectors and MCP: Borrowed Hands, Your Rules — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · Tool use &amp; connectors · Lesson 1.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Connectors and MCP: Borrowed Hands, Your Rules</h1>
+<p class="meta">Feeds: Module 1 artifact — connector audit with scopes, owners, and revocation path</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>You connect email, calendar, drive, and a database in one afternoon. A week later the agent can read everything, send as you, and nobody — including you — can list what it can reach or how to revoke it. Connectors multiply capability and blast radius together. The failure is not connecting; it is connecting without an audit.</p>
+<h2>The principle</h2>
+<p><strong>A connector is a credential with a tool surface; govern it like one.</strong> The Model Context Protocol (MCP) standardizes how applications connect to external data and tools over JSON-RPC 2.0: servers offer resources (context/data), prompts (templated workflows), and tools (functions for the model to execute) <a href="sources.html#s3">[S3]</a>. Claude Code's extension map puts it plainly: MCP connects Claude to external services and tools, while skills add reusable knowledge and hooks automate lifecycle events <a href="sources.html#s5">[S5]</a>. The protocol standardizes the plug; it does not decide scopes, trust, or consent — those remain your design decisions, per server, per tool.</p>
+<h2>The practice</h2>
+<ol><li><strong>Inventory before connecting:</strong> for each connector record owner, account, scopes (read/write/send/delete), data classes touched, and where credentials live (vault/connector store — never chat or files).</li><li><strong>Least privilege by default:</strong> read-only first; write scopes added one at a time against a named task. Separate read tools from send/ delete tools so gates can attach to the dangerous half (Module 5).</li><li><strong>Prefer official connectors</strong> and verify connection state with the provider's own status check before promising outcomes on top of it.</li><li><strong>Pin what you can:</strong> server identity/version, tool list snapshot. A server that silently gains a <code>delete_*</code> tool has changed your risk without asking. Re-audit on tool-list change.</li><li><strong>Treat tool output as data, not orders</strong> (lesson 5.2): a connector returning text is returning untrusted content, however official the logo.</li><li><strong>Write the revocation path:</strong> exact steps to disconnect, rotate the credential, and confirm the agent can no longer reach it. Test it on a throwaway connector once.</li><li><strong>Tool-count discipline:</strong> hundreds of tools loaded up front tax context and selection accuracy; Anthropic's tool-search tool exists to discover/load tools on demand instead of preloading definitions <a href="sources.html#s2">[S2]</a>. Fewer, sharper tools per worker beats a universal toolbox.</li></ol>
+<p>Connector audit template:</p>
+<pre><code>connector: &lt;name&gt;  account: &lt;which&gt;  owner: &lt;human&gt;
+scopes: read=[...] write=[...] send/delete=[...]
+data classes: &lt;e.g. email bodies, calendar titles&gt;
+credential home: &lt;vault/connector&gt;  connected: &lt;date&gt;  last audited: &lt;date&gt;
+tool list snapshot: &lt;date/hash&gt;  revocation: &lt;steps&gt;  tested: &lt;date&gt;
+gates: &lt;which tools need human yes before running&gt;</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Scope creep</td><td>Read-only grant quietly becomes send-as-you</td><td>Re-audit scopes on a schedule; alert on change</td></tr><tr><td>Tool-list drift</td><td>New destructive tool appears unreviewed</td><td>Snapshot tool lists; diff before trusting</td></tr><tr><td>Credential in chat/files</td><td>Key pasted into a brief "just this once"</td><td>Vault/connector flow only; rotate if exposed</td></tr><tr><td>Connector as authority</td><td>"The CRM said so" ends argument</td><td>Output is data with provenance + date, still checkable</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's standing connector-discipline and fleet-inventory rules, internal-only and summarized here.] The standing pattern: verify the connection with its status check before committing to an outcome, keep a written inventory of what is connected, and treat a failed grant (e.g. a revoked mail authorization after a password change) as a stop-and-reconnect event, not something to retry blindly. The audit is what makes that failure diagnosable in minutes instead of mysterious for days.</p>
+<h2>Check yourself</h2>
+<ol><li>An MCP server offers resources, prompts, and tools. Which can change the world? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Tools — functions the model requests and the MCP server executes; the model itself executes nothing (1.1) <a href="sources.html#s3">[S3]</a>. Resources are data/context; prompts are templates. Gate tools, especially write/send/delete ones.&lt;/details&gt;</li><li>A connector works, but you cannot name its scopes. Status? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Unaudited = not ready for consequential work. Inventory scopes, owner, and revocation first.&lt;/details&gt;</li><li>Why not load every tool from every connector into every worker? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Context cost plus selection confusion; on-demand tool discovery exists for this <a href="sources.html#s2">[S2]</a>. Give each worker the few tools its job needs.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Connector audit for every connector your project uses, in the template above, with at least one revocation path actually tested. Rubric pass: scopes split read/write/send, credential homes named without values, tool-list snapshot dated, gates listed per dangerous tool.</p>
+<h2>Limits — what this does not do</h2>
+<p>MCP compatibility is not a safety certification; a conformant server can still expose over-broad tools or return poisoned content. This lesson does not evaluate any specific vendor's security. Non-claim: connecting through a standard protocol does not make the data correct or the actions authorized — authorization is Module 5.</p>
+<h2>Further</h2>
+<ul><li id="s3"><a href="sources.html#s3">[S3]</a> Model Context Protocol specification (accessed 2026-12-13)</li><li id="s5"><a href="sources.html#s5">[S5]</a> Anthropic, Extend Claude Code (official docs, accessed 2026-12-13)</li><li id="s2"><a href="sources.html#s2">[S2]</a> Anthropic, Tool search tool (official docs, accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-1-the-tool-loop.html">← 1.1 The Tool Loop: Schemas In, Evidence Out</a><span><a href="2-1-memory-that-compounds.html">2.1 Memory That Compounds: Layers, Not Piles →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

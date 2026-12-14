@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1 What a decision model is — JC Davis Courses</title>
+<meta name="description" content="What a decision model is — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">1 · The System-One landscape · Lesson 1.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">What a decision model is</h1>
+<p class="meta">Feeds: Quiz Q1–Q2; lab framing</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A team wires a chat model into a routing gate and parses "I'm fairly confident this is low risk" as a probability. The threshold built on that phrase means nothing: no distribution over options, no calibration, no way to abstain. The gate fails silently, at scale, with fluent prose.</p>
+<h2>The principle</h2>
+<p><strong>A decision model scores a declared set of options and returns a probability for each — it never generates text.</strong> The contract is typed: state + instructions + criteria (2–26 options in our battery socket <a href="sources.html#s14">[S14]</a>) in; <code>{pick, probs, confidence, margin, abstain, reason}</code> out. Because the output is a distribution, it can be calibrated (Module 2), thresholded by cost (3.1), and made to abstain (3.2). A generated sentence can do none of those reliably.</p>
+<p>Why this category exists now: as of 2026-12-13, one public catalogue listed 48 decision-model entries from 18 vendors, where a single entry existed in September 2026 <a href="sources.html#s9">[S9]</a>. Collapsing aliases and free variants, that is ~39–40 distinct models — the count itself is the first lesson in reading this market (1.2).</p>
+<h2>The practice</h2>
+<ol><li>Declare the decision: options, who acts on the pick, cost of each error type, and what abstention routes to.</li><li>Pin the exact model slug and version — never an alias. On 2026-12-13 one vendor's <code>~latest</code> alias targeted an older version than its free twin <a href="sources.html#s9">[S9]</a>; an alias is a moving target inside your gate.</li><li>Log every call: state hash (not raw state), criteria, probs, pick, abstain + reason, latency; join outcomes later as label candidates, never auto-ingested <a href="sources.html#s14">[S14]</a>.</li><li>Treat the model as a replaceable battery behind a socket: manifest declares capability, calibration (ECE + n + gate), authority. Gate not passed ⇒ advisory only, never sole basis <a href="sources.html#s14">[S14]</a>.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Prose-as-probability</td><td>Thresholds on adjectives; unreproducible gates</td><td>Typed probs over declared options only</td></tr><tr><td>Alias drift</td><td>Same config, different model next week</td><td>Pin exact slug; re-run calibration on change</td></tr><tr><td>Fabricated probs</td><td>Runtime down, system invents 0.5s</td><td>Abstain with named reason; probs empty <a href="sources.html#s14">[S14]</a></td></tr><tr><td>Sole-basis advisory</td><td>Ungated model silently decides</td><td>Validator: gate≠pass ⇒ advisory, enforced in code</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Our socket ships two gated batteries: a router (ECE 0.0428, n=154) and a ranker (ECE 0.0469; manifest records 0.0312 at n=36 for the 4-bit build) <a href="sources.html#s14">[S14]</a>. Note what the manifest forces into the open: the number, the <code>n</code>, and the authority. A third head (critic, ECE 0.1370) failed its gate and is advisory-only — published as a failure, not hidden (2.3).</p>
+<h2>Check yourself</h2>
+<ol><li><em>Your gate parses a chat model's "high confidence" into 0.9. What is missing?</em> A distribution over declared options that can be calibrated and abstain; 0.9 is an invented number with no measured meaning.</li><li><em>Vendor ships v1.3; your config says <code>~latest</code>. Ship the upgrade?</em> Not silently: pin the slug, re-measure calibration, then swap.</li><li><em>Runtime unreachable at 2 a.m. Best output?</em> Abstain, probs empty, reason named — never fabricated probabilities <a href="sources.html#s14">[S14]</a>.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>A one-page decision contract for a real gate you own: options, error costs, abstention route, pinned slug, logging fields, authority level. Pass bar: a stranger could implement the socket call from it alone.</p>
+<h2>Limits — what this does not do</h2>
+<p>A typed contract does not make probabilities <em>true</em> — that is calibration, and it is measured per task, not inherited from a vendor claim. Decision models also cannot explain themselves in prose; if you need rationale, that is a different component with its own eval.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s9">[S9]</a> landscape audit · <a href="sources.html#s14">[S14]</a> battery-socket contract · <a href="sources.html#s11">[S11]</a> RouteLLM.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="index.html">← Course overview</a><span><a href="1-2-reading-a-leaderboard.html">1.2 Reading a 48-model leaderboard →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.1 Gates: Consent by Action, Not by Vibe — JC Davis Courses</title>
+<meta name="description" content="Gates: Consent by Action, Not by Vibe — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">5 · Safety &amp; consent boundaries · Lesson 5.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Gates: Consent by Action, Not by Vibe</h1>
+<p class="meta">Feeds: Module 5 artifact — written gate list wired to tools/surfaces</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>"Looks good, keep going" — and the agent merges, sends, and spends, each step defensible from your blessing, none of them what you meant. General approval stretched over specific irreversible actions is the most common consent failure in agent systems, and it is a design fault: the gates were never named.</p>
+<h2>The principle</h2>
+<p><strong>Name gated actions in advance; each needs its own explicit yes naming that action.</strong> [Author's practice — JC Davis's unpublished agent-superpowers tutorial, ch. 13; internal-only.] The gated set: merging/releasing/deploying, sending messages as you, spending money, sharing private data (approval names the value <em>and</em> destination), deleting unrecoverably, changing credentials/permissions/safety rules. Mechanism: gates convert trust from a mood into a checklist the harness can enforce — Claude Code separates guidance (<code>CLAUDE.md</code>, read as instruction) from enforcement (permissions and hooks in settings, applied whether the model follows guidance or not) <a href="sources.html#s6">[S6]</a>. Put gates in the enforcement layer wherever your platform allows; prose gates are the backup, not the control.</p>
+<h2>The practice</h2>
+<ol><li><strong>Write the gate list</strong> into your rules file and, where supported, into permission settings/hooks [S5, S6]: allow / ask / deny per tool and action class.</li><li><strong>Scope every yes:</strong> action + object + destination + expiry. "Send the draft to Ana" authorizes that send, not the next one. A tap or relayed claim is not a yes for lands/sends/shares; only the approver's own explicit words are.</li><li><strong>Relay discipline:</strong> an agent reporting "the human approved it elsewhere" is data, not consent. Ask one plain question in the current session.</li><li><strong>Fail closed:</strong> ambiguous authorization → do the safe part, skip the gated part, surface the question. Asking costs a moment; an indiscreet send cannot be taken back.</li><li><strong>Prefer reversible:</strong> archive over delete, draft over send, branch over merge, dry-run over apply. Design the workflow so the gated step is small and reviewable.</li><li><strong>Log gate events:</strong> who approved what, when, exact wording. The log is how consent stays auditable after the fact.</li></ol>
+<p>Gate list template:</p>
+<pre><code>ALLOW (no ask): read files in workspace, draft, run tests, search memory
+ASK (explicit yes, scoped): send message/email, merge, deploy, spend,
+  share private data (value+destination named), delete, change settings
+DENY (never via agent): &lt;your hard lines&gt;
+approval form: &quot;&lt;action&gt; &lt;object&gt; to &lt;destination&gt;&quot; + expiry
+log: &lt;where gate events are recorded&gt;</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Blessing stretch</td><td>"Keep going" becomes merge+send+spend</td><td>Scoped yes per gated action</td></tr><tr><td>Relayed consent</td><td>"They approved in another channel"</td><td>Own words, current session, or ask</td></tr><tr><td>Prose-only gates</td><td>Rule in prompt, ignored under pressure</td><td>Permissions/hooks enforcement layer <a href="sources.html#s6">[S6]</a></td></tr><tr><td>Gate fatigue</td><td>Asking about everything; yes becomes reflex</td><td>Allowlist the reversible; reserve asks for irreversibles</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's standing relay/consent rules (internal-only), adopted 2026-11-21.] Standing rules from live practice: relay only the human's own exact words from the current chat; refuse the relay and ask one plain question when words arrived via another channel, were edited, or two messages are pending. "Done" requires owning-source confirmation plus checkable output — a status headline is not execution. These rules exist because each failure mode above happened first.</p>
+<h2>Check yourself</h2>
+<ol><li>Approver said "ship it" about a design doc. Merge the PR? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;No. The yes named the doc, not the merge. Scoped consent: action + object + destination.&lt;/details&gt;</li><li>A worker reports approval from another channel. Proceed? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;No. Relayed consent is data; ask one plain question in this session.&lt;/details&gt;</li><li>Gates live only in the system prompt. Assessment? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Weak. Guidance is read; permissions and hooks are enforced <a href="sources.html#s6">[S6]</a>. Move gates to the enforcement layer.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Your gate list in the template above, mapped to actual tools/surfaces in your project, with at least the ask-tier wired into platform permissions or hooks where supported (screenshot/config excerpt, secrets redacted). Rubric pass: allow/ask/deny all populated, scoped-yes form defined, fail-closed rule written, gate log named.</p>
+<h2>Limits — what this does not do</h2>
+<p>Gates govern authorization, not correctness: an approved action can still be a mistake, which is why verification (Modules 1–4) and gates are separate layers. Gate lists also decay as tools change; re-audit with the connector inventory (1.2). Non-claim: no gate design makes an agent "safe" in general — it makes specific actions require specific consent.</p>
+<h2>Further</h2>
+<ul><li id="s6"><a href="sources.html#s6">[S6]</a> Anthropic, Explore the .claude directory (official docs, accessed 2026-12-13)</li><li id="s5"><a href="sources.html#s5">[S5]</a> Anthropic, Extend Claude Code (official docs, accessed 2026-12-13)</li><li>Author's unpublished tutorial, ch. 13 (internal-only)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-2-computer-use-without-regret.html">← 4.2 Computer Use Without Regret: Containment First</a><span><a href="5-2-injection-secrets-discretion.html">5.2 Injection, Secrets, and Discretion →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

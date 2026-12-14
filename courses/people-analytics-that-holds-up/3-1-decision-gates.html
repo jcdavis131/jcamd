@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.1 Decision Gates: Turning Scores into Decisions — JC Davis Courses</title>
+<meta name="description" content="Decision Gates: Turning Scores into Decisions — People Analytics That Holds Up">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Decision gates and cost ratios · Lesson 3.1 · 14 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Decision Gates: Turning Scores into Decisions</h1>
+<p class="meta">Feeds: Decision-gate section of the badge critique</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Scores accumulate, dashboards multiply, and then a human makes the actual call — advance, hire, promote, intervene — with no pre-agreed rule for what evidence flips the decision. Post-hoc thresholds are where bias and noise enter wearing the costume of judgment. A gate is the opposite: the rule, the evidence, and the error costs are written down before the scores arrive.</p>
+<h2>The principle</h2>
+<p><strong>Rule: pre-register the gate — threshold, evidence required, who decides, and what happens on each side — before seeing outcomes.</strong> Mechanism: a threshold chosen after seeing the distribution will drift toward the preferred answer, and every unrecorded exception destroys your ability to audit the process later. Gates also force the base-rate question: the same score means different things when 5% versus 50% of people succeed, because posterior odds = prior odds × likelihood ratio. This is the anonymized method pattern behind cohort/program decision reviews generally — staged evidence, explicit pass criteria, costed errors — rebuilt here from first principles with synthetic numbers only.</p>
+<h2>The practice</h2>
+<ol><li>Define the decision and its two errors in plain language (advance someone who fails; reject someone who would succeed).</li><li>Estimate the base rate in the actual pool the gate will see — not the pool you wish for.</li><li>Set the threshold from costs (next lesson) and validity evidence (Module 1), and write the exception process: who may override, with what documentation.</li><li>Log every case: score, gate outcome, override if any, downstream result. No log, no audit, no learning.</li><li>Review the gate on a schedule with outcome data; change thresholds prospectively, never retroactively to justify past calls.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Threshold set after seeing scores</td><td>Cutoff lands exactly where the preferred candidate passes</td><td>Pre-register; changes apply to future cohorts only</td></tr><tr><td>Overrides unlogged</td><td>Gate exists on paper, discretion rules in practice</td><td>Log overrides with reasons; report override rate by group</td></tr><tr><td>Base rate ignored</td><td>Same cutoff in a 5%-success pool and a 50% pool</td><td>Recompute posterior meaning per pool; adjust evidence required</td></tr><tr><td>Gate never reviewed</td><td>Threshold fossilizes while the job changes</td><td>Scheduled review against outcomes; sunset clause</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p><strong>Synthetic example — invented numbers, no real cohort.</strong> A synthetic program advances applicants scoring ≥ 70. In the synthetic pool, 20% would succeed if advanced. The score's likelihood ratio at ≥ 70 is 4.0 — LR = P(score ≥ 70 | would succeed) / P(score ≥ 70 | would fail) = 4, i.e. clearing the gate is 4× as likely among would-be succeeders as among would-be failers; it multiplies prior odds, it is not itself a probability of success. Prior odds = .20/.80 = 0.25; posterior odds = 0.25 × 4 = 1.0, i.e., a 50% success probability above the gate — not the “70 means 70%” intuition. In a second synthetic pool with a 50% base rate, the same gate gives posterior odds 1 × 4 = 4, an 80% success probability. Same score, same gate, different decision quality: the pool is part of the instrument.</p>
+<h2>Check yourself</h2>
+<ol><li>A gate at score 70 with a 20% base rate and likelihood ratio 4: what is the success probability above the gate?</li><li>Why must threshold changes be prospective only?</li><li>Override rate is 30% and concentrated in one demographic group. What breaks, even if outcomes look fine?</li><li>What four fields must the gate log contain to make the process auditable?</li></ol>
+<details><summary>Answer key</summary><p>1. Prior odds .25 × LR 4 = posterior odds 1.0 → 50%. 2. Retroactive changes rewrite history to fit preferred outcomes and destroy the audit trail; the gate stops being a rule. 3. The effective rule differs by group — differential treatment that outcome averages can hide; it must be investigated as a process failure. 4. Score/evidence, gate outcome, override (who/why) if any, and downstream outcome.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A gate specification for one decision: errors defined, base rate stated, threshold with rationale, override process, log schema, review date.</p>
+<h2>Limits — what this does not do</h2>
+<p>A gate cannot create validity that the underlying score lacks, and pre-registration does not make a bad threshold good — it makes it auditable. Gates also cannot settle fairness-criterion choice (Lesson 2.2).</p>
+<h2>Further</h2>
+<ul><li>Kahneman, D., Sibony, O., &amp; Sunstein, C. R. (2021). <em>Noise: A Flaw in Human Judgment</em>. Little, Brown Spark. Print; no URL cited.</li><li>Meehl, P. E. (1954). <em>Clinical versus Statistical Prediction</em>. University of Minnesota Press. Print; no URL cited.</li><li>SIOP (2018). <em>Principles for the Validation and Use of Personnel Selection Procedures</em> (5th ed.), on cut scores and decision use.</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-2-differential-prediction-fairness.html">← 2.2 Differential Prediction and the Fairness Models</a><span><a href="3-2-cost-ratios-utility.html">3.2 Cost Ratios and Utility: What a Better Decision Is Worth →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

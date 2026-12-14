@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.2 Abstention, risk–coverage, conformal sets — JC Davis Courses</title>
+<meta name="description" content="Abstention, risk–coverage, conformal sets — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Routing &amp; abstention · Lesson 3.2 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Abstention, risk–coverage, conformal sets</h1>
+<p class="meta">Feeds: Quiz Q11; lab part C</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A gate that must always answer will answer its worst cases with the same confidence as its best. Forcing a pick on every input converts uncertainty into silent error — the exact failure abstention exists to prevent.</p>
+<h2>The principle</h2>
+<p><strong>Abstention trades coverage for risk along a curve you measure, and conformal prediction turns that trade into a coverage guarantee — under exchangeability, marginally, never per-case.</strong> Two instruments:</p>
+<ul><li><strong>Selective prediction</strong>: answer only when confidence/margin clears a threshold; report the risk–coverage curve (error on answered vs fraction answered) <a href="sources.html#s8">[S8]</a>. Geifman &amp; El-Yaniv showed softmax-threshold selective classification reaching 2% top-5 ImageNet error at ~60% coverage in their setting <a href="sources.html#s8">[S8]</a> — the shape transfers, the numbers don't. The threshold is set by error costs: abstain when P(wrong)·cost(error) &gt; cost(escalation).</li><li><strong>Split conformal prediction</strong>: score n held-out calibration rows (e.g. 1 − p(true class)), take q̂ as the ⌈(n+1)(1−α)⌉-th smallest calibration score — the finite-sample correction, not the plain empirical (1−α) quantile, which under-covers — and output every class scoring ≤ q̂ <a href="sources.html#s7">[S7]</a>. If calibration and test data are exchangeable, the set contains the truth with probability ≥1−α — distribution-free, model-agnostic, finite-sample <a href="sources.html#s7">[S7]</a>. The guarantee is <em>marginal</em> (averaged over calibration+test draws), not conditional on your case or subgroup, and exchangeability breaks under shift and serial dependence <a href="sources.html#s7">[S7]</a>.</li></ul>
+<p>Our socket's abstain contract is the engineering form: abstain when confidence &lt;0.6 or top-2 margin &lt;0.1; critic dissent &gt;0.7 at high stakes; gate not passed (never sole basis); runtime unavailable (probs empty, never fabricated); weekly risk budget exhausted ⇒ propose-only <a href="sources.html#s14">[S14]</a>. Each abstention carries a named reason and an escalation route.</p>
+<h2>The practice</h2>
+<ol><li>Plot risk–coverage on held-out data; pick the operating point from error/escalation costs, not from a round confidence number.</li><li>Name the escalation: stronger model, deterministic check, human. Abstention without a route is just a slower failure.</li><li>If you need a coverage promise, add split conformal with α chosen in advance; report mean set size beside coverage (a set of everything covers perfectly and says nothing).</li><li>Monitor abstention rate and answered-risk separately; drift shows up there before accuracy moves.</li><li>Budget risk: each non-abstaining decision consumes 1−confidence from a weekly allowance in our socket (default 2.0) <a href="sources.html#s14">[S14]</a> — a stub today, conformal calibration on logged outcomes is future work, labeled as such.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Threshold by vibes</td><td>0.6 because it sounds safe</td><td>Cost-derived point on measured curve</td></tr><tr><td>Coverage without set size</td><td>"95% coverage" of giant sets</td><td>Report mean set size + singleton rate</td></tr><tr><td>Marginal read as conditional</td><td>Subgroup under-covers silently</td><td>Slice coverage; no per-case promise exists <a href="sources.html#s7">[S7]</a></td></tr><tr><td>Shifted calibration set</td><td>Guarantee void, nobody notices</td><td>Exchangeability checks; re-calibrate on drift</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Lab part C: on the provided predictions, answering only |p−0.5|≥0.3 rows and escalating the rest — compute coverage and answered accuracy from your table and compare against answering everything (accuracy 0.667). The improvement, whatever you measure, must be quoted with its coverage: "accuracy X on Y% answered" is the only honest form <a href="sources.html#s8">[S8]</a>.</p>
+<h2>Check yourself</h2>
+<ol><li><em>Conformal 90% sets; this case's set is {A}. P(A true)=90%?</em> No — marginal guarantee over draws, not per-case <a href="sources.html#s7">[S7]</a>.</li><li><em>Abstention rate doubles overnight, answered accuracy flat.</em> Good or bad? Investigate: drift is being absorbed by escalation — check escalation capacity and calibration set freshness.</li><li><em>Confidence 0.95, margin 0.02, high stakes.</em> Abstain/escalate: margin and stakes rules exist for exactly this shape <a href="sources.html#s14">[S14]</a>.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Lab part C + an abstention policy for your gate: thresholds with cost rationale, escalation route, risk–coverage numbers, conformal α and set-size reporting if used.</p>
+<h2>Limits — what this does not do</h2>
+<p>Abstention moves error to the escalation path; it does not delete it. Conformal guarantees die under shift and say nothing about fairness across subgroups. A risk budget is a governance stub until calibrated on logged outcomes <a href="sources.html#s14">[S14]</a>.</p>
+<h2>Further</h2>
+<p><a href="sources.html#s8">[S8]</a> selective classification · <a href="sources.html#s7">[S7]</a> conformal introduction · <a href="sources.html#s14">[S14]</a> abstain contract.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-1-routing-economics.html">← 3.1 Routing economics and baselines</a><span><a href="4-1-power-mde-gate-noise.html">4.1 Power, MDE, gate noise →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

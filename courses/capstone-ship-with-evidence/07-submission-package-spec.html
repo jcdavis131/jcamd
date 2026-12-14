@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.1 Submission package spec — JC Davis Courses</title>
+<meta name="description" content="Submission package spec — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">7 · Submission · Lesson 7.1 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Submission package spec</h1>
+<p class="meta">Feeds: complete, verifiable package; missing item = incomplete, not failed</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Reviewers cannot grade what they cannot find, and learners bury the one failed bar under forty pages of narrative. A fixed package shape makes verification mechanical and hiding expensive.</p>
+<h2>The principle</h2>
+<p><strong>A competent stranger can verify every claim from the package alone, without asking the author anything.</strong> If verification needs a meeting, the package is incomplete.</p>
+<h2>The practice — exact package contents</h2>
+<pre><code>capstone-&lt;learner&gt;-&lt;project&gt;/
+  00-README.md            # one page: goal, verdict, decision, how to verify
+  01-scope.md             # scope statement + mandala (M0, dated)
+  02-milestone-log.md     # M0–M8, done-checks, calls-vs-cap actuals
+  03-evidence-contract.md # signed v1 + amendments + verdict table
+  04-gate-package.md      # starter/self-check/sealed plan+hash/anchors/cost
+  05-picky-review.md      # independent review record (exact version)
+  06-decision-log.md      # typed decisions, outcomes scored
+  07-retrospective.md     # mistake→lesson pairs, non-claims, next step
+  evidence/               # verifier code, outputs, logs, screenshots
+    verifier.*            # runnable; one command in README
+    gate-output.*         # the single sealed execution record
+    anchors.*             # measured anchor runs
+  artifact/               # the shipped thing, or kill write-up if killed
+  SOURCES.md              # every external claim: URL + accessed date</code></pre>
+<h3>Rules</h3>
+<ul><li><strong>Markdown + plain files.</strong> No proprietary formats; code runs with documented commands; no credentials, tokens, or personal data anywhere in the package (scan before submitting — see 11).</li><li><strong>Version pinned.</strong> README names the exact artifact version/hash the review and gate ran against. "Latest" is not a version.</li><li><strong>Claims carry pointers.</strong> Every number in 00-README links to a file and line/section in <code>evidence/</code>. Unsourced numbers are deleted or labeled estimate with the estimation method.</li><li><strong>Failures included.</strong> Failed bars, killed lanes, timed-out runs, and the degenerate first attempt stay in the package, labeled. A package with no failures is presumed curated until proven otherwise.</li><li><strong>AI/agent use disclosed.</strong> Seats, model families, briefs, and where agents wrote code/text. Undisclosed agent work is an integrity issue; disclosed agent work is the course working as designed.</li><li><strong>Rights attestation</strong> in README: every artifact shareable; data provenance and license stated; synthetic-shaped data labeled as such.</li><li><strong>Size discipline:</strong> README one page; narrative total ≤ 12 pages equivalent. Evidence files are exempt — receipts are not narrative.</li></ul>
+<h3>Incomplete vs failed</h3>
+<p>Missing items → returned as <strong>incomplete</strong> (fix and resubmit; no penalty beyond time). Present-but-wrong evidence → graded against the rubric. Fabricated evidence → critical fail (08), no resubmission on the same project.</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Narrative burial</td><td>Failed bar on page 30</td><td>Verdict table in contract + README summary</td></tr><tr><td>Moving artifact</td><td>Review ran v3, package ships v5</td><td>Hash pinned; re-review on change</td></tr><tr><td>Secret in evidence</td><td>Token in a log file</td><td>Pre-submit scan (11); rotate the secret, then resubmit</td></tr><tr><td>Curated perfection</td><td>No failures anywhere</td><td>Failures-included rule; reviewer probes</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Gate output exists but verifier code doesn't. Status? Incomplete — unverifiable claim.</li><li>Project killed at M7; <code>artifact/</code> holds the kill write-up. Valid? Yes — a documented kill is a complete submission.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The package itself, passing the stranger test above.</p>
+<h2>Limits</h2>
+<p>Package shape guarantees findability, not truth. Truth is the gate, the review, and the rubric doing their jobs.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="06-typed-decision-log.html">← 6.1 Typed-decision log</a><span><a href="08-grading-rubric.html">8.1 Grading rubric (no-compensation) →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

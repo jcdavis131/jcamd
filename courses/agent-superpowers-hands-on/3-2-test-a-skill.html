@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.2 Test a Skill Like Software — JC Davis Courses</title>
+<meta name="description" content="Test a Skill Like Software — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Skills as playbooks · Lesson 3.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Test a Skill Like Software</h1>
+<p class="meta">Feeds: Module 3 artifact — skill eval record with trigger and outcome cases</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Your skill worked once, in the session where you wrote it, with you watching. Next week it triggers on the wrong request, or follows the procedure into a wall. Untested playbooks fail silently and at scale — every future session inherits the defect.</p>
+<h2>The principle</h2>
+<p><strong>A skill is a change to a system; it earns trust through cases, not through one good run.</strong> Two things need testing separately: triggering (does it load for the right requests and stay out of the wrong ones?) and outcome (given it loaded, does the work meet the done-check?). Conflating them hides which half is broken. And small samples lie politely: a handful of passes is directional evidence, not proof — state your n and what it can and cannot detect before declaring victory. [Author's practice — JC Davis's standing gate-noise and counterexample rules, adopted 2026-12-09: no defect claim without a minimal failing input; small-n verdicts are directional only.]</p>
+<h2>The practice</h2>
+<ol><li><strong>Write cases before tuning:</strong> 5 trigger cases (requests that should load it, in varied wording), 5 non-trigger cases (near-miss requests that should not), 3 outcome cases (real tasks with a checkable done-check). Include one adversarial case: ambiguous, incomplete, or out-of-scope input where correct behavior is to stop and ask.</li><li><strong>Run cold:</strong> fresh session, no hints, exact skill version recorded. The session where you wrote it is contaminated evidence.</li><li><strong>Score mechanically where possible:</strong> script checks, file existence, format validation. Human judgment for the rest, against the rubric written in advance.</li><li><strong>Defects need counterexamples:</strong> a reported failure carries the minimal input that reproduces it, or it demotes to an open question. Taste is not a gate.</li><li><strong>Fix at the right layer:</strong> trigger failures → description; outcome failures → procedure/scripts; both → split the skill. Re-run the whole case set after any change; fixes regress neighbors.</li><li><strong>Record the run:</strong> date, skill version/commit, model/platform, n, pass/fail per case, known limits. Future-you is the auditor.</li></ol>
+<p>Eval record template:</p>
+<pre><code>skill: &lt;name&gt; version: &lt;commit/date&gt; platform/model: &lt;exact&gt;
+trigger cases: 5/5 loaded correctly; non-trigger: 4/5 stayed out
+outcome cases: 2/3 met done-check (fail: &lt;case&gt;, counterexample: &lt;input&gt;)
+adversarial: stopped and asked (pass)
+verdict: directional (n=14); known limit: &lt;what this cannot prove&gt;</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Demo-as-test</td><td>One watched success becomes "it works"</td><td>Cold runs, written cases, recorded n</td></tr><tr><td>Trigger/outcome conflation</td><td>"Skill is bad" with no layer named</td><td>Score triggering and outcome separately</td></tr><tr><td>Tuning on the test</td><td>Cases pass, real requests fail</td><td>Hold out fresh wordings; rotate cases</td></tr><tr><td>Silent regression</td><td>Description tweak breaks a neighbor skill</td><td>Re-run full set; check near-miss skills too</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's unpublished agentic-AI checklist, evals row; internal-only.] The standing bar in that system: a verifier threshold, promotion only on a held-out win, and checks that run without prompting. Applied to a skill: the visible cases you tuned on are the self-check; a few fresh wordings you did not tune on are the held-out slice. Passing only the visible set is the skill equivalent of teaching to the test.</p>
+<h2>Check yourself</h2>
+<ol><li>Skill passes 6/6 cases. Proven reliable? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;No — directional at n=6. State n, keep the cases, add fresh wordings over time. Small-n certainty is the failure this lesson exists to prevent.&lt;/details&gt;</li><li>It loads for the right request but produces the wrong format. Layer? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Outcome layer: procedure/template/ script, not the description. Fix there, re-run all cases.&lt;/details&gt;</li><li>A reviewer says "the skill feels off" with no failing input. Gate? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;No. Without a minimal counterexample it is a risk-tagged open question, not a FAIL.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Eval record for your 3.1 skill in the template above: ≥5 trigger, ≥5 non-trigger, ≥3 outcome cases, one adversarial case, exact version, and a limits line. Rubric pass: cold runs, layers scored separately, defects carry counterexamples, n stated with honest verdict language.</p>
+<h2>Limits — what this does not do</h2>
+<p>Case sets sample behavior; they cannot enumerate it. Model or platform updates can change triggering under a frozen skill — re-run on upgrade. Non-claim: passing these cases does not certify the skill safe for consequential actions; gates (Module 5) still apply.</p>
+<h2>Further</h2>
+<ul><li id="s4"><a href="sources.html#s4">[S4]</a> Anthropic, Extend Claude with skills (Claude Code docs, accessed 2026-12-13)</li><li>Author's standing counterexample + gate-noise rules (internal-only practice, labeled)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-1-anatomy-of-a-skill.html">← 3.1 Anatomy of a Skill: Playbooks the Agent Opens Itself</a><span><a href="4-1-browser-use-verified-live.html">4.1 Browser Use, Verified Live →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

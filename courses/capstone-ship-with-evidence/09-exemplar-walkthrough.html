@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9.1 Exemplar walkthrough (real work, labeled) — JC Davis Courses</title>
+<meta name="description" content="Exemplar walkthrough (real work, labeled) — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">9 · Exemplar · Lesson 9.1 · 30 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Exemplar walkthrough (real work, labeled)</h1>
+<p class="meta">Feeds: learner can map each rubric line to exemplar evidence, including lines the exemplar does not meet</p>
+<div class="prose">
+<blockquote><p><strong>Provenance label:</strong> everything below is JC Davis's real work from 2026-12-13, recorded in internal-only experiment records a learner cannot open; numbers are reproduced here in full so the reasoning can be checked, and must be read as author-reported. Numbers are copied from those records, not reconstructed. Where a record says "no publish/share," this exemplar does not override it — it teaches from the method and the numbers, and claims no public release.</p></blockquote>
+<h2>Exemplar A — the ICW sequence: pass, kill, split</h2>
+<p><strong>Setup (M0–M2 shape).</strong> Question: can a learned interpreter execute unseen model weights supplied as context ("weights-as-context")? Each experiment was pre-registered in a <code>PREDICTION.md</code> written <strong>before</strong> compute, with numeric bars and a kill criterion, on real data (<code>vectors.json</code>, 12,966 player-seasons) with held-out seasons as the sealed slice. Records: internal-only prediction/results files per experiment (ICW-001…004), summarized in the table below.</p>
+<table><thead><tr><th scope="col">Exp</th><th scope="col">Pre-registered bars (excerpt)</th><th scope="col">Result (from RESULTS.md)</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>ICW-001 linear task-models</td><td>learned interpreter logit-MAE ratio ≤ 0.50 vs mean-weight baseline on unseen weights</td><td>ratio <strong>0.22</strong>; accuracy 0.702 vs exact 0.698, labeled directional at n≈445/season</td><td>PASS all bars; kill not tripped</td></tr><tr><td>ICW-002 nonlinear task-models</td><td>ratio ≤ 0.60; accuracy gap ≤ 4 pts; selective-abstention ratio ≤ 0.70</td><td>ratio <strong>1.05</strong> (worse than mean weights); gap <strong>17.3 pts</strong> (pooled MDE ≈2.7, so real); selective ratio 1.005</td><td><strong>KILL criterion tripped</strong>; no rescue re-runs</td></tr><tr><td>ICW-003 canonicalization</td><td>permutation-symmetry hypothesis: aligning weight space recovers toward ratio 0.22</td><td>canonicalized weights slightly worse than raw (per program record)</td><td>Hypothesis killed</td></tr><tr><td>ICW-004 exact execution + joint training</td><td>exactness ≤1e-9; overhead ≤10×; joint-training BCE delta ≤ −0.005</td><td>max logit diff <strong>3.6e-15</strong>; overhead 0.69–1.17×; joint delta −0.00022, wins 8/16</td><td><strong>SPLIT:</strong> exact execution PASS, joint training FAIL at toy scale</td></tr></tbody></table>
+<p><strong>Rubric mapping — including the lines this exemplar does not meet.</strong> Graded as a capstone submission, Exemplar A would <strong>not</strong> pass whole: it predates this pack and was never packaged to its rubric. That is the teaching point — copy the discipline, not the packaging gaps.</p>
+<ul><li>R1 real decision / R2 baseline &amp; constraint: partially shown (kill criteria and baselines named per experiment; no single decider/ decision statement in capstone form).</li><li>R4 sealed gate: <strong>not met as packaged</strong> — held-out seasons and pre-registered bars, but no separate verifier seat, no hash-committed sealed set, no measured 0/60/100 anchors.</li><li>R6 independent review: <strong>not shown</strong> for the ICW runs themselves (Exemplar B shows review catching a conflation in copy <em>about</em> them).</li><li>R7 governance: <strong>not shown</strong> — no typed-decision log in the records summarized here.</li></ul>
+<p>What it does demonstrate, line by line:</p>
+<ul><li>R3 pre-registration: bars dated before runs; amendments disclosed (ICW-004 runtime steps 800→400 after timeouts; degenerate-init run 1 preserved in a separate file, not deleted).</li><li>R5 evidence quality: MDE stated before calling a gap real; small-n accuracy labeled directional; exactness explicitly <strong>not</strong> claimed as calibration.</li><li>R8 honest reporting: timeouts, protocol-size changes, and a confound (exact accuracy in-sample for task models) disclosed in the results files themselves.</li><li>R9 ship-or-kill: learned interpretation and toy-scale joint training closed as lanes; exact execution wired as a loading mechanism only, advisory and fail-closed. The kill was the deliverable.</li><li>R10 retrospective: mechanism named as hypothesis, not proof (permutation symmetry "stated as hypothesis not proven here"), then tested and killed by ICW-003 rather than believed.</li></ul>
+<p><strong>What the exemplar does not prove:</strong> anything at scale. ICW-004's own record contrasts its null joint-training result with a published −0.057 at 1.7B tokens and calls itself "a bound on where it starts paying," not a refutation. Copy that sentence shape.</p>
+<h2>Exemplar B — the flagship course itself: Picky catches conflation</h2>
+<p><strong>Setup.</strong> Course 1 (Running an Agent Fleet) was built fully — 14 lessons, 6 modules, 180 minutes, 12-question scenario assessment, Fleet Operator badge rubric — and opened as jcamd PR #24, with merge held for JC Davis's word and nothing deployed at that time. Status update, dated: PR #24 was merged 2026-12-14 (verified against live GitHub state at fix time). The discipline is R7/R9 either way: built ≠ merged ≠ live, and the record must say which, <strong>as of a date</strong> — an undated status claim is how this exemplar itself went stale.</p>
+<p><strong>The Picky catch (why R6 exists).</strong> Independent review of the jcamd overhaul (internal-only Picky review record, item D10) flagged: "ICW-001 'exact mechanism confirmed' conflates ICW-004's exact-execution result" — plus undated numbers (an ECE of 0.1370, an accuracy of 0.7098) carrying no source or date. A builder narrating his own program merged two experiments into one stronger claim. The reviewer, testing the exact version against the record, split them back apart. Every number in your capstone gets the D10 test: <strong>source + date, or cut.</strong></p>
+<h2>Failure modes this exemplar teaches</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Where it almost happened</th><th scope="col">What stopped it</th></tr></thead><tbody><tr><td>Rescue re-runs</td><td>ICW-002 kill</td><td>Pre-registered "no rescue re-runs with new bars"</td></tr><tr><td>Claim conflation</td><td>jcamd copy merging ICW-001/004</td><td>Picky review against primary records</td></tr><tr><td>Exactness ≠ calibration</td><td>ICW-004 PASS</td><td>Non-claim written into the results file</td></tr><tr><td>Built ≠ live</td><td>Flagship PR #24</td><td>Merge held, then merged 2026-12-14; status stated with its date</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Which ICW result would a compensatory rubric have mis-graded? ICW-004: exact execution passed (max logit diff 3.6e-15) while joint training failed (delta −0.00022 vs bar ≤ −0.005) — averaging the split would have hidden the failed half. (ICW-002 is the opposite shape: every bar failed and the kill criterion tripped; there was no passing half to average with. Do not merge the two — that is the D10 conflation.)</li><li>What single habit made both exemplars gradeable? Records written before/at the run (predictions, results, review), not after.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>None — this is the worked example. Your package is the artifact.</p>
+<h2>Limits</h2>
+<p>One program, one day, toy scale, internal records. The exemplar proves the method is runnable by one person with agents; it does not prove the underlying research claims generalize.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="08-grading-rubric.html">← 8.1 Grading rubric (no-compensation)</a><span><a href="10-failure-modes.html">10.1 How capstones die →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

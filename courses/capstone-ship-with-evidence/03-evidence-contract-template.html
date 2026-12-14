@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.1 Evidence contract template — JC Davis Courses</title>
+<meta name="description" content="Evidence contract template — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">3 · Contract · Lesson 3.1 · 30 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Evidence contract template</h1>
+<p class="meta">Feeds: contract signed before build; verdict rendered against it</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Without a contract written before the build, every result can be narrated as success: the metric that moved becomes "the metric," the slice that passed becomes "the test." Pre-registration is the cheapest honesty device in this entire path.</p>
+<h2>The principle</h2>
+<p><strong>Write the bars before you run, then report against those bars — including the ones you fail.</strong> Amendments are allowed; silent amendments are not. Every amendment is dated, reasoned, and logged before the next run.</p>
+<h2>The practice — copy this template verbatim into your package</h2>
+<pre><code># Evidence contract — &lt;project&gt; — v&lt; n &gt; — &lt;date signed&gt;
+Owner: &lt;learner&gt;   Reviewer seat: &lt;name/family&gt;   Builder seat(s): &lt;…&gt;
+
+## 1. Claim under test (one sentence, falsifiable)
+## 2. Decision it informs (who, by when, what changes on PASS / FAIL)
+## 3. Data
+- Source(s), license/rights, retrieval date:
+- Split: train/dev (visible) vs sealed (held by: &lt;seat&gt;):
+- Exposed slices banned from deciding: &lt;list, or &quot;none exposed&quot;&gt;
+- Sample size n = ___; smallest detectable effect ≈ ___ (state method);
+  verdicts below that margin are directional only.
+## 4. Predictions / bars (numbered, each PASS/FAIL-able)
+- P1: &lt;metric&gt; &lt;direction&gt; &lt;bar&gt; on &lt;slice&gt;, measured by &lt;verifier&gt;
+- P2: …
+## 5. Anchors (measured through the same verifier, before judging)
+- Starter/baseline = 0 → measured raw value s:
+- Reference solution = 60 → measured raw value r:
+- Ceiling/oracle = 100 → measured raw value c (or why no ceiling exists):
+- Direction (higher/lower raw is better):
+- Normalization (piecewise linear, fixed here so any score is
+  recomputable): for higher-is-better, score = 0 at or below s;
+  60·(raw−s)/(r−s) between s and r; 60 + 40·(raw−r)/(c−r) between r
+  and c; capped at 100 at or above c. For lower-is-better, flip the
+  sign of s, r, c, and raw first, then apply the same formula.
+## 6. Kill criterion (the result that stops or pivots the project)
+## 7. Cost budget and reporting
+- Cap: ___ model calls / $___ / ___ wall-clock. Report actuals with score.
+## 8. Failure handling
+- Infrastructure failure ≠ candidate failure: fix harness, document, one re-run.
+- Candidate failure stands. No re-run fishing. No rescue re-runs with new bars.
+## 9. Amendments (append-only)
+| Date | Change | Reason | Approved by |
+## 10. Verdict (filled after M5, against the bars above — not new ones)
+| Bar | Result | PASS/FAIL | Evidence pointer |
+## 11. Non-claims (what this result does not prove)</code></pre>
+<h3>Filling it well</h3>
+<ul><li><strong>Bars need numbers.</strong> "Faster" is not a bar; "p95 latency ≤ 800 ms on the sealed slice, verifier <code>gate.py</code>" is.</li><li><strong>Name the noise.</strong> At small n, a 3-point gap may be undetectable; state the minimum detectable effect and label small-n verdicts directional (C1 gate-noise discipline, C3 power).</li><li><strong>Anchors before candidates.</strong> An unanchored score ("87%!") is banned from the decision document. 59.9 against a reference of 60 is a precise, deflating, useful answer (flagship Lesson 4.2 worked example).</li><li><strong>Calibration claims need calibration evidence.</strong> Accuracy is not calibration; exactness is not calibration. If you claim probabilities, report ECE/Brier on held-out data (C3).</li></ul>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Bars written after results</td><td>Every P passes</td><td>Contract date precedes build artifacts; reviewer checks</td></tr><tr><td>Metric shopping</td><td>Report leads with the metric that moved</td><td>Verdict table covers every pre-registered bar</td></tr><tr><td>n too small, claim too big</td><td>"Proven" at n=30</td><td>MDE stated; claim downgraded to directional</td></tr><tr><td>Amendment amnesia</td><td>Bar quietly lowered</td><td>Append-only amendment log; rubric checks it</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>P2 fails, P1/P3 pass, product feels great. Verdict? Report P2 FAIL in the table; the ship decision is a typed decision that must cite it.</li><li>Verifier crashes on a missing file. Re-run? Yes — infrastructure failure, documented, once. Candidate failure would stand.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The signed contract (v1 dated before M3) plus the completed verdict table.</p>
+<h2>Limits</h2>
+<p>A contract disciplines reporting; it cannot fix a badly chosen metric. Choosing the metric is the design work — the reviewer attacks it at M2.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="02-milestones.html">← 2.1 Milestones</a><span><a href="04-hidden-input-gate-design.html">4.1 Hidden-input gate design →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

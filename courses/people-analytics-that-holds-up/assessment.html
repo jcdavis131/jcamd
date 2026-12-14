@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment — People Analytics That Holds Up — JC Davis Courses</title>
+<meta name="description" content="Assessment for People Analytics That Holds Up. Fifteen scenario questions (pass ≥80%, 12/15) plus a scored analysis-critique artifact (≥14/20, no criterion">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">People Analytics That Holds Up</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">People Analytics That Holds Up · Assessment</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Assessment</h1>
+<div class="prose">
+<p>Badge requires <strong>both</strong>: (A) quiz ≥80% (≥12 of 15) and (B) the analysis-critique artifact scored at or above the rubric pass bar in <a href="badge.html"><code>BADGE.md</code></a>. All scenarios are synthetic.</p>
+<h2>A. Scenario quiz (15 questions)</h2>
+<ol><li>A vendor claims “validated, r = .45” with no population, criterion, or horizon. Best first response? a) Accept if the vendor is established  b) Ask for the claim sentence and five-source evidence table  c) Ask for a bigger sample  d) Check the price</li><li>Predictor reliability .80, criterion .60, observed r = .30. Operational validity to report to decision-makers? a) .43 disattenuated  b) .69 ceiling  c) .30 with CI and corrections labeled  d) .09</li><li>SD = 10, reliability .84. SEM? a) 1.6  b) 4.0  c) 8.4  d) 10.0</li><li>α = .93 on a clearly two-factor scale proves: a) Unidimensionality  b) Validity  c) Strong average item covariation, inflated by item count  d) Fairness</li><li>Metric invariance holds, scalar fails. Licensed comparison? a) Group means  b) Correlations/slopes  c) Cutoff pass rates as trait gaps  d) None at all</li><li>Partial scalar invariance freed 5 of 6 intercepts. Latent mean comparison? a) Yes, model fits  b) Yes with disclosure  c) No — not identified apart from item bias  d) Yes if n is large</li><li>Equal within-group correlations, intercepts differ by 12 points at the cutoff. This is: a) No fairness issue  b) Differential prediction to investigate, criterion first  c) Proof of intent  d) A reliability problem</li><li>Base rates differ, predictor imperfect. Equal selection rates + equal false-negative rates + calibration simultaneously? a) Always achievable  b) Generally impossible; choose governing criterion  c) Achievable with more data  d) Required by the Standards</li><li>Base rate 20%, gate likelihood ratio 4. Success probability above gate? a) 20%  b) 50%  c) 70%  d) 80%</li><li>C_FP = $30k, C_FN = $90k. Threshold probability to advance? a) .75  b) .50  c) .33  d) .25</li><li>Selection ratio ≈ 1.0, validity r = .40. Utility is approximately: a) Large  b) −C (no selection to improve)  c) r × SD_y  d) Unknowable</li><li>Treated +8, comparison +3, parallel pre-trends. DiD estimate and status? a) +8, proven  b) +5, under parallel-trends assumption  c) +11, under randomization  d) +5, assumption-free</li><li>n = 40/arm, SESOI d = .30, p = .31. Conclusion? a) No effect  b) Effect proven small  c) Precision insufficient (MDE ≈ .63); no impact verdict licensed  d) Observed power will settle it</li><li>Selection rates 30% (n=200) vs 20% (n=200). Impact ratio and shortfall to four-fifths? a) 0.67, shortfall 8  b) 0.80, shortfall 0  c) 1.50, shortfall 20  d) 0.67, shortfall 20</li><li>AI vendor: validity from another job family, corrected r, version unspecified, self-audit only. Audit verdict? a) Deploy, AI is objective  b) Deploy if four-fifths passes on vendor pool  c) Pause: transportability, independence, and version gaps each block deployment  d) Deploy with candidate notice only</li></ol>
+<details><summary>Answer key with reasoning</summary><p>1. b — validity attaches to interpretation/use (Standards, 2014). 2. c — decisions use the fallible observed score; .43 is latent, .69 is the ceiling, .09 is r². 3. b — 10 × √(1−.84) = 4.0. 4. c — α presupposes dimensionality; it does not test it. 5. b — means require scalar invariance. 6. c — too few invariant anchors. 7. b — Cleary-model differential prediction; audit criterion comparability first. 8. b — Kleinberg et al. (2017); Chouldechova (2017). 9. b — prior odds .25 × 4 = 1.0 → 50%. 10. d — 30/(30+90) = .25. 11. b — Z̄ → 0. 12. b — DiD = 5 under parallel trends, argued not proven. 13. c — MDE exceeds SESOI; report CI vs SESOI. 14. a — .20/.30 = .67; target 48 vs observed 40. 15. c — SIOP (2022) five requirements unmet as documented.  Pass: ≥12/15. Below 12: re-study the modules mapped to missed items, retake a parallel form; do not lower the bar.</p></details>
+<h2>B. Analysis-critique exercise (badge artifact)</h2>
+<p>You are given (or you select, with instructor approval) a people-analytics analysis — a vendor validation summary, an internal dashboard readout, or a program-evaluation deck — <strong>with all employer/cohort identifiers removed</strong>. Write a critique (1,500–2,500 words plus tables) that:</p>
+<ol><li>Restates the central claim as a claim sentence (Lesson 1.1) and grades the five evidence sources.</li><li>Recomputes at least two headline numbers from stated inputs (e.g., SEM, impact ratio + shortfall, DiD, MDE, utility) and flags any that do not reproduce.</li><li>Tests or demands: reliability in the decision population, invariance before group-mean claims, differential prediction before fairness claims.</li><li>States the decision gate, base rate, and cost ratio — or their absence — and what threshold the stated costs imply.</li><li>Gives a verdict: <em>act / pilot to learn / do not act</em>, with the cheapest evidence that would change the verdict, and explicit non-claims.</li></ol>
+<p>Synthetic or fully anonymized material only. Do not submit confidential employer, client, or candidate data.</p>
+</div>
+<nav class="lesson-nav" aria-label="Course navigation"><a href="index.html">← Course overview</a><span><a href="../index.html">All courses →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

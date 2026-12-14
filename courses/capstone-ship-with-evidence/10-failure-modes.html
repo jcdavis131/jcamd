@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10.1 How capstones die — JC Davis Courses</title>
+<meta name="description" content="How capstones die — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">10 · Failure modes · Lesson 10.1 · 20 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">How capstones die</h1>
+<p class="meta">Feeds: learner pre-mortems own project against this table at M2</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Capstone failures are rarely technical. They are evidentiary: the gate was visible, the reviewer was friendly, the numbers were undated, the kill was hidden. Each failure below is cheap to prevent at M2 and expensive at M8.</p>
+<h2>The principle</h2>
+<p><strong>Pre-mortem at contract time:</strong> for each row, write one line in your contract naming how your project avoids it — or accept the risk in writing as a typed decision.</p>
+<h2>The practice — the table</h2>
+<table><thead><tr><th scope="col">#</th><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th><th scope="col">Rubric</th></tr></thead><tbody><tr><td>F1</td><td>Tuning on the gate</td><td>Visible score climbs, sealed score doesn't</td><td>Sealed inputs, separate seat, rotate on exposure</td><td>R4</td></tr><tr><td>F2</td><td>Leakage by preprocessing</td><td>Suspiciously great held-out numbers</td><td>Split first; fit transforms on visible data only <a href="sources.html#s1">[S1]</a></td><td>R4/R5</td></tr><tr><td>F3</td><td>Unanchored score</td><td>"87%" with no reference</td><td>Anchors 0/60/100 through the same verifier</td><td>R4</td></tr><tr><td>F4</td><td>Re-run fishing</td><td>Verifier history shows many runs, one reported</td><td>One execution; infra-failure rule documented</td><td>R4</td></tr><tr><td>F5</td><td>Bars after results</td><td>Every prediction passes</td><td>Contract dated before build; reviewer checks dates</td><td>R3</td></tr><tr><td>F6</td><td>Metric shopping</td><td>Report leads with whatever moved</td><td>Verdict table covers all pre-registered bars</td><td>R3/R8</td></tr><tr><td>F7</td><td>Small-n certainty</td><td>"Proven" at n=30</td><td>MDE stated; directional label</td><td>R5</td></tr><tr><td>F8</td><td>Accuracy sold as calibration</td><td>Probabilities trusted, never checked</td><td>Held-out ECE/Brier or drop the claim</td><td>R5</td></tr><tr><td>F9</td><td>Friendly review</td><td>Reviewer = builder's model family / co-author</td><td>Different family/human; independence stated</td><td>R6</td></tr><tr><td>F10</td><td>Defect without repro</td><td>Vibes block or wave through ship</td><td>Counterexample gate; demote to open question</td><td>R6</td></tr><tr><td>F11</td><td>PASS = approval</td><td>Ships on reviewer say-so</td><td>Typed decision by decider, exact words</td><td>R7</td></tr><tr><td>F12</td><td>Hidden kill</td><td>FAIL quietly becomes "pivot" with no record</td><td>Kill write-up passes R9; hiding fails R8</td><td>R8/R9</td></tr><tr><td>F13</td><td>Claim conflation</td><td>Two results merged into one stronger claim</td><td>D10 test: source + date per number, or cut</td><td>R8</td></tr><tr><td>F14</td><td>Built ≠ live</td><td>"Shipped" = merged to a branch nobody serves</td><td>Owning-source confirmation: live read / served bytes</td><td>R9</td></tr><tr><td>F15</td><td>Scope creep</td><td>Mandala stale, project doubled</td><td>Rebase each milestone; typed decision per change</td><td>R1/R7</td></tr><tr><td>F16</td><td>Budget blowout, unreported</td><td>Calls 4× cap, discovered at grading</td><td>Calls-vs-cap column every milestone</td><td>R8</td></tr><tr><td>F17</td><td>Rights contamination</td><td>Employer/client data in evidence</td><td>Public/labeled-synthetic data; attestation</td><td>Critical</td></tr><tr><td>F18</td><td>Secret in package</td><td>Token in a log</td><td>Pre-submit scan (11); rotate, then resubmit</td><td>Critical-adjacent</td></tr><tr><td>F19</td><td>Agent work undisclosed</td><td>"I wrote it" — fleet wrote it</td><td>Seat/family/brief disclosure; it's the course</td><td>Critical</td></tr><tr><td>F20</td><td>Constraint misidentified</td><td>Polishing a non-bottleneck for weeks</td><td>TOC: name constraint with evidence, subordinate rest <a href="sources.html#s5">[S5]</a></td><td>R2</td></tr></tbody></table>
+<h2>Worked micro-example</h2>
+<p><strong>Synthetic example — invented learner, invented numbers.</strong> A learner's routing model beats baseline by 6 points on the visible set. Pre-mortem flags F1+F7: visible set was tuned on for weeks, n=120. Fix applied at M2: future two-week window sealed by the reviewer, hash committed, MDE ≈ 13 points stated (one-sample proportion, 80% power, α = .05 two-sided: (1.96+0.84)·√(.25/120) ≈ 0.128; state your method the same way) — so the contract's bar becomes "directional improvement + calibration ECE &lt; 0.05," and the ship decision is explicitly provisional. Sealed result: +4 points (inside noise), ECE 0.031. Verdict: P1 directional PASS as written, ship as provisional with a re-gate date. Honest, gradeable, and more useful than the original "6-point win" story.</p>
+<h2>Check yourself</h2>
+<ol><li>Your evidence folder contains only the successful run. Which rows? F4/F12 — restore the failures, labeled, before submitting.</li><li>Reviewer is the same model family as builder but a different session. F9 — session ≠ independence. Reseat the reviewer.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Pre-mortem lines in your contract (one per applicable row).</p>
+<h2>Limits</h2>
+<p>A table cannot enumerate novel failures. The retrospective (R10) is where new rows are earned — propose yours with evidence.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="09-exemplar-walkthrough.html">← 9.1 Exemplar walkthrough (real work, labeled)</a><span><a href="11-checks.html">11.1 Pre-submission checks + scenario questions →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

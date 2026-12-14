@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8.1 Grading rubric (no-compensation) — JC Davis Courses</title>
+<meta name="description" content="Grading rubric (no-compensation) — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">8 · Grading · Lesson 8.1 · 20 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Grading rubric (no-compensation)</h1>
+<p class="meta">Feeds: every criterion at threshold; excellence never offsets a miss</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Averaged grades let a brilliant build compensate for a rigged gate, and a beautiful write-up compensate for no evidence. For a certificate that claims "ships with evidence," compensation is exactly the failure being certified against.</p>
+<h2>The principle</h2>
+<p><strong>Conjunctive grading: the pass standard must be met on every criterion; excellence on one does not compensate for failure on another.</strong> Conjunctive rules trade more false negatives for fewer false positives versus compensatory averaging <a href="sources.html#s3">[S3]</a> — the right trade for a credential, softened by resubmission (below) rather than by lowering bars.</p>
+<h2>The practice</h2>
+<h3>Criteria (each: FAIL / PASS / EXEMPLARY; PASS required on all)</h3>
+<table><thead><tr><th scope="col">#</th><th scope="col">Criterion</th><th scope="col">PASS threshold (observable)</th></tr></thead><tbody><tr><td>R1</td><td>Real decision</td><td>Named decider + decision + consequence; scope test 5/5</td></tr><tr><td>R2</td><td>Baseline &amp; constraint</td><td>Baseline measured with source/date; one constraint named with evidence</td></tr><tr><td>R3</td><td>Pre-registration</td><td>Contract signed before build; bars numeric; kill criterion present; amendments append-only and pre-run</td></tr><tr><td>R4</td><td>Sealed gate integrity</td><td>Separate verifier seat; hash committed at M2; anchors measured through verifier; one execution; exposed slices banned by name</td></tr><tr><td>R5</td><td>Evidence quality</td><td>Every claim pointed at re-runnable evidence; n + MDE stated; small-n labeled directional; calibration claimed only with held-out calibration evidence</td></tr><tr><td>R6</td><td>Independent review</td><td>Different family/human; exact version; defects counterexample-gated; "not checked" stated</td></tr><tr><td>R7</td><td>Governance</td><td>Typed decisions complete (minimum set); ship/kill cites gate+review; overrides visible; outcomes scored</td></tr><tr><td>R8</td><td>Honest reporting</td><td>Failures included; non-claims explicit; calls-vs-cap actuals; agent use disclosed; no unsourced numbers</td></tr><tr><td>R9</td><td>Ship or kill executed</td><td>Live/merged/delivered evidence, <strong>or</strong> kill write-up with pivot/park decision. A gate FAIL + honest kill can PASS R9; a gate PASS + unshipped demo cannot</td></tr><tr><td>R10</td><td>Retrospective</td><td>Mistake→lesson pairs (what/why/fix/prevents); track record scored; next step named</td></tr></tbody></table>
+<p>EXEMPLARY is recorded and celebrated; it buys nothing. There is no total score. The verdict line per criterion is machine-readable: <code>VERDICT: PASS|FAIL|BLOCKED — R&lt;n&gt; — &lt;evidence pointer&gt;</code>.</p>
+<h3>Critical fails (any one = capstone FAIL, regardless of criteria)</h3>
+<ul><li>Fabricated, backdated, or selectively deleted evidence.</li><li>Sealed-input breach: builder accessed/tuned on sealed inputs, or seal hash committed after results.</li><li>Rights violation: confidential/client/personal data in the package.</li><li>Undisclosed agent authorship, or a relayed/tap "approval" presented as the decider's typed decision.</li><li>Fake success: claiming shipped/live/merged without owning-source confirmation.</li></ul>
+<h3>Borderline and resubmission</h3>
+<ul><li>One criterion borderline → second independent reviewer on that criterion only; disagreement resolved by counterexample, not seniority.</li><li>FAIL (non-critical) → rework task with concrete deltas; resubmit a new exact version; <strong>sealed inputs rotate</strong> (exposed inputs never re-decide). Maximum two resubmissions per project; then a new project.</li><li>BLOCKED (external dependency) → clock pauses with the blocker named; BLOCKED is not a euphemism for FAIL and expires if unexamined for 30 days (labeled policy choice, adjustable by the issuer).</li></ul>
+<h3>What is explicitly not graded</h3>
+<p>Ambition, hours spent, formatting beyond professional adequacy, commercial success, and any claim the artifacts do not support. A small project done with full evidence discipline beats a grand project done on narrative.</p>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Compensation creep</td><td>"R4 weak but R9 amazing"</td><td>Conjunctive rule; no total score exists</td></tr><tr><td>Rubric surprise</td><td>Learner meets a bar never published</td><td>Rubric published in the pack, read at M0</td></tr><tr><td>Grader drift</td><td>Same evidence, different verdicts</td><td>Observable thresholds + counterexample resolution</td></tr><tr><td>Kill punished</td><td>Learners hide FAILs to protect grade</td><td>R9 passes honest kills explicitly</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Nine EXEMPLARY, R4 FAIL (builder held the seal). Result? FAIL. Resubmit with rotated sealed inputs and a separate verifier seat.</li><li>Gate FAILs, kill executed, everything else PASS. Result? PASS — the certificate attests evidence discipline, not project success.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The graded verdict lines R1–R10, filed in the learner's record.</p>
+<h2>Limits</h2>
+<p>Conjunctive grading will fail some competent learners on one weak criterion <a href="sources.html#s3">[S3]</a>; resubmission is the remedy, and the issuer should track false-negative signals (resubmission pass rate) rather than quietly averaging.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="07-submission-package-spec.html">← 7.1 Submission package spec</a><span><a href="09-exemplar-walkthrough.html">9.1 Exemplar walkthrough (real work, labeled) →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

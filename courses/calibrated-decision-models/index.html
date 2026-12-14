@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrated Decision Models — JC Davis Courses</title>
+<meta name="description" content="A decision model scores options and returns probabilities; it does not generate text. Learn whether those probabilities mean what they say, how to repair t">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Course 3 · 2.0h lessons + 1.5–3h lab · 9 lessons</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Calibrated Decision Models</h1>
+<p class="lede">A decision model scores options and returns probabilities; it does not generate text. Learn whether those probabilities mean what they say, how to repair them, when the model must abstain, and how to design an evaluation that cannot lie to you — including our measured failures.</p>
+<p><span class="badge">Badge: Decision Systems</span></p>
+<hr class="rule">
+<h2>Modules</h2>
+<h3>Module 1 · The System-One landscape</h3><ol class="modules">
+<li><a href="1-1-what-a-decision-model-is.html">1.1 What a decision model is</a> <span class="meta">12 min</span></li>
+<li><a href="1-2-reading-a-leaderboard.html">1.2 Reading a 48-model leaderboard</a> <span class="meta">13 min</span></li>
+</ol>
+<h3>Module 2 · Calibration, measured</h3><ol class="modules">
+<li><a href="2-1-ece-brier-log-loss.html">2.1 ECE, Brier, log loss</a> <span class="meta">15 min</span></li>
+<li><a href="2-2-temperature-platt-isotonic.html">2.2 Temperature, Platt, isotonic</a> <span class="meta">15 min</span></li>
+<li><a href="2-3-our-failures-published.html">2.3 Our failures, published</a> <span class="meta">10 min</span></li>
+</ol>
+<h3>Module 3 · Routing &amp; abstention</h3><ol class="modules">
+<li><a href="3-1-routing-economics.html">3.1 Routing economics and baselines</a> <span class="meta">15 min</span></li>
+<li><a href="3-2-abstention-conformal.html">3.2 Abstention, risk–coverage, conformal sets</a> <span class="meta">15 min</span></li>
+</ol>
+<h3>Module 4 · Eval design that doesn&#x27;t lie</h3><ol class="modules">
+<li><a href="4-1-power-mde-gate-noise.html">4.1 Power, MDE, gate noise</a> <span class="meta">13 min</span></li>
+<li><a href="4-2-held-out-sealed-gates.html">4.2 Held-out discipline and sealed gates</a> <span class="meta">12 min</span></li>
+</ol>
+<h2>Assessment &amp; badge</h2>
+<div class="prose"><p>Twelve scenario questions (pass ≥80%, 10/12) plus the calibration lab artifact, scored against the rubric. Both required; watching is not completion.</p></div>
+<p><a class="btn" href="1-1-what-a-decision-model-is.html">Start 1.1</a> <a class="btn btn-ghost" href="assessment.html">Assessment & Badge Rubric</a> <a class="btn btn-ghost" href="lab.html">Calibration Lab</a> <a class="btn btn-ghost" href="sources.html">Sources</a></p>
+<div class="prose">
+<p>A decision model scores options and returns probabilities; it does not generate text. This course teaches how to tell whether those probabilities mean what they say, how to repair them when they don't, when the model must abstain, and how to design an evaluation that cannot lie to you. Every number is sourced or labeled; internal results carry their <code>n</code> where the source record has one — and name it where it does not — plus their limits, including the failures.</p>
+<h2>Non-claims</h2>
+<ul><li>This course does <strong>not</strong> claim any named model is "best calibrated." Vendor calibration claims are mutually incompatible across suites <a href="sources.html#s9">[S9]</a>; the course teaches how to measure on <em>your</em> prompts instead.</li><li>Internal results (Module 2.3) are from small, partly exposed slices. None is promotion-grade; each is labeled with <code>n</code> (or "not recorded" where the record lacks one) and what it cannot prove.</li><li>Calibration is not correctness, fairness, or safety. A perfectly calibrated model can still be wrong, biased, or unfit for a decision.</li></ul>
+</div>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

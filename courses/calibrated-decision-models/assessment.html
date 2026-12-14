@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment &amp; Badge Rubric — Calibrated Decision Models — JC Davis Courses</title>
+<meta name="description" content="Assessment &amp; Badge Rubric for Calibrated Decision Models. Twelve scenario questions (pass ≥80%, 10/12) plus the calibration lab artifact, scored against th">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Calibrated Decision Models · Assessment &amp; Badge Rubric</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Assessment &amp; Badge Rubric</h1>
+<div class="prose">
+<p><strong>Badge: Decision Systems.</strong> Two requirements, both mandatory: scenario quiz ≥80% (10/12) and the calibration-lab artifact (<a href="lab.html"><code>lab-calibration.md</code></a>) scored against the rubric below. Watching is not completion.</p>
+<h2>Scenario quiz (12)</h2>
+<p>Answer before opening each key.</p>
+<ol><li>Gate parses "high confidence" from chat prose into 0.9. Problem? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;No distribution over declared options; 0.9 is invented, uncalibratable, cannot abstain (1.1).&lt;/details&gt;</li><li>Config pins <code>~latest</code>; vendor ships a new version overnight. Action? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;Pin exact slug, re-measure calibration, then swap deliberately; aliases drift (1.1).&lt;/details&gt;</li><li>Leader 65% vs incumbent 62% gold routes, n=80. Swap? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;No — 2 prompts, intervals ~54–75 vs 52–72; compare adequacy/under-provisioning (1.2).&lt;/details&gt;</li><li>Vendor ECE 0.008 on its own suite, "best calibrated." Accept? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;No — mutually incompatible vendor suites; measure on your prompts (1.2).&lt;/details&gt;</li><li>ECE 0.01, accuracy = base rate. Good model? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;Calibrated parrot; check Brier resolution vs base-rate reference (2.1).&lt;/details&gt;</li><li>ECE halves when you change bin count. Report? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;Both, with bins+n+reliability table; binning bias is real, never bin-shop (2.1).&lt;/details&gt;</li><li>Temperature fits T=0.45; accuracy unchanged after scaling. Diagnosis? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;Underconfident/shy model; argmax invariance makes unchanged accuracy expected (2.2).&lt;/details&gt;</li><li>Your critic head ECE 0.137 vs gate 0.05; router passes. Ship critic as sole basis? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;No — advisory-only, publish the FAIL with n/limits; gate≠pass enforced (2.3).&lt;/details&gt;</li><li>Router saves vs always-strong, costs more than always-mid, adequacy +8. Claim? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;"Buys quality over always-mid at +X% cost" — never "saves money" unnamed-baseline (3.1).&lt;/details&gt;</li><li>Adequate 90%, shuffled control 89%. Routing value? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;~None beyond the model mix; signal is adequate-minus-shuffled (3.1).&lt;/details&gt;</li><li>Conformal 90% set = {A} for this case. P(A)=90%? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;No — marginal guarantee under exchangeability, not per-case/conditional (3.2).&lt;/details&gt;</li><li>Challenger +2 points, n=150, rows exposed in prior tuning. Promote? &lt;details&gt;&lt;summary&gt;Key&lt;/summary&gt;No — below MDE and not sealed; directional only, carve sealed labels (4.1–4.2).&lt;/details&gt;</li></ol>
+<h2>Lab artifact rubric</h2>
+<p>Each criterion is scored 0–4 (4 = exceeds bar, 3 = meets bar, 2 = partial, 1 = attempted but wrong/incomplete, 0 = absent or fabricated). Weighted score = Σ(weight × score/4); pass needs weighted ≥80% <strong>and</strong> no criterion at 0.</p>
+<table><thead><tr><th scope="col">Criterion</th><th scope="col">Pass bar (score 3)</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>Measurement (A)</td><td>Reliability table + ECE/Brier/log loss/accuracy/base rate correct within ±0.005; bins, n, ECE variant stated</td><td>25%</td></tr><tr><td>Repair (B)</td><td>T fitted on fit split only; before/after on eval split; argmax invariance noted; partial repair honestly labeled</td><td>25%</td></tr><tr><td>Abstention (C)</td><td>Coverage + answered accuracy quoted together; escalation cost named</td><td>20%</td></tr><tr><td>Gate verdict (D)</td><td>FAIL/PASS vs stated gate with n, interval, MDE caveat, sealed-data requirement, disposition</td><td>20%</td></tr><tr><td>Reproducibility</td><td>Code + data + split included; stranger can re-derive every number</td><td>10%</td></tr></tbody></table>
+<p>Pass: quiz ≥10/12 <strong>and</strong> lab ≥80% weighted with no criterion at zero. A lab that reports a pass the numbers don't support fails outright — honest 503 over fake success applies to learners too.</p>
+<h2>Non-claims</h2>
+<p>Badge certifies measured-calibration competence on provided data. It does not certify any model, vendor claim, or production gate; sealed confirmation on the learner's own decisions remains their obligation.</p>
+</div>
+<nav class="lesson-nav" aria-label="Course navigation"><a href="index.html">← Course overview</a><span><a href="../index.html">All courses →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.2 Temperature, Platt, isotonic — JC Davis Courses</title>
+<meta name="description" content="Temperature, Platt, isotonic — Calibrated Decision Models">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Calibrated Decision Models</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Calibration, measured · Lesson 2.2 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Temperature, Platt, isotonic</h1>
+<p class="meta">Feeds: Quiz Q7; lab part B</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>The model ranks well but its probabilities are systematically too hot. Retraining is weeks away; the threshold ships Friday. Post-hoc calibration — a small map fitted on held-out data — is the repair that fits the deadline, if you fit it honestly.</p>
+<h2>The principle</h2>
+<p><strong>Fit the smallest calibration map that fixes the distortion, on data the model never saw, and evaluate it on data the map never saw.</strong> Three standard maps, in order of flexibility:</p>
+<ul><li><strong>Temperature scaling</strong>: divide logits by one scalar T&gt;0 before softmax; fit T by minimizing log loss on held-out data <a href="sources.html#s1">[S1]</a>. T&gt;1 softens (overconfident model), T&lt;1 sharpens (shy model). Argmax never changes, so accuracy is untouched — only confidence moves. Guo et al. found this one parameter often beat far more flexible methods; CIFAR-100 ResNet-110 ECE fell 16.53%→1.26% <a href="sources.html#s1">[S1]</a>.</li><li><strong>Platt scaling</strong>: a two-parameter sigmoid on the score <a href="sources.html#s6">[S6]</a>. Adds a shift temperature can't express; still monotone, still data-cheap.</li><li><strong>Isotonic regression</strong>: any non-decreasing step function <a href="sources.html#s6">[S6]</a>. Most flexible, most data-hungry; on small calibration sets it overfits where Platt/temperature hold up. Rule of thumb from the literature: prefer parametric maps below roughly a thousand calibration points, isotonic above <a href="sources.html#s6">[S6]</a>.</li></ul>
+<p>The mechanism matters more than the brand: in our isolation experiment (2.3), cross-fitted temperature was the active ingredient — training with a Brier loss added no clear margin once temperature was in the recipe <a href="sources.html#s13">[S13]</a>. Any fancier training claim must beat CE+temperature, not CE alone.</p>
+<h2>The practice</h2>
+<ol><li>Split three ways (or cross-fit): train / calibration-fit / evaluate. Fitting and evaluating a calibrator on the same rows manufactures ECE≈0 by construction.</li><li>Start with temperature. Inspect the reliability table after: if a systematic shift remains, try Platt; if shape remains and n is large, isotonic.</li><li>Report before/after ECE, Brier, log loss on the <em>evaluation</em> split, plus fitted T. T far from 1 is a diagnosis, not just a fix.</li><li>Re-fit on a schedule and on drift alarms; a calibrator is a model with an expiry date.</li><li>Ship the map inside the manifest (versioned with the model), so a swap can't silently drop it.</li></ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Fit = eval data</td><td>ECE 0.000, prod miscalibrated</td><td>Three-way split or cross-fitting</td></tr><tr><td>Isotonic on n=100</td><td>Step function memorizes noise</td><td>Temperature/Platt until n is large</td></tr><tr><td>Temperature as cosmetics</td><td>ECE fixed, ranking broken upstream</td><td>Calibration never repairs discrimination</td></tr><tr><td>Stale calibrator</td><td>Drift reopens the gap silently</td><td>Scheduled re-fit + reliability monitoring</td></tr></tbody></table>
+<h2>Worked example</h2>
+<p>Lab part B: temperature fitted by log loss on the first 60 rows gives T=2.34 (strong overconfidence). On the untouched last 60, ECE improves 0.160→0.127, Brier 0.215→0.207, log loss 0.610→0.596, accuracy unchanged at 0.65 — exactly the signature temperature should produce, and honestly partial: n=60 is small, so the repair is directional. Contrast the bench: fitted temperatures there were in-sample, and ECEs degraded 1.4–3.5× out-of-sample <a href="sources.html#s9">[S9]</a>. Same knob, honest split, different claim.</p>
+<h2>Check yourself</h2>
+<ol><li><em>T fitted at 0.45. Model is…?</em> Underconfident/shy; scaling sharpens. (Our action head fitted 0.40–0.45 <a href="sources.html#s13">[S13]</a>.)</li><li><em>ECE improves after temperature but accuracy identical. Bug?</em> No — argmax is invariant under positive scaling <a href="sources.html#s1">[S1]</a>.</li><li><em>n=120 calibration rows; isotonic or temperature?</em> Temperature — isotonic will memorize <a href="sources.html#s6">[S6]</a>.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Lab part B: fitted T with fit/eval split declared, before/after table on the eval split, and one sentence on what remains unrepaired.</p>
+<h2>Limits — what this does not do</h2>
+<p>Post-hoc maps fix monotone distortion of confidence. They cannot fix bad ranking, label errors, subgroup miscalibration with opposite signs, or shift after fitting. A repaired ECE on a small eval split is a directional result, not a guarantee (4.1).</p>
+<h2>Further</h2>
+<p><a href="sources.html#s1">[S1]</a> temperature scaling · <a href="sources.html#s6">[S6]</a> Platt/isotonic · <a href="sources.html#s13">[S13]</a> isolation experiment.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-1-ece-brier-log-loss.html">← 2.1 ECE, Brier, log loss</a><span><a href="2-3-our-failures-published.html">2.3 Our failures, published →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

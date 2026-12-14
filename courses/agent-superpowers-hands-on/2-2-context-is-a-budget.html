@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.2 Context Is a Budget: Curate Every Token — JC Davis Courses</title>
+<meta name="description" content="Context Is a Budget: Curate Every Token — Agent Superpowers, Hands-On">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Agent Superpowers, Hands-On</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">2 · Memory &amp; context engineering · Lesson 2.2 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Context Is a Budget: Curate Every Token</h1>
+<p class="meta">Feeds: Module 2 artifact — context audit naming what loads, when, and at what cost</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>You paste the whole repo, the whole thread, and twelve tools "so it has everything." Output gets worse, slower, and pricier. The window is not a warehouse; it is an attention budget, and everything you load competes with the instruction that matters.</p>
+<h2>The principle</h2>
+<p><strong>Find the smallest set of high-signal tokens that maximizes the desired outcome.</strong> Anthropic's context-engineering guidance frames context as a finite resource with diminishing marginal returns: system instructions, tools, MCP data, and history all draw on one budget, so curation happens every time you decide what to pass the model <a href="sources.html#s9">[S9]</a>. The empirical warning is older: Liu et al. found performance highest when relevant information sits at the beginning or end of long contexts and significantly degraded in the middle, even for long-context models <a href="sources.html#s12">[S12]</a>. Bigger windows do not repeal curation; they raise the cost of skipping it.</p>
+<h2>The practice</h2>
+<p>Four operations, applied deliberately [author's practice — JC Davis's standing context-engineering rules, adopted 2026-11-12, internal-only]:</p>
+<ol><li><strong>Write</strong> — store state outside the window (files, logs, board) so it can be re-read selectively instead of carried forever.</li><li><strong>Select</strong> — pull only what this step needs: top few relevant chunks, excerpts with exact paths, point-don't-paste. Data stays local; code does the math; named aggregates travel.</li><li><strong>Compress</strong> — summarize/render history before injection: instructions first, recent work in full, heads of successful outputs, tail of the latest error. Compact before the window fills, never at 100%.</li><li><strong>Isolate</strong> — one worker, one task, one context. Subagents run in their own context window with specific tool access and return summaries <a href="sources.html#s7">[S7]</a>; isolation is context engineering by architecture.</li></ol>
+<p>Plus placement discipline: put the load-bearing instruction where it will be used, restate the done-check near the end, and keep tool descriptions trigger-sharp (lesson 1.1) because they are always-loaded context too.</p>
+<p>Context audit template:</p>
+<pre><code>always loaded: &lt;system/rules/home files&gt; ~&lt;tokens, measured or labeled est.&gt;
+per task: &lt;brief, excerpts, tool defs&gt; ~&lt;tokens&gt;
+on demand: &lt;skills, references, search results&gt; loaded when &lt;trigger&gt;
+never: &lt;raw data, full transcripts, secrets&gt;
+compaction trigger: &lt;at what fullness / which event&gt;</code></pre>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Poisoning</td><td>One early error repeats as fact all session</td><td>Validate before writing; correct record same turn</td></tr><tr><td>Distraction</td><td>Long history loops; agent re-reads itself</td><td>Render/compress history; cap trajectory length</td></tr><tr><td>Confusion</td><td>Too many tools/docs; wrong one chosen</td><td>Narrow retrieval; 3–5 tools per worker</td></tr><tr><td>Clash</td><td>Two instructions contradict; behavior flips</td><td>One source of truth per fact; recency + precedence rules</td></tr></tbody></table>
+<p>(The four modes and fixes are JC Davis's standing rules (internal-only), adopted 2026-11-12 — author's practice, labeled as practice, not a published result.)</p>
+<h2>Worked example</h2>
+<p>[Author's practice — JC Davis's standing token-discipline rules, internal-only and summarized here.] Every spawned worker inherits standing context, so spawn count is a context cost before any work happens. The standing response: fewer, larger workers with focused briefs (excerpts and exact paths pasted in), never making a child re-read what the parent already holds. The audit question is never "can it fit?" but "what does this token displace?"</p>
+<h2>Check yourself</h2>
+<ol><li>A 200k window is available, so you load everything. Verdict? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Wrong trade. Finite attention and middle-context degradation [S9, S12] mean curation still decides quality; you also pay for every token, every turn.&lt;/details&gt;</li><li>Agent contradicts itself after a long session. First suspects? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Clash (duplicate sources of truth) and distraction (unrendered history). Fix the store and the rendering before blaming the model.&lt;/details&gt;</li><li>Where does raw data belong in a worker brief? &lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;Local, computed by code; the brief carries snapshots and named aggregates, with paths to the source.&lt;/details&gt;</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>Context audit for your project in the template above, with token counts measured by your platform's counter or labeled estimates, plus one before/after: a brief you shrank and what changed in output or cost. Rubric pass: always/per-task/on-demand/never all named; compaction trigger explicit; no raw-data pasting.</p>
+<h2>Limits — what this does not do</h2>
+<p>Curation cannot create information that was never written down, and compression always loses something — choose losses deliberately. The lost-in-the-middle result <a href="sources.html#s12">[S12]</a> is from 2023-era models; direction is a warning, magnitude must be re-measured on your stack. Non-claim: no token-saving percentage is promised.</p>
+<h2>Further</h2>
+<ul><li id="s9"><a href="sources.html#s9">[S9]</a> Anthropic, Effective context engineering for AI agents (2025-09-29; accessed 2026-12-13)</li><li id="s12"><a href="sources.html#s12">[S12]</a> Liu et al., Lost in the Middle, arXiv:2307.03172 (TACL 2024)</li><li id="s7"><a href="sources.html#s7">[S7]</a> Anthropic, Create custom subagents (official docs, accessed 2026-12-13)</li></ul>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-1-memory-that-compounds.html">← 2.1 Memory That Compounds: Layers, Not Piles</a><span><a href="3-1-anatomy-of-a-skill.html">3.1 Anatomy of a Skill: Playbooks the Agent Opens Itself →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

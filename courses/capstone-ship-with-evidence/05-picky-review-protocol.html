@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.1 Picky review protocol — JC Davis Courses</title>
+<meta name="description" content="Picky review protocol — Capstone: Ship With Evidence">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Capstone: Ship With Evidence</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">5 · Review · Lesson 5.1 · 25 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Picky review protocol</h1>
+<p class="meta">Feeds: independent review record with counterexample-gated defects</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Builders grade their own homework generously, and same-family reviewers share the builder's blind spots. Consequential work needs an acceptance tester who did not build it, cannot fix it, and cannot approve it.</p>
+<h2>The principle</h2>
+<p><strong>The Picky Client seat tests the exact version against the acceptance criteria, on a different model family (or a different human) than the builder, and never fixes or approves.</strong> A Picky PASS is evidence, not permission: ship/merge/publish still needs the decision-maker's typed yes.</p>
+<h2>The practice</h2>
+<h3>Seat the reviewer</h3>
+<ul><li>Different model family than the builder where an agent reviews; a human peer also qualifies. State family/identity in the review record.</li><li>The reviewer gets: scope statement, SPEC + evidence contract, the exact artifact version (commit/hash), and acceptance criteria. Not your narrative about how well it went.</li><li>The reviewer does <strong>not</strong> get: sealed inputs before M5, or edit access.</li></ul>
+<h3>Review order (acceptance first, taste last)</h3>
+<ol><li><strong>Contract check</strong> — verdict table matches pre-registered bars? Amendments logged before runs? Anchors measured, not asserted?</li><li><strong>Evidence check</strong> — every claim points at a re-runnable/re-readable artifact? Numbers dated and sourced, or labeled estimate?</li><li><strong>Counterexample gate</strong> — every reported defect carries a minimal failing input (or a 2–3 step sequence for concurrency/ordering). No counterexample → demoted to a risk-tagged open question; it cannot drive a FAIL verdict.</li><li><strong>Story fidelity</strong> — does the shipped thing match the original story (scope statement), or did it quietly become a different product?</li><li><strong>Limits check</strong> — non-claims present and honest? Small-n labeled directional? Calibration claimed only with calibration evidence?</li></ol>
+<h3>Review record template (copy)</h3>
+<pre><code># Picky review — &lt;project&gt; — artifact &lt;hash/version&gt; — &lt;date&gt;
+Reviewer: &lt;name/family&gt;   Builder: &lt;name/family&gt;   Independence: &lt;statement&gt;
+Verdict per acceptance criterion:
+VERDICT: PASS|FAIL|BLOCKED — &lt;criterion&gt; — &lt;evidence pointer&gt;
+Defects (each with minimal failing input):
+- D1 [P0/P1/P2/P3] &lt;defect&gt; — repro: &lt;input/steps&gt; — expected vs actual
+Open questions (no counterexample; risk-tagged):
+- Q1 [risk: …] &lt;question&gt;
+What I did not check: &lt;explicit gaps&gt;
+Note: this review is not approval to ship.</code></pre>
+<h3>Handling the result</h3>
+<ul><li>Defects become <strong>rework tasks</strong> with concrete deltas (files, lines, acceptance criteria) — never inline fixes by the reviewer, never re-litigation in comments.</li><li>Disagreements are kept, not averaged away: builder response is appended, reviewer verdict stands until re-review of a new exact version.</li><li>BLOCKED is a first-class verdict: name the exact blocked lane.</li></ul>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Same-family reviewer</td><td>Blind spots pass review</td><td>Different family/human; stated in record</td></tr><tr><td>Reviewer fixes it</td><td>No independent version exists</td><td>Reviewer read-only; rework is a new task</td></tr><tr><td>Defect without repro</td><td>"Feels slow" blocks ship</td><td>Counterexample gate; demote to open question</td></tr><tr><td>PASS treated as approval</td><td>Ships on reviewer say-so</td><td>Typed decision by the decision-maker (06)</td></tr><tr><td>Reviewing the narrative</td><td>Slides pass, artifact broken</td><td>Exact version/hash; reviewer runs the checks</td></tr></tbody></table>
+<h2>Check yourself</h2>
+<ol><li>Picky PASSes; you ship without logging a decision. Complete? No — PASS ≠ approval; the typed decision is a rubric line.</li><li>Reviewer reports "numbers look off" with no repro. Status? Open question, risk-tagged — until a minimal failing input exists.</li></ol>
+<h2>Artifact (badge evidence)</h2>
+<p>The completed review record, including "what I did not check."</p>
+<h2>Limits</h2>
+<p>Independent review catches defects and dishonesty; it cannot certify value. A perfectly reviewed project can still be the wrong project.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="04-hidden-input-gate-design.html">← 4.1 Hidden-input gate design</a><span><a href="06-typed-decision-log.html">6.1 Typed-decision log →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>
