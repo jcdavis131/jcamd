@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.2 Calls vs Cap, and the Focus Cap — Running an Agent Fleet</title>
+<meta name="description" content="Every live-run report states model calls used against its signed cap — no cap stated, report incomplete — and at most two large efforts needing repeat">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 5 · Governance · Lesson 5.2 · 10 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Calls vs Cap, and the Focus Cap</h1>
+<p class="meta">Feeds: Fleet design artifact: budget sheet</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A run reports success. Buried in the logs: roughly 697 model calls against a signed cap of 200. Nobody lied — nobody reported the number either. The next run budgets from the same fiction, and the human's two big efforts quietly become five.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Every live-run report states model calls used against its signed cap — no cap stated, report incomplete — and at most two large efforts needing repeated human judgment run at once.</strong></div>
+<p>Budgets are how autonomy stays trustworthy. A cap signed before the run converts 'the agent spent a lot' into a checkable fact, and overruns become decisions instead of surprises. The focus cap is the same idea applied to human judgment, the scarcest resource in most fleets: two big efforts, a third waits until the human names what gets parked. Together they bound both machine spend and human attention — the two currencies fleets actually burn.</p>
+<h2>The practice</h2>
+<ol>
+<li>Sign the cap before the run: calls, tokens, or dollars, with the stop behavior named (halt and report, or degrade to cheaper lane).</li>
+<li>Report calls vs cap in the first lines of every live-run report, pass or fail. Overruns get what/why/fix/prevents, same turn.</li>
+<li>Token budgets per level: brief short, retrieved context 2,000–4,000 tokens, rendered history capped, output reserve named, safety buffer always — a truncated brief is a failed brief.</li>
+<li>Maintain the focus list visibly: the two big efforts, what is parked, what would unpark it. Propose park candidates; never silently expand scope.</li>
+<li>Price lanes by verified ships per human-decision and per dollar, not agents spawned or tokens burned.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Cap discovered after the run</td><td>697 vs 200 found in logs, if at all</td><td>Cap signed pre-run; reported first, every time</td></tr>
+<tr><td>Effort sprawl</td><td>Five 'big' efforts, none finished</td><td>Focus cap two; third waits for a named park</td></tr>
+<tr><td>Budget without stop behavior</td><td>Cap hit, run improvises</td><td>Stop/degrade behavior named when cap is signed</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>The 697-vs-200 overrun (Nov 25, 2026) became the standing rule precisely because the work itself was fine — the failure was purely reporting. Once calls-vs-cap led every report, budgeting got honest within a week: caps were set from measured lanes instead of hope.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Run succeeded, cap exceeded 3×. Report headline?</summary><p>Success and overrun together, first lines, with what/why/fix/prevents. Burying either half breaks trust.</p></details>
+<details><summary>2. A third big effort is urgent. Start it alongside?</summary><p>Only when the human names what gets parked. Urgency does not repeal the cap; it triggers the park decision.</p></details>
+<details><summary>3. Cap hit mid-run, work 90% done. Continue?</summary><p>Follow the signed stop behavior. If none was signed, halt and report — that gap is the lesson.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A budget sheet: caps per lane, stop behaviors, focus list with parked items. Pass bar: caps derived from measured runs, not round numbers.</p>
+<h2>Limits — what this does not do</h2>
+<p>Caps bound spend, not value. A fleet can be perfectly within cap and building the wrong thing — that is criteria and constraint work (Modules 1 and 6).</p>
+<h2>Further</h2>
+<p>Fleet-deck governance adopted Dec 12, 2026 — calls vs cap, focus cap. Token discipline rules, standing.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="5-1-typed-decisions.html">← 5.1 Typed Decisions and the Track Record</a><span><a href="5-3-board-loop.html">5.3 The Board Loop →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

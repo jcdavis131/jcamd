@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.2 Token Economics and the Decision Ladder — Running an Agent Fleet</title>
+<meta name="description" content="Route down the ladder: machine first, self second, spawn last — and spend frontier tokens only on judgment.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 1 · Why fleets fail · Lesson 1.2 · 13 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Token Economics and the Decision Ladder</h1>
+<p class="meta">Feeds: Fleet design artifact: routing table</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Every task gets an agent because spawning feels like progress. A one-line file check becomes a full-context subagent; a deterministic transform gets 'reasoned about' at frontier prices; and the expensive model spends its budget on plumbing while judgment calls queue behind it. The fleet is not underpowered — it is misrouted.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Route down the ladder: machine first, self second, spawn last — and spend frontier tokens only on judgment.</strong></div>
+<p>Context is the budget. Each spawn re-injects standing context, so spawn count multiplies cost before any work happens. The ladder prices each rung: a repeated check with a clear threshold is a script (zero tokens per run); a single-step reversible action is done directly, no relay hop; only multi-step, self-contained work earns a specialist — one large sequenced brief, at most two in parallel, never nested deeper than two levels. Frontier models plan, brief, judge, and arbitrate; efficient models execute beneath them. Route by the test: would a sharper plan or verdict change the outcome enough to pay for it? If the plan is already clear, stay cheap.</p>
+<h2>The practice</h2>
+<ol>
+<li>Classify every recurring task: deterministic (script), single-step (do it), or multi-step self-contained (spawn). Write the classification down; unclassified work defaults to spawn and that is the leak.</li>
+<li>For each spawn, state the token cost it removes or the judgment it buys. 'It might help' is not a budget.</li>
+<li>Briefs point, never paste: excerpts and paths, top 3–5 retrieved chunks, rendered history capped (~10,000 characters is a sane default).</li>
+<li>Keep worker reports short: verdict + evidence paths. Tick history goes to logs, never into the orchestrator's context.</li>
+<li>Log model + harness + task-type on every run. Without that, you cannot price lanes or attribute failures later — a measured audit of 26,496 run records found none carried model/harness identity, which blocked all improvement analysis.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Spawn for a lookup</td><td>Full-context agent returns one line</td><td>Machine or self rung; spawn only multi-step work</td></tr>
+<tr><td>Frontier model doing plumbing</td><td>Judgment queue starves; bill grows</td><td>Conductor plans/judges only; efficient models execute</td></tr>
+<tr><td>Nested spawns</td><td>Transcript multiplied at each level; cost explodes</td><td>Two levels max, and only for truly parallel work</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>One fleet's routing audit found its most expensive lane was not research or coding — it was status polling and relay hops. Converting polls to hooks and small direct work to the self rung removed roughly a thousand model wakes a day across four jobs, with no throughput loss. The savings bought frontier budget for the two judgment-heavy efforts that actually needed it.</p>
+<h2>Check yourself</h2>
+<details><summary>1. A task is: read a file, check a number against a threshold, report. Which rung?</summary><p>Machine. Deterministic, repeated, clear threshold — a script, zero tokens per run.</p></details>
+<details><summary>2. When is a frontier model the right executor?</summary><p>Almost never. Frontier plans, briefs, judges, arbitrates. If execution needs frontier judgment at every step, the brief or decomposition is wrong.</p></details>
+<details><summary>3. Why log model/harness/task-type per run if nobody reads it weekly?</summary><p>Because improvement analysis is impossible without it. You cannot tell whether a failure was the model, the harness, or the task — attribution dies.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A routing table for ten real tasks from your system: task, rung, model tier, budget, and the cost each routing removes. Pass bar: at least two tasks routed down from spawn with reasons; budgets stated in calls or tokens.</p>
+<h2>Limits — what this does not do</h2>
+<p>The ladder optimizes cost per verified outcome; it does not decide which outcomes matter. Over-routing down also has a failure mode: brittle scripts nobody owns. Every machine rung needs an owner and a breach path.</p>
+<h2>Further</h2>
+<p>Context-engineering practice: two-half briefs, rendered history, retrieval caps. Router calibration: cross-fitted temperature scaling as the baseline any learned router must beat (measured ECE 0.0162 vs 0.1061 uncalibrated in one internal study, Dec 2026).</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-1-coordination-cost.html">← 1.1 Coordination Cost Is the Product</a><span><a href="2-1-orchestrator-never-implements.html">2.1 The Orchestrator Never Implements →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

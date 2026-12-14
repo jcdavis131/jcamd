@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1 The Orchestrator Never Implements — Running an Agent Fleet</title>
+<meta name="description" content="In swarm mode the orchestrator routes, briefs, judges, and arbitrates — it never touches implementation files. A defect found in review becomes a rewo">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 2 · Roles &amp; seats · Lesson 2.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Orchestrator Never Implements</h1>
+<p class="meta">Feeds: Fleet design artifact: role map</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>The coordinator spots a defect in review and fixes it inline — faster, surely. Now the fix has no brief, no verdict, no second pair of eyes, and the worker who owned the module learns nothing. Worse, the coordinator's context fills with implementation detail and its judgment degrades exactly where you needed it sharp.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>In swarm mode the orchestrator routes, briefs, judges, and arbitrates — it never touches implementation files. A defect found in review becomes a rework task, never an inline fix.</strong></div>
+<p>This is PM-asymmetry: the seat that grades cannot also be a contestant, or grading becomes self-review. It also enforces one writer per writable checkout — concurrent agents in one tree have swept each other's uncommitted edits into wrong commits in real runs. Conway's law is the design tool: fix module interfaces before dispatching parallel workers, one owner per module, cross-module communication through the interface only, standardized output format so synthesis is deterministic. Skip the governance for exploratory work with no stable decomposition and for trivial single-writer tasks — coordination cost must earn its place.</p>
+<h2>The practice</h2>
+<ol>
+<li>Write the role map before the first spawn: orchestrator, specialists (one owner per module), verifier seat, human approver. Name who may write where.</li>
+<li>Fix interfaces before parallel dispatch: inputs, outputs, error behavior, evidence format. Workers communicate through interfaces, never by editing each other's files.</li>
+<li>Review findings become rework briefs: concrete deltas (files, lines, acceptance criteria), linked to the reviewed task. Never re-litigate in comments.</li>
+<li>Decisions live on the artifact they concern (PR/issue thread, goal timeline), not only in chat. Chat is ephemeral; the thread is the record.</li>
+<li>Single-step reversible work outside swarm mode stays direct — the ladder's self rung. The asymmetry binds orchestration, not all work.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Coordinator inline fix</td><td>Unreviewed change; module owner blindsided</td><td>Rework task with deltas; orchestrator judges the result</td></tr>
+<tr><td>Two writers, one checkout</td><td>Edits swept into wrong commits; branch collisions</td><td>One writer per checkout; separate worktrees when in doubt</td></tr>
+<tr><td>Interfaces after dispatch</td><td>Workers invent incompatible shapes; synthesis fails</td><td>Interfaces fixed in the brief, before parallel work starts</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>In one shared checkout, a background worker committed on a branch the coordinator thought was its own, sweeping the coordinator's uncommitted package edits into the wrong commit. Recovery cost more than the work. The standing rule since: verify the current branch before any commit, one writer per checkout, worktrees for parallel lines.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Review finds a one-line bug. Orchestrator fixes it to save a round-trip?</summary><p>No — in swarm mode that breaks grading asymmetry and ownership. File the rework brief; it is fast precisely because deltas are concrete.</p></details>
+<details><summary>2. When do you skip Conway governance?</summary><p>Exploratory problems with no stable decomposition, and trivial single-writer tasks. Governance is a cost; spend it where parallelism is real.</p></details>
+<details><summary>3. Where does a scope decision get recorded?</summary><p>On the artifact it concerns — PR/issue thread or goal timeline. A decision only in chat will be re-litigated or lost.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A role map for your fleet: seats, write permissions per module/checkout, interface contracts, and the rework path. Pass bar: no seat both builds and grades the same work; every module has exactly one owner.</p>
+<h2>Limits — what this does not do</h2>
+<p>Asymmetry costs round-trips. For a solo builder with one agent it is pure overhead — this lesson binds when parallel workers or consequential merges exist.</p>
+<h2>Further</h2>
+<p>Conway, 'How Do Committees Invent?' (1968). Standing fleet rules, adopted Dec 12, 2026 — orchestration governance section.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="1-2-decision-ladder.html">← 1.2 Token Economics and the Decision Ladder</a><span><a href="2-2-picky-client.html">2.2 The Picky Client Seat →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

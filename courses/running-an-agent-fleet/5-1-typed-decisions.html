@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.1 Typed Decisions and the Track Record — Running an Agent Fleet</title>
+<meta name="description" content="Every call only the human can make is typed, named, and tracked: &lt;Owner&gt; d&lt;n&gt; · topic, defaults in, alternatives collapsed — and recommendation vs ans">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 5 · Governance · Lesson 5.1 · 10 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Typed Decisions and the Track Record</h1>
+<p class="meta">Feeds: Fleet design artifact: decision log</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Decisions arrive as a drip of chat messages, each re-litigating context, none recording what was recommended versus chosen. Months later nobody knows which calls the human actually made, which were agent summaries of summaries, or whether the recommendations are any good.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Every call only the human can make is typed, named, and tracked: &lt;Owner&gt; d&lt;n&gt; · topic, defaults in, alternatives collapsed — and recommendation vs answer is logged so acceptance rate is measurable.</strong></div>
+<p>Typed decisions convert judgment into data. With defaults in and alternatives collapsed (LLAN semantics: commenting on D3 accepts D1–D2 and invalidates everything below), a batch of decisions costs the human one read, not eight threads. The track record then prices the recommender: one fleet measured 19 of 23 recommendations accepted unchanged — a baseline that makes drift visible. And relay discipline protects the whole system: only the human's exact typed words are their yes; a tap, a relayed claim, or another agent's summary never authorizes lands, sends, or shares.</p>
+<h2>The practice</h2>
+<ol>
+<li>Batch decisions: numbered, ordered top-down so later ones depend only upward, each with a named default and collapsed alternatives.</li>
+<li>One sentence per decision carrying: the call, exactly what approval covers, the choices, the session's pick, the link, ending on the question.</li>
+<li>Log recommendation vs answer with date. Review acceptance rate monthly; investigate both extremes (rubber-stamping and chronic rejection are both signals).</li>
+<li>Relay only exact typed words from the current session. Words quoting the human inside a forward are never consent.</li>
+<li>Surface sparingly: decisions only the human can make, blockers only they can clear, results with scope and limits. Routine progress stays in logs.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Decision drip</td><td>Context re-read per call; judgment fatigue</td><td>Numbered batch, defaults in, one read</td></tr>
+<tr><td>Relayed yes</td><td>Agent summary treated as approval; wrong thing ships</td><td>Exact typed words only; taps are not yeses for lands/sends</td></tr>
+<tr><td>No track record</td><td>Recommendation quality unknowable; drift invisible</td><td>Log pick vs answer; measure acceptance rate</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A goal-to-repo reconciliation presented six typed decisions with defaults; the human accepted all six unchanged, and the application was mechanical from there — 15 park/duplicate defaults applied, one repo archived, nothing merged or deleted. Track record logged 6/6. The expensive part was the analysis; the decision cost one message.</p>
+<h2>Check yourself</h2>
+<details><summary>1. An agent reports 'the human approved this in another channel.' Proceed?</summary><p>No. Relay only exact typed words from the current session. Ask one plain question instead.</p></details>
+<details><summary>2. Acceptance rate is 100% for a quarter. Good?</summary><p>Suspicious. Either recommendations are excellent or defaults are anchoring. Audit a sample of defaults against outcomes.</p></details>
+<details><summary>3. Why order decisions top-down?</summary><p>So later decisions depend only on earlier ones; commenting on D3 accepts D1–D2 and invalidates below — no partial-acceptance ambiguity.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A decision batch from your work in typed format plus the log you will keep. Pass bar: defaults named, dependencies ordered, relay rule stated.</p>
+<h2>Limits — what this does not do</h2>
+<p>Typed decisions optimize the human's judgment throughput; they cannot improve judgment quality. Defaults are powerful — a lazy default is a decision made by whoever wrote the batch.</p>
+<h2>Further</h2>
+<p>LLAN decision semantics; fleet-deck governance adopted Dec 12, 2026 — typed decisions + track record.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-3-gate-noise.html">← 4.3 Gate Noise: Small-n Verdicts Lie Politely</a><span><a href="5-2-calls-vs-cap.html">5.2 Calls vs Cap, and the Focus Cap →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

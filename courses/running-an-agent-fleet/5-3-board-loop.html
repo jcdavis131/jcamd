@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.3 The Board Loop — Running an Agent Fleet</title>
+<meta name="description" content="The fleet board answers four questions at a glance — running, stuck, needs the human, proved — and every board miss fixes the board, not just the task">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 5 · Governance · Lesson 5.3 · 10 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Board Loop</h1>
+<p class="meta">Feeds: Fleet design artifact: board spec</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Status lives in chat scrollback, three dashboards, and the orchestrator's memory. The human asks 'what's stuck?' and gets a research project. Work that needs a decision sits invisible while routine progress gets narrated daily.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>The fleet board answers four questions at a glance — running, stuck, needs the human, proved — and every board miss fixes the board, not just the task.</strong></div>
+<p>A board is a sensor, and sensors get maintained. When something important was not visible, the defect is in the board's design — its fields, its freshness, its thresholds — not only in the task that hid. Deterministic plumbing keeps it cheap: snapshot-read over waking an agent, hooks over polling, script → gated JSON → surface reads. The board also enforces honesty about state: proved means verdict lines with evidence (Module 3), not green checkmarks from self-report.</p>
+<h2>The practice</h2>
+<ol>
+<li>Four columns, literally: Running / Stuck / Needs human / Proved. Every active item in exactly one, with owner and age.</li>
+<li>Stuck has a threshold (no progress evidence in N hours) computed by script, not by an agent's impression.</li>
+<li>Needs-human items are typed decisions (Lesson 5.1), linked, with defaults. An item without a decision link does not belong in the column.</li>
+<li>Proved items link verdict lines and evidence paths. No evidence, not proved — it goes back to Running.</li>
+<li>Board miss protocol: when reality surprises the board, file the board fix in the same turn as the task fix.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Narrated status</td><td>Daily prose, nothing checkable, decisions buried</td><td>Board columns computed from state, not written by agents</td></tr>
+<tr><td>Stuck by vibes</td><td>Items flagged late or never</td><td>Age thresholds on progress evidence, scripted</td></tr>
+<tr><td>Proved by self-report</td><td>Green board, broken product</td><td>Proved requires verdict + evidence link</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A snapshot pipeline died silently when its script was edited after admission — polls refused, snapshots went ~23 hours stale, and the board kept showing the last good state. The board miss was the lesson: freshness itself must be a displayed, thresholded field, and hook edits must pair with same-turn re-admission and next-poll verification.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Board shows all green; users report breakage. First fix?</summary><p>The board: what field or threshold would have shown it? Fix that, then the breakage.</p></details>
+<details><summary>2. Item in Needs-human with no decision link. Valid?</summary><p>No. Convert it to a typed decision with a default, or move it back to Running with an owner.</p></details>
+<details><summary>3. Why script the stuck threshold?</summary><p>Agent impressions drift and cost tokens. Age-on-evidence is deterministic and free.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A board spec: columns, fields, freshness display, stuck thresholds, miss protocol. Pass bar: a stranger can answer the four questions from the board alone in under a minute.</p>
+<h2>Limits — what this does not do</h2>
+<p>Boards show state, not truth. If the underlying evidence is fabricated or stale, the board faithfully displays fiction — freshness fields and evidence links are the mitigation, not a cure.</p>
+<h2>Further</h2>
+<p>Fleet-deck governance adopted Dec 12, 2026 — board loop. Deterministic plumbing rules, standing.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="5-2-calls-vs-cap.html">← 5.2 Calls vs Cap, and the Focus Cap</a><span><a href="6-1-mandala-loop.html">6.1 The Mandala Loop →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

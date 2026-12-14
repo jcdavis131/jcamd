@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.2 The Picky Client Seat — Running an Agent Fleet</title>
+<meta name="description" content="Consequential work gets an acceptance tester on a different model family than the builder — it tests the exact version against acceptance criteria, ne">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 2 · Roles &amp; seats · Lesson 2.2 · 18 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Picky Client Seat</h1>
+<p class="meta">Feeds: Fleet design artifact: verifier seat</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Your builder agent reports 'done, tests pass.' You merge. The build breaks on the exact version users touch — because the builder tested a different build, graded its own homework, and shared your blind spots. Self-verification by the same model family that wrote the code is not verification; it is an echo.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Consequential work gets an acceptance tester on a different model family than the builder — it tests the exact version against acceptance criteria, never fixes it, and never approves it.</strong></div>
+<p>Three separations do the work. Model separation breaks correlated blind spots. Role separation (test, never fix) prevents the tester from quietly lowering the bar to make its own patch pass. Authority separation means a Picky PASS is evidence for the human approver — never a substitute for their typed yes on lands, sends, or shares.</p>
+<h2>The practice</h2>
+<ol>
+<li>Freeze the candidate: exact commit/build/version string in the brief. 'Latest' is not a version.</li>
+<li>Write acceptance criteria before testing, each independently checkable, each with its evidence artifact named.</li>
+<li>Dispatch the tester with criteria + candidate only — not the builder's reasoning, which anchors it.</li>
+<li>Require one verdict line per criterion: VERDICT: PASS|FAIL|BLOCKED — criterion — evidence path. Greppable beats readable.</li>
+<li>Every reported defect needs a minimal failing input (the counterexample gate, Module 4). Without one, it demotes to a risk-tagged open question and cannot drive a FAIL.</li>
+<li>Rework is a new task with concrete deltas, linked to the review — never an argument in comments, never an inline fix by the orchestrator.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Same-family tester</td><td>Passes what builder passes; shared misconception ships</td><td>Different model family, always, for consequential work</td></tr>
+<tr><td>Tester fixes</td><td>Bar moves mid-test; nobody knows what was verified</td><td>Test-only seat; fixes return as rework tasks</td></tr>
+<tr><td>PASS = approval</td><td>Merge/send happens on agent say-so</td><td>Human typed yes remains the only approval for lands/sends/shares</td></tr>
+<tr><td>Version drift</td><td>Tested build ≠ shipped build</td><td>Exact version string frozen in brief and verdict</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A game build claimed 'verified, phone width, zero errors' — true, for the file on disk. The playable link sent to the reviewer pointed at a local address unreachable from their phone. A Picky tester given the criterion 'opens and plays on a phone from the delivered link' fails it in one step; the builder, testing its own artifact, never could. The fix was rebundling as one self-contained file — and the criterion, not the code, was the lesson.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Your tester finds a defect but can't produce a failing input. FAIL?</summary><p>No. Without a minimal counterexample it demotes to a risk-tagged open question. It cannot drive FAIL/P0/P1 — otherwise taste becomes a gate.</p></details>
+<details><summary>2. Picky PASS on the exact version. Ship it?</summary><p>Not on that alone. PASS is evidence; the approver's typed yes is the approval. Conflating them is how agent consensus replaces accountability.</p></details>
+<details><summary>3. Tester is faster if it just patches the bug. Allow it?</summary><p>No. The moment it patches, it grades its own work and the verified version no longer exists. Rework goes back as a new task; retest the new exact version.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A Picky brief for a real build of yours: frozen version, ≥5 acceptance criteria with named evidence, verdict lines, and one defect-or-clean result with counterexample discipline applied. Rubric pass: all separations present, criteria checkable by a stranger, no PASS-as-approval language.</p>
+<h2>Limits — what this does not do</h2>
+<p>This seat catches acceptance failures, not design errors — if the criteria are wrong, Picky faithfully verifies the wrong thing. Criteria quality is the mandala loop's job (Module 6). And at small n, a single PASS/FAIL is directional evidence, not proof; gate-noise discipline applies (Module 4).</p>
+<h2>Further</h2>
+<p>Standing fleet rules, adopted Dec 12, 2026 — Picky Client seat. Counterexample gate, same source.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-1-orchestrator-never-implements.html">← 2.1 The Orchestrator Never Implements</a><span><a href="3-1-two-half-briefs.html">3.1 Two-Half Briefs →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

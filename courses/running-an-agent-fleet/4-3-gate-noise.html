@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.3 Gate Noise: Small-n Verdicts Lie Politely — Running an Agent Fleet</title>
+<meta name="description" content="Validate sample sizes before claiming significance: at small n, verdicts are directional only, and the smallest detectable effect must be stated besid">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 4 · Gates · Lesson 4.3 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Gate Noise: Small-n Verdicts Lie Politely</h1>
+<p class="meta">Feeds: Fleet design artifact: eval sizing</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>An eval says the new verifier beats the old by 1 item out of 111, and its calibration error is 0.057 against a 0.05 gate. The team debates for a day whether it 'basically passed'. Both numbers are inside measurement noise — the debate itself is the waste.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Validate sample sizes before claiming significance: at small n, verdicts are directional only, and the smallest detectable effect must be stated beside every gate result.</strong></div>
+<p>Benchmarks are measurement instruments, and their reliability falls as the things measured improve. Measured example: at n=193, the smallest detectable margin is about 9.2 points; a +3-point bar would need roughly n=1,761. A margin of +1 item in 111 is indistinguishable from zero (McNemar p=1.0). Scaffold is also an experimental variable: the same model under a different harness is a different measurement, never to be read as 'the model'. Report the instrument with the result — n, detectable effect, scaffold, prompt format — or the result cannot be reproduced or trusted. An audit of 20 gate records found 0 reproducible from the record alone; median completeness was 4 of 7 required fields.</p>
+<h2>The practice</h2>
+<ol>
+<li>Pre-register the bar and the n together: effect size you must detect, power, and the sample that buys it. If you cannot afford the n, lower the claim, not the standard.</li>
+<li>Every gate record carries: dataset + split, n, scaffold/harness identity, model identity, prompt format, metric definition, threshold, result with interval.</li>
+<li>Report intervals, not points. '0.71 ± 0.06, majority baseline 0.71' ends debates that '0.71' starts.</li>
+<li>Directional language at small n: 'consistent with', 'no evidence of', never 'beats' or 'fails' as settled fact.</li>
+<li>When a gate fails inside noise, the decision is about cost of more data vs cost of being wrong — make that trade explicitly, with the human.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Noise debated as signal</td><td>Day lost on a 1-item margin</td><td>State detectable effect beside every result</td></tr>
+<tr><td>Unreproducible gate record</td><td>Nobody can re-run the verdict that promoted a model</td><td>EvalSpec fields mandatory on every gate record</td></tr>
+<tr><td>Scaffold read as model</td><td>Harness change credited to the model</td><td>Log model + harness + task-type; vary one at a time</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A learned verifier's v2 eval: accuracy 0.7098, exactly the majority baseline, calibration error 0.0837 against a 0.05 gate, n=193. Both clauses of the pre-registered bar failed, so nothing was promoted and the deterministic gate stayed authority. The honest sentence was not 'it failed' but 'at this n, only a ~9-point effect was detectable; the observed effect was zero, so label semantics, not state richness, are the ceiling.' That sentence directed the next month of work.</p>
+<h2>Check yourself</h2>
+<details><summary>1. New prompt wins 54–46 on 100 cases. Ship it as better?</summary><p>Directional at best. State the interval; ship if cheap and reversible, but do not record a proven win.</p></details>
+<details><summary>2. Gate record lacks prompt format and scaffold. Usable?</summary><p>Not reproducible — treat as anecdote. The record is the gate; incomplete record, no promotion.</p></details>
+<details><summary>3. You need to detect a 3-point effect. n=200 enough?</summary><p>No — roughly n=1,761 for that bar at conventional power. Budget the data or widen the claim.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>One gate record from your work rewritten to full EvalSpec fields with interval and detectable effect. Pass bar: a stranger could reproduce the verdict from the record alone.</p>
+<h2>Limits — what this does not do</h2>
+<p>Power math assumes independent samples; clustered data (same ticker, same day, same user) shrinks effective n further. When in doubt, cluster-bootstrap or widen intervals.</p>
+<h2>Further</h2>
+<p>Benchmarks-as-measurement-instruments (arXiv:2612.12308) and the G-coefficient check run against it, Dec 2026. EvalSpec minimum reporting fields (arXiv:2612.11906).</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-2-hidden-input-gates.html">← 4.2 Hidden-Input Promotion Gates</a><span><a href="5-1-typed-decisions.html">5.1 Typed Decisions and the Track Record →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

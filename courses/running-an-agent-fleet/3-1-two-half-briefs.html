@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.1 Two-Half Briefs — Running an Agent Fleet</title>
+<meta name="description" content="Every brief has two halves — general (steps, artifacts, verbosity) and task-specific (task, data, location, metrics, inputs, outputs, special instruct">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 3 · Briefs that work · Lesson 3.1 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Two-Half Briefs</h1>
+<p class="meta">Feeds: Fleet design artifact: brief template</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A worker returns confident, polished, wrong work. Reading the brief, you see why: it said 'improve the dashboard' — no data location, no metric, no output shape, no definition of done. The worker did not fail; the brief never specified success, so any output could claim it.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Every brief has two halves — general (steps, artifacts, verbosity) and task-specific (task, data, location, metrics, inputs, outputs, special instructions) — and a missing field is a stated assumption, never a silent gap.</strong></div>
+<p>Briefs are the product. A worker with no output format guesses the format; a worker with no metric optimizes a proxy. Structured briefs also make routing schema-driven: one action per call (request text, request code, finish), narrative work specified as spec, functional work as purpose, and every run ends with a named finish carrying summary, key results, next steps. Data stays local; code does the math; only snapshots and named aggregates enter the prompt. This is context engineering as discipline: write state outside the window, select only what the step needs, compress before injection, isolate one worker per task.</p>
+<h2>The practice</h2>
+<ol>
+<li>General half: role (one specific role, one domain, one goal), steps in reasoning order, artifacts to produce, verbosity/output reserve ('under 15 lines', 'verdict + evidence paths').</li>
+<li>Task half: task in the requester's words, data + exact location, metrics with pass bars, inputs, outputs with paths, special instructions and guardrails (never-do list).</li>
+<li>Capabilities listed as 'use when X, returns Y', plus what the worker cannot do and where to redirect it. Limit tools to the 3–5 the subtask needs.</li>
+<li>Two or three realistic examples, including one 'I don't know / redirect' case. More than five wastes tokens.</li>
+<li>Escalation stated up front: if you cannot determine the cause, say so honestly. Honest failure beats fake success, every time.</li>
+<li>Failed code is repaired with the tail of its actual traceback, capped at three retries, then surfaced — never looped silently.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Monster prompt</td><td>Worker drowns; instructions contradict; cost explodes</td><td>Cut every word that adds no meaning; point, don't paste</td></tr>
+<tr><td>No output format</td><td>Synthesis requires parsing prose; verdicts get lost</td><td>Exact structure in the brief; machine-readable verdict lines</td></tr>
+<tr><td>Silent missing field</td><td>Worker invents the metric/location/scope</td><td>Missing field = stated assumption, flagged in the finish</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A research brief that named the dataset, the held-out window, the metric, and the kill criterion produced a clean negative result in one run — the hypothesis died on schedule and cheaply. The same team, given 'explore whether X works' a month earlier, produced three weeks of ambiguous positives. The difference was not talent; it was that the second brief could fail.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Your brief lacks a metric but the worker is strong. Ship the brief?</summary><p>No. Add the metric and pass bar, or state the assumption explicitly. Strength without a target optimizes a proxy.</p></details>
+<details><summary>2. Why cap traceback repair at three retries?</summary><p>Beyond that, the worker is thrashing in a wrong frame. Surface with evidence; a fresh brief beats a fourth guess.</p></details>
+<details><summary>3. History is long. Paste the transcript?</summary><p>Render it: instructions first, numbered blocks in full, heads of successful outputs, tail of the latest error, most-recent cap. Raw paste is distraction and cost.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>Your brief template, filled in for one real task, both halves complete, with output format and escalation path. Pass bar: a stranger could execute it and know whether they succeeded.</p>
+<h2>Limits — what this does not do</h2>
+<p>Briefs cannot rescue an ill-posed task. If the goal itself is contested, that is a decision for the human (Module 5), not a longer brief.</p>
+<h2>Further</h2>
+<p>CEDAR context-engineering patterns (arXiv:2601.06606) — design defaults, adopted behind local checks, not proven gains. Brief-dispatch practice, Dec 2026.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="2-2-picky-client.html">← 2.2 The Picky Client Seat</a><span><a href="3-2-output-contracts.html">3.2 Output Contracts and VERDICT Lines →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

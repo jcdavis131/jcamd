@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.2 Output Contracts and VERDICT Lines — Running an Agent Fleet</title>
+<meta name="description" content="Every acceptance criterion ends with one machine-readable line — VERDICT: PASS|FAIL|BLOCKED — criterion — evidence path — and a missing verdict is BLO">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 3 · Briefs that work · Lesson 3.2 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Output Contracts and VERDICT Lines</h1>
+<p class="meta">Feeds: Fleet design artifact: verdict format</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>Five workers return five essays. Somewhere inside them: did the thing pass? You re-read everything, synthesis takes an hour, and one worker's 'mostly done' quietly becomes 'done' in your summary to the human. The fleet produced text; it did not produce evidence.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Every acceptance criterion ends with one machine-readable line — VERDICT: PASS|FAIL|BLOCKED — criterion — evidence path — and a missing verdict is BLOCKED, never PASS.</strong></div>
+<p>Greppable beats readable when the swarm is wide. Verdict lines make synthesis deterministic: the orchestrator aggregates lines, not vibes, and any criterion without a line is visibly unproven. The same discipline applies to the scorecard handback — objective, target, result, evidence — because a scorecard missing is a deliverable missing. Done means owning-source confirmation plus checkable output: a live read, a merged PR, served bytes, a delivered message. A status headline, a plan, or an approval is not execution.</p>
+<h2>The practice</h2>
+<ol>
+<li>Criteria are written before work starts, each with its evidence artifact named (file, URL, test run, screenshot).</li>
+<li>Worker final message: short summary, scorecard table, then one VERDICT line per criterion. Nothing else is load-bearing.</li>
+<li>Evidence paths must resolve. A verdict pointing at a file that does not exist is a FAIL of the report, whatever the work did.</li>
+<li>Claims of external effect ('pushed', 'deployed', 'sent') are verified at the owning source before being reported — check the remote, fetch the served bytes.</li>
+<li>Escalation is never suppressible: a BLOCKED verdict reaches the human with the blocker named, even when everything else passed.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Essay handback</td><td>Synthesis by re-reading; 'mostly done' becomes 'done'</td><td>Scorecard + verdict lines; summary is decoration</td></tr>
+<tr><td>Unverifiable evidence</td><td>Verdict cites a path/URL that doesn't resolve</td><td>Evidence checked at the owning source before reporting</td></tr>
+<tr><td>Silent BLOCKED</td><td>Blocker buried under passes; human surprised later</td><td>BLOCKED lines surface first, always</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A builder reported 'pushed to origin' and the report was relayed. The push had never landed — the branch name was taken by another line of work. The commit existed only locally. Since then: every push claim is verified against the remote before it is reported. The verdict line would have caught it too, because its evidence path (the remote branch) did not resolve.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Worker returns great work, no verdict lines. Accept?</summary><p>No. Missing verdict = BLOCKED. Ask for the lines with evidence paths; the work may be fine, the proof is absent.</p></details>
+<details><summary>2. 'Deployed' in a handback. What closes it?</summary><p>Owning-source confirmation: deployment state plus a cache-busted fetch of the served bytes showing the new asset.</p></details>
+<details><summary>3. Why is BLOCKED never suppressible?</summary><p>Because the human's scarcest resource is judgment, and a hidden blocker spends it later at higher cost.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>The output contract section of your brief template plus one real handback rewritten into scorecard + verdict lines. Pass bar: synthesis possible from the lines alone.</p>
+<h2>Limits — what this does not do</h2>
+<p>Verdict lines prove criteria were checked, not that criteria were right. Garbage criteria, faithfully verdicted, still ship garbage — Module 6 owns criteria quality.</p>
+<h2>Further</h2>
+<p>Orchestration governance rules, adopted Oct–Dec 2026 — machine-readable verdicts, durable threaded decisions.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-1-two-half-briefs.html">← 3.1 Two-Half Briefs</a><span><a href="4-1-counterexample-gate.html">4.1 The Counterexample Gate →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

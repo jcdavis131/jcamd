@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.2 Hidden-Input Promotion Gates — Running an Agent Fleet</title>
+<meta name="description" content="Consequential promotion gates are hidden-input tasks: starter plus visible self-check, a separate verifier that executes once on sealed inputs, measur">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 4 · Gates · Lesson 4.2 · 13 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Hidden-Input Promotion Gates</h1>
+<p class="meta">Feeds: Fleet design artifact: promotion gate</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A challenger model beats the champion on the test set everyone has been tuning against for months. It gets promoted. In production it is worse — because the team, honestly and incrementally, overfit the visible test. The gate measured familiarity, not quality.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Consequential promotion gates are hidden-input tasks: starter plus visible self-check, a separate verifier that executes once on sealed inputs, measured anchors, and rotation after exposure.</strong></div>
+<p>Anchors make scores interpretable: starter = 0, reference solution = 60, ceiling = 100, all measured through the same verifier — so a score of 59.9 means 'just below reference', not 'pretty good'. The verifier runs once on sealed inputs; the builder never sees them; exposure rotates the inputs. Score ships with tokens, steps, time, and cost, because a win bought at 10× cost is a different decision. And no promotion without a held-out win plus the human's word — the gate informs, the human decides.</p>
+<h2>The practice</h2>
+<ol>
+<li>Package the gate: starter code/data, visible self-check, sealed verifier inputs held by a different seat than the builder.</li>
+<li>Measure anchors through the verifier before judging anyone: starter, reference, ceiling. Unanchored scores are banned from decision documents.</li>
+<li>One verifier execution per candidate on sealed inputs. No peeking, no re-runs to fish for a pass; a failed run is data.</li>
+<li>Ban exposed test slices from deciding: if a slice was visible during development, it is a self-check, not a gate.</li>
+<li>Report score with cost: tokens, steps, wall time, dollars. Promotion compares value, not just quality.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Tuning on the gate</td><td>Visible test improves; production doesn't</td><td>Sealed inputs, separate verifier, rotate on exposure</td></tr>
+<tr><td>Unanchored score</td><td>'87%' with no reference point drives a promotion</td><td>Anchors 0/60/100 measured through the same verifier</td></tr>
+<tr><td>Re-run fishing</td><td>Verifier run until green; noise promoted</td><td>One execution; failures recorded, not retried away</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A runtime slot gate was packaged this way: persistence baseline anchored 0, a full-stress reference at 60, an oracle at 100. The leading candidate scored 59.924 — just below reference, a precise and deflating answer that a visible-test 'pass' would have hidden. The exposed historical test slice was explicitly banned as the deciding slice; future data stayed sealed.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Challenger wins the visible test by 4 points. Promote?</summary><p>Not yet. That test is a self-check now. Promotion needs the sealed verifier and a held-out win.</p></details>
+<details><summary>2. Why measure a ceiling anchor nobody will hit?</summary><p>To price headroom. 60-to-100 gap tells you whether more work on this lane can pay.</p></details>
+<details><summary>3. Verifier run fails on an infrastructure error. Re-run?</summary><p>Infrastructure failure is not a candidate result — fix the harness, document it, re-run once. Candidate failure stands.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A gate package spec for one promotion decision in your system: starter, self-check, sealed inputs plan, anchors, cost reporting. Pass bar: builder and verifier seats are different; exposed slices named and banned.</p>
+<h2>Limits — what this does not do</h2>
+<p>Sealed gates cost setup and slow iteration; they are for consequential promotions, not every merge. Sealed inputs also age — rotation is maintenance, not a one-time act.</p>
+<h2>Further</h2>
+<p>Hidden-input gate template + validator, adopted Dec 9, 2026. RSI-Exam mechanism (package declined, mechanism stolen).</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="4-1-counterexample-gate.html">← 4.1 The Counterexample Gate</a><span><a href="4-3-gate-noise.html">4.3 Gate Noise: Small-n Verdicts Lie Politely →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

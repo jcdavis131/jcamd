@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment &amp; Badge Rubric — Running an Agent Fleet</title>
+<meta name="description" content="12 scenario questions and the Fleet Operator artifact rubric. Both required; watching is not completion.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Running an Agent Fleet · Assessment</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Assessment &amp;<br>Badge Rubric</h1>
+<p class="lede">Badge: <strong>Fleet Operator</strong>. Two requirements, both mandatory: the scenario assessment at ≥80% (10 of 12), and a fleet-design artifact scored against the rubric below. Watching is not completion.</p>
+<hr class="rule">
+<h2>Scenario assessment (12 questions)</h2>
+<div class="prose"><p>Answer each scenario before opening the key. Score honestly; the artifact review will find the gaps anyway.</p>
+<details><summary>1. Your fleet doubles spawns and ships the same amount. Verdict?</summary><p><strong>Answer:</strong> Worse: throughput flat, expense and WIP up. The constraint was never worker count (1.1).</p></details>
+<details><summary>2. A status check runs every 5 minutes via an LLM and almost always finds nothing. First move?</summary><p><strong>Answer:</strong> Machine rung: deterministic script, wake a model only on threshold breach; state the token cost removed (1.2).</p></details>
+<details><summary>3. Review finds a one-line bug in a swarm build. The orchestrator should…</summary><p><strong>Answer:</strong> File a rework brief with concrete deltas. Inline fixes break grading asymmetry and module ownership (2.1).</p></details>
+<details><summary>4. Picky tester passes the exact version against all criteria. Ship?</summary><p><strong>Answer:</strong> Not on PASS alone — it is evidence; the human approver's typed yes is the approval (2.2).</p></details>
+<details><summary>5. A brief has no metric and no output format, but the worker is strong. Send it?</summary><p><strong>Answer:</strong> No. Add metric, pass bar, and format — or state assumptions explicitly. Strength optimizes proxies (3.1).</p></details>
+<details><summary>6. A handback says 'deployed' with no verdict lines. Status?</summary><p><strong>Answer:</strong> BLOCKED. Missing verdict is never PASS; deployment closes only with owning-source confirmation and served-bytes check (3.2).</p></details>
+<details><summary>7. A reviewer files a P0 with no failing input. It can…</summary><p><strong>Answer:</strong> Not block. Without a minimal counterexample it demotes to a risk-tagged open question (4.1).</p></details>
+<details><summary>8. A challenger beats the champion on the visible test set. Promote?</summary><p><strong>Answer:</strong> No. Visible test is a self-check; promotion needs a sealed verifier, measured anchors, held-out win, and the human's word (4.2).</p></details>
+<details><summary>9. New verifier wins by 1 item of 111; calibration 0.057 vs a 0.05 gate. Conclusion?</summary><p><strong>Answer:</strong> Both inside noise. Directional only; state n and smallest detectable effect before debating (4.3).</p></details>
+<details><summary>10. An agent reports the human approved a merge in another channel. Proceed?</summary><p><strong>Answer:</strong> No. Relay only exact typed words from the current session; ask one plain question (5.1).</p></details>
+<details><summary>11. A successful run used ~697 calls against a signed cap of 200. The report leads with…</summary><p><strong>Answer:</strong> Success and overrun together, calls vs cap first, with what/why/fix/prevents (5.2).</p></details>
+<details><summary>12. Mid-build, a better design appears that changes the SPEC. You…</summary><p><strong>Answer:</strong> Route it to review for SPEC amendment. Silent reinterpretation voids the evidence contracts (6.1/6.2).</p></details>
+</div>
+<h2>Fleet-design artifact</h2>
+<div class="prose"><p>Design the operating system for a fleet you actually run (or will run within 30 days). One document containing: constraint statement with measured numbers; routing table; role map with write permissions; verifier seat design; brief template with output contract; defect standard; promotion gate package; one full gate record; decision log format; budget sheet with caps and stop behaviors; board spec; and a mandala + SPEC excerpt for one real build. Lesson artifacts assemble into this document — that is deliberate.</p></div>
+<h2>Rubric</h2>
+<table><thead><tr><th scope="col">Criterion</th><th scope="col">Pass bar</th><th scope="col">Weight</th></tr></thead><tbody>
+<tr><td>Constraint &amp; economics</td><td>Scarce resource named; throughput/WIP/expense measured and dated; routing table routes work down the ladder with costs removed</td><td>20%</td></tr>
+<tr><td>Roles &amp; verification</td><td>No seat builds and grades the same work; Picky seat on a different model family, exact-version, PASS ≠ approval</td><td>20%</td></tr>
+<tr><td>Briefs &amp; evidence</td><td>Two-half brief template; verdict lines with resolving evidence paths; missing verdict = BLOCKED</td><td>20%</td></tr>
+<tr><td>Gates</td><td>Counterexample standard; sealed promotion gate with anchors; gate record reproducible with n and detectable effect</td><td>20%</td></tr>
+<tr><td>Governance &amp; delivery</td><td>Typed decisions + track record; calls-vs-cap with stop behaviors; board answering four questions; mandala + falsifiable evidence contracts</td><td>20%</td></tr>
+</tbody></table>
+<div class="prose"><p><strong>Pass:</strong> every criterion at bar (no compensation across criteria — a brilliant board does not offset a missing verifier seat), plus assessment ≥80%. <strong>Fail:</strong> any criterion below bar returns as a rework brief with concrete deltas; resubmission is a new exact version, re-reviewed whole.</p>
+<p class="meta">Artifact review mechanics are being finalized; the rubric above is the contract either way.</p></div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="6-2-spec-evidence-contracts.html">← 6.2 SPECs and Evidence Contracts</a><span><a href="index.html">Course overview →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>
