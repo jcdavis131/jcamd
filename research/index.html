@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — JC Davis</title>
+<meta name="description" content="Experiments with pre-registered kill criteria and the kills: ICW ledger, calibrated decision models, honest negatives.">
+<link rel="canonical" href="https://jcamd.com/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JC Davis">
+<meta property="og:title" content="Research — JC Davis">
+<meta property="og:description" content="Experiments with pre-registered kill criteria and the kills: ICW ledger, calibrated decision models, honest negatives.">
+<meta property="og:url" content="https://jcamd.com/research/">
+<meta property="og:image" content="https://jcamd.com/assets/og.png">
+<meta property="og:image:alt" content="JC Davis — systems that build better agents">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jcamd.com/assets/og.png">
+<meta name="twitter:image:alt" content="JC Davis — systems that build better agents">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f1ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0b0a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="chrome">
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+<a class="brand" href="/">JC DAVIS</a>
+<nav id="nav" aria-label="Primary"><a href="/fleet/">Fleet</a><a href="/research/" aria-current="page">Research</a><a href="/products/">Products</a><a href="/courses/">Courses</a><a href="/about/">About</a></nav>
+<button class="theme-btn" aria-pressed="false" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true"></span></button>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap hero"><p class="meta">02 — Research · kills published</p><h1>Experiments with kill criteria — and the kills.</h1><div class="rule" aria-hidden="true"></div><p class="lede">A negative result closes a lane. It doesn't get a rescue re-run. Failures get the same typographic weight as wins — that's the brand.</p></div><section class="wrap"><div class="sec-head"><span>01 — ICW ledger</span><span>Dec 2026</span></div><h2>Four experiments, four verdicts.</h2><div class="tablewrap"><table><caption class="sr">ICW experiment ledger</caption><thead><tr><th scope="col">ID</th><th scope="col">Verdict</th><th scope="col">What happened</th></tr></thead><tbody><tr><th scope="row">ICW-001</th><td><span class="status">Pass</span></td><td>Linear task-models passed under pre-registration.</td></tr><tr><th scope="row">ICW-002</th><td><span class="status">Killed</span></td><td>Nonlinear task-models: kill criterion tripped. No rescue re-runs.</td></tr><tr><th scope="row">ICW-003</th><td><span class="status">Killed</span></td><td>Permutation-symmetry hypothesis: canonicalized weights slightly worse than raw. Closed.</td></tr><tr><th scope="row">ICW-004</th><td><span class="status">Split</span></td><td>Exact execution passes and is wired advisory-only, fail-closed. Joint training fails at toy scale.</td></tr></tbody></table></div></section><section class="wrap"><div class="sec-head"><span>02 — Calibrated decision models</span><span></span></div><h2>The measurement is the story.</h2><p class="measure">48 decision models compared (Dec 13, 2026). The publishable result is about calibration, not a product: cross-fitted temperature scaling is the mechanism. Brier alone scored ECE 0.1061 (fail); CE + temperature scored 0.0162 with better log-loss. Any fancier loss claim has to beat CE + temperature first.</p><div class="grid"><article class="card"><p class="meta"><span>R1</span><span class="status"><span class="dot dot--off" aria-hidden="true"></span>Private · unvalidated</span></p><h3>Jev, honestly</h3><p>A homegrown decision model that scores options and never generates text. Its L2 calibration gate fails (ECE 0.1370 vs &lt;0.05, Dec 2026). It is not a product and is not presented as one.</p></article><article class="card"><p class="meta"><span>R2</span><span class="status"><span class="dot dot--off" aria-hidden="true"></span>Closed</span></p><h3>Learned verifier: negative</h3><p>L1 verifier v2 tied majority accuracy (0.7098) with ECE 0.0837 (Dec 12, 2026) — both pre-registered clauses failed. Label semantics were the ceiling; the deterministic gate stays authority.</p></article><article class="card"><p class="meta"><span>R3</span><span class="status"><span class="dot dot--off" aria-hidden="true"></span>Standing rule</span></p><h3>Small-n means directional</h3><p>At n=193 the smallest detectable margin is about 9.2 points (Dec 2026). A +3-point bar would need roughly n=1,761. Sample sizes are validated before any significance claim.</p></article></div></section>
+</main>
+<footer class="colophon">
+<div><p class="brand">JC DAVIS</p><p class="meta">Austin, Texas · © 2026 JC Davis</p></div>
+<nav aria-label="Footer">
+<a href="/fleet/">Fleet</a><a href="/research/">Research</a><a href="/products/">Products</a><a href="/courses/">Courses</a><a href="/about/">About</a>
+</nav>
+<nav aria-label="Legacy pages">
+<span class="meta">Legacy, kept as-is:</span>
+<a href="/dottie/">Dottie</a><a href="/chips/">Chips</a><a href="/graphify/">Graphify</a>
+<a href="https://github.com/jcdavis131" rel="noopener">GitHub ↗</a>
+</nav>
+<p class="meta">Drafting Board · system type · status labels are load-bearing: live / local / in review / gated / killed.</p>
+</footer>
+</body>
+</html>

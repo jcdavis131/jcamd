@@ -24,8 +24,7 @@ REQUIRED_LINKS = [
     "https://hoops.dumbmodel.com",
     "/graphify/",
     "/dottie/",
-    "https://github.com/jcdavis131/dottie",
-    "https://github.com/jcdavis131/dottie/tree/main/apps/scout-cli",
+    "https://github.com/jcdavis131",
 ]
 # Repositories replaced by a monorepo path; link the monorepo instead.
 SUPERSEDED = ["github.com/jcdavis131/scout-cli"]
@@ -38,6 +37,14 @@ REQUIRED_PAGES = [
 # page -> public URL expected in sitemap.xml (404 is noindex, so it's excluded)
 PAGES = {
     "index.html": "https://jcamd.com/",
+    "fleet/index.html": "https://jcamd.com/fleet/",
+    "research/index.html": "https://jcamd.com/research/",
+    "products/index.html": "https://jcamd.com/products/",
+    "products/breakwater/index.html": "https://jcamd.com/products/breakwater/",
+    # courses/index.html links the flagship lessons from PR #24; until that
+    # merges this page's flagship link is dead and smoke says so on purpose.
+    "courses/index.html": "https://jcamd.com/courses/",
+    "about/index.html": "https://jcamd.com/about/",
     "chips/index.html": "https://jcamd.com/chips/",
     "graphify/index.html": "https://jcamd.com/graphify/",
     "dottie/index.html": "https://jcamd.com/dottie/",
