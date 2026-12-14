@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1 Coordination Cost Is the Product — Running an Agent Fleet</title>
+<meta name="description" content="A fleet is a production system: throughput is verified, shipped value per unit of the scarce resource — and coordination is a cost center you budget, ">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 1 · Why fleets fail · Lesson 1.1 · 12 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">Coordination Cost Is the Product</h1>
+<p class="meta">Feeds: Fleet design artifact: constraint statement</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>You add agents to go faster and the work slows down. Three workers edit overlapping files, two re-derive the same context, the orchestrator spends its turns relaying summaries instead of deciding, and the merge becomes the project. Nothing failed loudly — the fleet just converted capability into coordination overhead, and the bill arrived as tokens and calendar time.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>A fleet is a production system: throughput is verified, shipped value per unit of the scarce resource — and coordination is a cost center you budget, not a free good.</strong></div>
+<p>Brooks' law (1975) applies with interest to agents, because every added agent also adds context re-injection: standing instructions, transcripts, and tool schemas are re-read on every spawn. In one measured fleet, a 15-minute polling worker ran 2,995 ticks of which 2,994 were no-change — 115M tokens spent proving nothing had happened. The fix was not a better model; it was deleting the poll and replacing it with a zero-token machine check. Measure throughput as merged-and-live work, inventory as open WIP (unmerged branches, unreviewed drafts), and operating expense as tokens plus human decisions. If a change raises WIP without raising verified throughput, it made the fleet worse, however busy it looks.</p>
+<h2>The practice</h2>
+<ol>
+<li>Name the scarce resource for your fleet in one sentence (usually: human judgment calls, frontier-model tokens, or calendar time to a deadline). Every design choice is priced against it.</li>
+<li>Instrument three numbers before adding agents: verified ships per week, open WIP count, and tokens + human decisions per ship. No baseline, no fleet expansion.</li>
+<li>Apply the constraint test (Theory of Constraints, Goldratt 1984): identify the one bottleneck with evidence, exploit it, subordinate everything else, elevate only when exploiting is not enough. A gain at a non-constraint is not a gain.</li>
+<li>Cap work in progress: at most two large efforts needing repeated human judgment at once. A third waits until something is explicitly parked.</li>
+<li>Every recurring check must name the token cost it removes before adding its own. If it cannot, it does not run.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Agent count as progress metric</td><td>Many spawns, rising WIP, flat ships</td><td>Report verified ships and WIP; cap concurrent big efforts at two</td></tr>
+<tr><td>Polling with a model</td><td>Thousands of no-change wakes; token bill with no signal</td><td>Machine check first: script + threshold, wake a model only on breach</td></tr>
+<tr><td>Optimizing a non-constraint</td><td>Faster workers, same merge queue</td><td>Name the constraint with evidence before picking work</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A fleet converted four 15-minute LLM polls to threshold-based machine hooks in one week. One poll alone had burned 115M tokens across 2,994 no-change ticks; its replacement costs zero tokens per poll and wakes a specialist only when a queued job appears. Throughput did not change — operating expense collapsed, which is the same win priced correctly.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Your fleet doubles spawns this week and ships the same amount. Better or worse?</summary><p>Worse. Throughput flat, operating expense and WIP up. The constraint was never worker count.</p></details>
+<details><summary>2. A dashboard refresh runs every 5 minutes via an LLM and usually finds nothing. First move?</summary><p>Replace it with a deterministic script that wakes a model only on a threshold breach — and state the token cost removed.</p></details>
+<details><summary>3. Three big efforts all need the human's judgment this week. What does the focus cap say?</summary><p>Two run; the third waits until the human names what gets parked. Propose the park candidate; do not silently expand scope.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A one-page constraint statement for a fleet you run: scarce resource, current throughput/WIP/expense numbers (measured, dated), the named constraint with evidence, and what you will stop doing. Pass bar: numbers are real and dated; constraint follows from them, not from vibes.</p>
+<h2>Limits — what this does not do</h2>
+<p>Throughput accounting tells you where the system loses, not what to build. It also cannot price quality: a fleet can ship verified mediocrity efficiently. Criteria quality is Module 6's job.</p>
+<h2>Further</h2>
+<p>Brooks, The Mythical Man-Month (1975). Goldratt, The Goal (1984) — five focusing steps. Anthropic, 'How we built our multi-agent research system' (2025) — token cost of multi-agent vs single-agent, measured.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="index.html">← Course overview</a><span><a href="1-2-decision-ladder.html">1.2 Token Economics and the Decision Ladder →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

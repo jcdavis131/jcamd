@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6.2 SPECs and Evidence Contracts — Running an Agent Fleet</title>
+<meta name="description" content="A SPEC is a contract of evidence: every component names how its correctness will be proved, with what artifact, at what bar — before execution begins.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 6 · Delivery methodology · Lesson 6.2 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">SPECs and Evidence Contracts</h1>
+<p class="meta">Feeds: Capstone module: SPEC excerpt</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>'Make it fast and reliable' is in the spec. The builder ships something, claims both, and there is no check that could have failed. Acceptance becomes negotiation, and the negotiation is won by whoever argues longest.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>A SPEC is a contract of evidence: every component names how its correctness will be proved, with what artifact, at what bar — before execution begins.</strong></div>
+<p>Evidence contracts move arguments from after the build to before it, when they are cheap. Each contract states: claim, check, artifact, threshold, and who verifies (never the builder alone — Module 2). Open decisions are numbered, bounded, and carry named defaults, so execution never stalls on an unmade call and never invents one. The SPEC also carries its Do NOT section: the failure modes already paid for, written where the next builder cannot miss them. A cold agent must be able to orient from the entry file plus at most two more reads — if it cannot, fix the files, not the explanation.</p>
+<h2>The practice</h2>
+<ol>
+<li>Per component: claim, verification check, evidence artifact, pass bar, verifier seat. No contract, no build.</li>
+<li>Open decisions numbered with defaults and bounds. Commenting on a later decision accepts earlier defaults (Lesson 5.1).</li>
+<li>Do NOT section: known traps, banned approaches, prior incidents with dates. This is institutional memory in the contract.</li>
+<li>Walk test before execution: a fresh-context reader orients from entry file + two reads and states status, next step, and blockers. Gaps fix the files.</li>
+<li>Verification runs against the contracts as written. A contract that cannot fail is rewritten or deleted — it was decoration.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Unfalsifiable spec</td><td>'Fast and reliable' — acceptance by argument</td><td>Numeric bars with named artifacts, pre-registered</td></tr>
+<tr><td>Decisions invented mid-build</td><td>Builder guesses scope; rework follows</td><td>Numbered decisions with defaults in the SPEC</td></tr>
+<tr><td>Cold-start failure</td><td>New agent needs oral history to orient</td><td>Walk test; fix files until entry + two reads suffice</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>An exact-execution adapter was wired into a model battery socket under an evidence contract: exactness ≤1e-9 on 2,670 held-out cases, fail-closed abstention, overhead measured. It passed decisively — and stayed advisory, because the contract also stated what exactness does not prove: calibration. The gate stayed pending until a different contract could pass. That restraint is the contract working as designed.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Contract: 'responses are high quality.' Accept?</summary><p>No. Name the check, artifact, and bar, or delete the claim from the SPEC.</p></details>
+<details><summary>2. Builder wants to change a pass bar mid-execution because it is 'unrealistic'.</summary><p>SPEC amendment via review, with the reason recorded. Bars moved by builders are not bars.</p></details>
+<details><summary>3. Why a Do NOT section?</summary><p>Paid-for lessons decay fastest. Writing them into the contract is how a fleet stops re-buying the same failure.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A SPEC excerpt for one component of your build: evidence contract, numbered decisions with defaults, Do NOT section, walk-test result. Pass bar: every claim falsifiable, verifier seat named.</p>
+<h2>Limits — what this does not do</h2>
+<p>Contracts prove what they state. Unstated qualities — taste, timing, market fit — remain human judgment. The SPEC's job is to make the boundary explicit, not to eliminate judgment.</p>
+<h2>Further</h2>
+<p>Mandala review loop SPEC practice, Oct–Dec 2026. ICM walk test and folder-contract invariants, adopted Dec 5, 2026 (text-only adaptation).</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="6-1-mandala-loop.html">← 6.1 The Mandala Loop</a><span><a href="assessment.html">Assessment &amp; badge →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

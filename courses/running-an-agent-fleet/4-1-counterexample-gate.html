@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.1 The Counterexample Gate — Running an Agent Fleet</title>
+<meta name="description" content="Every reported defect needs a minimal failing input — or a 2–3 step sequence for concurrency/ordering — or it demotes to a risk-tagged open question a">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 4 · Gates · Lesson 4.1 · 10 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Counterexample Gate</h1>
+<p class="meta">Feeds: Fleet design artifact: defect standard</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A reviewer reports twelve defects. Four are real, five are taste, three are misunderstandings of the spec — but all twelve arrive with equal authority, the builder churns, and the two that mattered ship late. Review without a defect standard is opinion with a merge button.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Every reported defect needs a minimal failing input — or a 2–3 step sequence for concurrency/ordering — or it demotes to a risk-tagged open question and cannot drive FAIL, P0, or P1.</strong></div>
+<p>A counterexample converts a claim into a check anyone can re-run. It separates 'this is broken' from 'I would have done it differently', and it gives the builder a target that cannot move. Risk-tagged questions still get recorded — they inform the next spec — but they cannot block. This is what keeps a strong reviewer seat (Module 2) from becoming a taste veto.</p>
+<h2>The practice</h2>
+<ol>
+<li>Defect format: claim, minimal input or step sequence, expected vs actual, severity. No input, no severity.</li>
+<li>Reviewer runs the counterexample before filing; builder re-runs it before fixing. Same input, both sides.</li>
+<li>Demoted items go to Open Questions with a risk tag and an owner. They are revisited at spec time, not merge time.</li>
+<li>Concurrency defects: the 2–3 step interleaving is the counterexample. 'Race condition somewhere' is a question, not a defect.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Taste as P0</td><td>Builder churns on preference; real defects queue</td><td>No failing input → open question, cannot block</td></tr>
+<tr><td>Moving target</td><td>Fix verified against a different repro than filed</td><td>One canonical counterexample, re-run by both sides</td></tr>
+<tr><td>Spec misunderstanding filed as bug</td><td>Code 'fixed' away from the spec</td><td>Check the SPEC first; amend the spec or close the defect</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A line-by-line audit of a large diff produced dozens of findings. Applying the gate: findings with failing inputs became fixes the same day; the rest became a short, honest open-questions list that improved the next spec. Review got stricter and faster at the same time, because authority now tracked evidence.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Reviewer is senior and certain, but has no repro. Block the merge?</summary><p>No. Certainty is not a counterexample. Record it risk-tagged, and let it earn blocking power with a failing input.</p></details>
+<details><summary>2. Defect only manifests under load. Counterexample?</summary><p>A load script + threshold + observed failure is a counterexample. 'Under load, somehow' is not.</p></details>
+<details><summary>3. Builder fixes it; reviewer can't reproduce the original failure anymore. Done?</summary><p>Done when the original counterexample now passes and a regression test pins it.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>Your defect standard, one paragraph, plus three real findings from your work reclassified under it. Pass bar: at least one finding honestly demoted.</p>
+<h2>Limits — what this does not do</h2>
+<p>Some real risks resist minimal repros — security posture, data-loss windows, rare interleavings. The gate demotes them; it does not delete them. Risk tags need owners and review dates or they rot.</p>
+<h2>Further</h2>
+<p>Counterexample gate, adopted Dec 9, 2026. Line-audit practice: necessity × accuracy review axes.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="3-2-output-contracts.html">← 3.2 Output Contracts and VERDICT Lines</a><span><a href="4-2-hidden-input-gates.html">4.2 Hidden-Input Promotion Gates →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* Prototype: mirrors jcamd.com frame.css tokens (read-only copy of values) */
+:root{--bg:#f3f1ec;--surface:#fbfaf7;--sunk:#e9e6df;--ink:#161412;--ink-2:#34302b;--muted:#5d5850;--line:rgba(22,20,18,.12);--accent:#c23a22;--accent-wash:rgba(194,58,34,.1);--font-display:"Jost","Futura","Century Gothic",system-ui,sans-serif;--font-text:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--gutter:clamp(16px,4vw,48px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0b0a;--surface:#141210;--sunk:#080707;--ink:#ece8e1;--ink-2:#cfc9bf;--muted:#9a948a;--line:rgba(236,232,225,.12);--accent:#e8553b;--accent-wash:rgba(232,85,59,.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--font-text)}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
+header{border-bottom:1px solid var(--line);padding:1rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.brand{font:500 .8125rem var(--font-display);letter-spacing:.26em;text-transform:uppercase}
+nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;font-size:.875rem}
+.label{font:500 .6875rem var(--font-display);letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:0}
+h1.title{font:400 clamp(2rem,5vw,3.5rem)/1.08 var(--font-display);letter-spacing:.14em;text-transform:uppercase;margin:.5rem 0 1rem}
+h2{font:400 clamp(1.625rem,3vw,2.25rem)/1.2 var(--font-display);margin:2.5rem 0 .75rem}
+h3{font:500 1.125rem var(--font-display);letter-spacing:.04em;margin:1.75rem 0 .5rem}
+.lede{font-size:1.125rem;color:var(--ink-2);max-width:60ch}
+.rule{display:block;width:48px;height:1px;background:var(--accent);border:0;margin:1.5rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.5rem 0}
+.card{background:var(--surface);border:1px solid var(--line);padding:1.5rem}
+.card h3{margin-top:0}.card p{color:var(--muted);font-size:.9375rem}
+.meta{font:500 .6875rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-block;background:var(--accent-wash);color:var(--accent);padding:.25rem .625rem;font:500 .6875rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;background:var(--accent);color:#fff;text-decoration:none;font:500 .8125rem var(--font-display);letter-spacing:.14em;text-transform:uppercase}
+ol.modules{padding-left:1.25rem}ol.modules li{margin:.625rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9375rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.625rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--sunk);font:500 .75rem var(--font-display);letter-spacing:.14em;text-transform:uppercase}
+.prose{max-width:68ch}.prose p{margin:.875rem 0}
+.callout{background:var(--accent-wash);border-left:3px solid var(--accent);padding:1rem 1.25rem;margin:1.25rem 0;max-width:68ch}
+details{border:1px solid var(--line);background:var(--surface);padding:1rem 1.25rem;margin:.75rem 0;max-width:68ch}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding:2rem 0;color:var(--muted);font-size:.875rem}
+@font-face{font-family:"Jost";src:url("/assets/fonts/jost-latin.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:.75rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.brand a{color:var(--ink);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:.5rem}
+.lesson-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:3rem;padding-top:1.25rem;font-size:.9375rem}
+.lesson-nav a{min-height:48px;display:inline-flex;align-items:center}
+.prose h2{font-size:clamp(1.25rem,2.5vw,1.625rem);margin-top:2.25rem}
+@media(max-width:640px){.btn-ghost{margin-left:0;margin-top:.5rem}nav a{margin-left:.875rem}}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6.1 The Mandala Loop — Running an Agent Fleet</title>
+<meta name="description" content="Consequential builds run the loop: goals mandala → critical review → PRD/SPEC with evidence contracts → execution → verification against the SPEC → st">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="../courses.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="wrap"><span class="brand"><a href="/">JC Davis</a></span><nav aria-label="Courses"><a href="../index.html">Courses</a><a href="index.html">Fleet course</a></nav></div></header>
+<main class="wrap" id="main">
+<p class="label" style="margin-top:3rem">Module 6 · Delivery methodology · Lesson 6.1 · 15 min</p>
+<h1 class="title" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Mandala Loop</h1>
+<p class="meta">Feeds: Capstone module: loop plan</p>
+<div class="prose">
+<h2>The problem</h2>
+<p>A consequential build starts from a chat thread and good intentions. Mid-flight, the design quietly changes; the reviewer reviews a different thing than was built; 'done' means the builder stopped. Six weeks later nobody can say what was promised, what changed, or what was proved.</p>
+<h2>The principle</h2>
+<div class="callout"><strong>Consequential builds run the loop: goals mandala → critical review → PRD/SPEC with evidence contracts → execution → verification against the SPEC → story-fidelity validation — and design changes re-route to review, never silently reinterpret.</strong></div>
+<p>The Harada mandala puts the goal — in the human's words, never an invented north star — at the center, with a variable count of pillars (never a fixed 8×8), objectives, and discrete actions each with one owner and one done-check. Critical review by a separate seat turns the mandala into a SPEC whose per-component evidence contracts define proof before code exists. Execution follows the SPEC; verification checks against it; a final validator reads the build against the original story, because a build can satisfy its spec and betray its purpose. The loop repeats: Plan → Build → Iterate → Refine → Ship → Review → Critique → Repeat, with critique institutionalized as an adversarial panel before anything consequential, disagreements kept on record.</p>
+<h2>The practice</h2>
+<ol>
+<li>Draft the mandala first: goal verbatim at center, pillars, objectives, actions with owner + done-check each. Variable pillars; no orphan actions.</li>
+<li>One big quota-first review brief to the reviewer seat: mandala + pointers + current evidence. Never the whole repo, never secrets. Critical review, not polish.</li>
+<li>Reviewer returns PRD + SPEC: per-component evidence contracts, numbered bounded open decisions with named defaults.</li>
+<li>Ingest the SPEC; flag conflicts with standing gates before executing. SPEC is the contract.</li>
+<li>Execute via the mandala structure; checkboxes updated as work proceeds; scorecard handback is proof of work.</li>
+<li>Verify against evidence contracts, then story-fidelity validation against the original story. Mid-flight design changes go back for SPEC amendment.</li>
+</ol>
+<h2>Failure modes</h2>
+<table><thead><tr><th scope="col">Failure</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Silent reinterpretation</td><td>Built thing drifts from reviewed thing</td><td>Design changes re-route to reviewer; SPEC amended or work stops</td></tr>
+<tr><td>Fixed 8×8 mandala</td><td>Pillars invented to fill boxes; goal diluted</td><td>Variable pillars; goal in the human's words only</td></tr>
+<tr><td>Spec-satisfied, story-betrayed</td><td>All contracts pass; purpose missed</td><td>Final validator reads build against original story</td></tr>
+</tbody></table>
+<h2>Worked example</h2>
+<p>A tab redesign replaced a page structure that a pending cleanup plan assumed. Building from the stale plan would have produced correct work against a moved platform. The standing rule since: rebase the plan onto live state — current master, served bytes, live layout — and confirm what moved, before any update. The mandala loop's review step is where that rebase happens.</p>
+<h2>Check yourself</h2>
+<details><summary>1. Mid-build, a better design appears. Adopt it?</summary><p>Route it to review for SPEC amendment. Adopting silently voids every evidence contract written against the old design.</p></details>
+<details><summary>2. Mandala has five natural pillars. Pad to eight?</summary><p>No. Variable count; invented pillars dilute the goal.</p></details>
+<details><summary>3. All evidence contracts pass. Ship?</summary><p>After story-fidelity validation and the human's typed yes. Contracts prove the spec; the story check proves the point.</p></details>
+<h2>Artifact (badge evidence)</h2>
+<p>A mandala + review brief for a real build of yours. Pass bar: goal verbatim, every action owned with a done-check, evidence contracts per component.</p>
+<h2>Limits — what this does not do</h2>
+<p>The loop is overhead for small work — consequential builds only. It also cannot fix a wrong goal; it makes wrong goals fail earlier and cheaper, which is most of the value.</p>
+<h2>Further</h2>
+<p>Harada method; mandala review loop adopted Oct 23, 2026, story-fidelity validator added Dec 6, 2026.</p>
+</div>
+<nav class="lesson-nav" aria-label="Lesson navigation"><a href="5-3-board-loop.html">← 5.3 The Board Loop</a><span><a href="6-2-spec-evidence-contracts.html">6.2 SPECs and Evidence Contracts →</a></span></nav>
+</main>
+<footer><div class="wrap">JC Davis · Austin, TX · Agent Systems Delivery</div></footer>
+</body>
+</html>
