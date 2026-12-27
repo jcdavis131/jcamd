@@ -21,7 +21,7 @@ session, any input skips it, and it never runs under reduced motion.
 
 **Check:** `python3 scripts/smoke.py` (also runs in CI).
 
-**Deploy:** push to `main` on `jcdavis131/jcamd`.
+**Deploy:** push to `master` on `jcdavis131/jcamd`.
 
 **Routes** (see `vercel.json`): `/arcade` redirects to hoops.dumbmodel.com;
 `/knowledge` and `/journal` redirect to the home page.
